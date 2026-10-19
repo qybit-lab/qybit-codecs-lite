@@ -1,0 +1,182 @@
+{
+  "encoder": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "files": [
+    {
+      "bits": 16,
+      "channels": 1,
+      "file": "alac16_1ch_44100.m4a",
+      "frames": 4607,
+      "moov_first": true,
+      "rate": 44100,
+      "reference": "alac16_1ch_44100.s32le",
+      "reference_sha256": "cd1e7a0e277a4a8ea51b4c3caf4b341b9ee07df7ca9c652299f3b2614fb17a00",
+      "sha256": "adec29731bcf50bbc07f3a0d9f4885940ee9fd1e4b552f7581caa548596ca541"
+    },
+    {
+      "bits": 16,
+      "channels": 1,
+      "file": "alac16_1ch_44100_tail.m4a",
+      "frames": 4607,
+      "moov_first": false,
+      "rate": 44100,
+      "reference": "alac16_1ch_44100.s32le",
+      "reference_sha256": "cd1e7a0e277a4a8ea51b4c3caf4b341b9ee07df7ca9c652299f3b2614fb17a00",
+      "sha256": "96a9ae96d3857870ef4a9e42955c08c6eb287d2f60db2b2bddf921ce1d2d36bd"
+    },
+    {
+      "bits": 16,
+      "channels": 1,
+      "file": "alac16_1ch_192000.m4a",
+      "frames": 4607,
+      "moov_first": true,
+      "rate": 192000,
+      "reference": "alac16_1ch_192000.s32le",
+      "reference_sha256": "cd1e7a0e277a4a8ea51b4c3caf4b341b9ee07df7ca9c652299f3b2614fb17a00",
+      "sha256": "5ee1e391bbf7ba4875b46e049ed3bccb0a8ecdde02e7d6cb9ad333a2e8a9775f"
+    },
+    {
+      "bits": 16,
+      "channels": 1,
+      "file": "alac16_1ch_192000_tail.m4a",
+      "frames": 4607,
+      "moov_first": false,
+      "rate": 192000,
+      "reference": "alac16_1ch_192000.s32le",
+      "reference_sha256": "cd1e7a0e277a4a8ea51b4c3caf4b341b9ee07df7ca9c652299f3b2614fb17a00",
+      "sha256": "f704c8f5de20f447b8fe0e7ac55c2a191d27e3f154220d14aa71752cced15e8e"
+    },
+    {
+      "bits": 16,
+      "channels": 2,
+      "file": "alac16_2ch_44100.m4a",
+      "frames": 4607,
+      "moov_first": true,
+      "rate": 44100,
+      "reference": "alac16_2ch_44100.s32le",
+      "reference_sha256": "c356d6650a997fdf9aac43ad53e502ec6b4ced0e9eaeccfbc29f91854586b6fd",
+      "sha256": "385c8270727a890d55c927cdec2382aa0cc4756a73bd189fe59ad549d9ecddd4"
+    },
+    {
+      "bits": 16,
+      "channels": 2,
+      "file": "alac16_2ch_44100_tail.m4a",
+      "frames": 4607,
+      "moov_first": false,
+      "rate": 44100,
+      "reference": "alac16_2ch_44100.s32le",
+      "reference_sha256": "c356d6650a997fdf9aac43ad53e502ec6b4ced0e9eaeccfbc29f91854586b6fd",
+      "sha256": "0d817e7c9348ffa36371a41ba7090764b74197fcbc47fd6f3bde3d6c5a3c5971"
+    },
+    {
+      "bits": 16,
+      "channels": 2,
+      "file": "alac16_2ch_192000.m4a",
+      "frames": 4607,
+      "moov_first": true,
+      "rate": 192000,
+      "reference": "alac16_2ch_192000.s32le",
+      "reference_sha256": "c356d6650a997fdf9aac43ad53e502ec6b4ced0e9eaeccfbc29f91854586b6fd",
+      "sha256": "413879fbbbf2b49bcbaab7f756d1ac679f2141973240fa2dc18ad65ae85e557d"
+    },
+    {
+      "bits": 16,
+      "channels": 2,
+      "file": "alac16_2ch_192000_tail.m4a",
+      "frames": 4607,
+      "moov_first": false,
+      "rate": 192000,
+      "reference": "alac16_2ch_192000.s32le",
+      "reference_sha256": "c356d6650a997fdf9aac43ad53e502ec6b4ced0e9eaeccfbc29f91854586b6fd",
+      "sha256": "0f8ad2ae2f0fe94ecace357e7767d3988466fccc0b199349b7a5d8302c84df95"
+    },
+    {
+      "bits": 24,
+      "channels": 1,
+      "file": "alac24_1ch_44100.m4a",
+      "frames": 4607,
+      "moov_first": true,
+      "rate": 44100,
+      "reference": "alac24_1ch_44100.s32le",
+      "reference_sha256": "792165b81be9f7c833b1c0c4cd1a5c99d7c35d808df45d8992152b656b38deb0",
+      "sha256": "7f4c04b8a7f69111e194798d84e3876d1e20e277cb8e227aa4d89a86388915ee"
+    },
+    {
+      "bits": 24,
+      "channels": 1,
+      "file": "alac24_1ch_44100_tail.m4a",
+      "frames": 4607,
+      "moov_first": false,
+      "rate": 44100,
+      "reference": "alac24_1ch_44100.s32le",
+      "reference_sha256": "792165b81be9f7c833b1c0c4cd1a5c99d7c35d808df45d8992152b656b38deb0",
+      "sha256": "a711bfdaed0273dbbb091dbeeff54f1e9f2fb2b284489033ae294607275a98d4"
+    },
+    {
+      "bits": 24,
+      "channels": 1,
+      "file": "alac24_1ch_192000.m4a",
+      "frames": 4607,
+      "moov_first": true,
+      "rate": 192000,
+      "reference": "alac24_1ch_192000.s32le",
+      "reference_sha256": "792165b81be9f7c833b1c0c4cd1a5c99d7c35d808df45d8992152b656b38deb0",
+      "sha256": "55e8beed395582fe69731390233e060f77cfd272f08e143f625783da816ab31e"
+    },
+    {
+      "bits": 24,
+      "channels": 1,
+      "file": "alac24_1ch_192000_tail.m4a",
+      "frames": 4607,
+      "moov_first": false,
+      "rate": 192000,
+      "reference": "alac24_1ch_192000.s32le",
+      "reference_sha256": "792165b81be9f7c833b1c0c4cd1a5c99d7c35d808df45d8992152b656b38deb0",
+      "sha256": "4d0298e30ab9dd69870bcee5ad85e001f83e94733523d38d0a84ff7fa85d8465"
+    },
+    {
+      "bits": 24,
+      "channels": 2,
+      "file": "alac24_2ch_44100.m4a",
+      "frames": 4607,
+      "moov_first": true,
+      "rate": 44100,
+      "reference": "alac24_2ch_44100.s32le",
+      "reference_sha256": "b432d7efd4ea472cee65d7766fa8b5a9cc3efc3b229872d23eddf2a26bbb88a1",
+      "sha256": "a4256d86a8f4451cef1fbc57169d8fcc3f3cd87086edeab0e3b446f3e4ee0486"
+    },
+    {
+      "bits": 24,
+      "channels": 2,
+      "file": "alac24_2ch_44100_tail.m4a",
+      "frames": 4607,
+      "moov_first": false,
+      "rate": 44100,
+      "reference": "alac24_2ch_44100.s32le",
+      "reference_sha256": "b432d7efd4ea472cee65d7766fa8b5a9cc3efc3b229872d23eddf2a26bbb88a1",
+      "sha256": "d64d6f665245336f9e594aa365755ec496219ca0f0d24e5e4cfdb299fd982743"
+    },
+    {
+      "bits": 24,
+      "channels": 2,
+      "file": "alac24_2ch_192000.m4a",
+      "frames": 4607,
+      "moov_first": true,
+      "rate": 192000,
+      "reference": "alac24_2ch_192000.s32le",
+      "reference_sha256": "b432d7efd4ea472cee65d7766fa8b5a9cc3efc3b229872d23eddf2a26bbb88a1",
+      "sha256": "62b70455539e77757b30498a599c22ee95d30d9e7f281113bd133f3a21f88f21"
+    },
+    {
+      "bits": 24,
+      "channels": 2,
+      "file": "alac24_2ch_192000_tail.m4a",
+      "frames": 4607,
+      "moov_first": false,
+      "rate": 192000,
+      "reference": "alac24_2ch_192000.s32le",
+      "reference_sha256": "b432d7efd4ea472cee65d7766fa8b5a9cc3efc3b229872d23eddf2a26bbb88a1",
+      "sha256": "979e62efa485155f4e140cea10e10673936d514750aa3d5a987407cf66914712"
+    }
+  ],
+  "generator": "cargo xtask gen-fixtures alac"
+}

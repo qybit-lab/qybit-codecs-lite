@@ -1,0 +1,57 @@
+{
+  "files": {
+    "mp3_1ch_22050.mp3": {
+      "bytes": 1045,
+      "sha256": "5bd104184c4ef02855122835e55d1296bfed68a565f0191b29e9f32e7c76b4d1"
+    },
+    "mp3_1ch_22050.s32le": {
+      "bytes": 23040,
+      "sha256": "20e9a3a61f2fdc5609fee6538525e426f8b577d8c012c95c19662d66d8c10fec"
+    },
+    "mp3_1ch_22050_gapless.mp3": {
+      "bytes": 1272,
+      "sha256": "4fe6ffebe53917b6852b1c51c2d0b35ffd34dcec9983740f8112313ab7c68b59"
+    },
+    "mp3_1ch_22050_gapless.s32le": {
+      "bytes": 16388,
+      "sha256": "9cebab57e410d86c3fbc7ba8f41311005e5ea235bc45269804d59d717a3b43fa"
+    },
+    "mp3_2ch_44100.mp3": {
+      "bytes": 2089,
+      "sha256": "3bf980f578ae642d8361b0d9aab596352a1b2871d660759f0fac8387c1ed6123"
+    },
+    "mp3_2ch_44100.s32le": {
+      "bytes": 46080,
+      "sha256": "6ac6511bb8a1a66714b1ad98701aec5f410bf4abc59e8dc8c7aac7ff3a377801"
+    },
+    "mp3_2ch_44100_gapless.mp3": {
+      "bytes": 2551,
+      "sha256": "2df7ec0dae8fee9e808b4a665d9d27d6a2908484c616d07d15d25873c79125be"
+    },
+    "mp3_2ch_44100_gapless.s32le": {
+      "bytes": 32776,
+      "sha256": "dc09d2cf552100ef281e78f7242a6b36d84958f0af82af922bc0e20cd84b5cec"
+    },
+    "mp3_2ch_8000.mp3": {
+      "bytes": 2880,
+      "sha256": "cfd424ffe1f0d694f533eb6aa23dc6d74adba98cb4eec14bb89a92636af401c1"
+    },
+    "mp3_2ch_8000.s32le": {
+      "bytes": 46080,
+      "sha256": "79b3c1beca69d62c2ba14923cd9d9e2e49e2a4d908592827a0fe34c72a2e9d45"
+    },
+    "mp3_2ch_8000_gapless.mp3": {
+      "bytes": 3213,
+      "sha256": "232c0e1827c9bcd606cab29f586763d45f33eeae566d002ac1535289af434d0c"
+    },
+    "mp3_2ch_8000_gapless.s32le": {
+      "bytes": 32776,
+      "sha256": "204b7d348b835c97e849ee7a19d6e8ff4f99f7c1b8ca150a296a05430dfbdefa"
+    }
+  },
+  "generator": "cargo xtask gen-fixtures mp3",
+  "reference": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "representation": "right-aligned signed24 in little-endian i32",
+  "source_frames": 4097,
+  "source_leading_silence_frames": 257
+}

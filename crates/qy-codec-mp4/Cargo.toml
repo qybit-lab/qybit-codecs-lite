@@ -1,0 +1,17 @@
+[package]
+name = "qy-codec-mp4"
+description = "QyBit streaming ISO BMFF audio demuxer (no_std)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+qy-core.workspace = true
+
+[dev-dependencies]
+qy-testkit.workspace = true
+
+[lints]
+workspace = true

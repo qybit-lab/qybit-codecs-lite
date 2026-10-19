@@ -1,0 +1,41 @@
+{
+  "files": {
+    "aac_1ch_44100.aac": {
+      "bytes": 1259,
+      "sha256": "61d0c913c463c0354a37e3a4dfb3bdebd3db95528fa29b9cb1c647133a930f2f"
+    },
+    "aac_1ch_44100.m4a": {
+      "bytes": 2037,
+      "sha256": "94954f6fc40602b66934bf96c3c7e6375522ef1e29c969650e91ef918b9f2adf"
+    },
+    "aac_1ch_44100.s32le": {
+      "bytes": 24576,
+      "sha256": "c4d2c0320c0ba7495ba9c579f39b23244402dbf2b55d6a3a50df0e2d96aa6908"
+    },
+    "aac_1ch_44100_tail.m4a": {
+      "bytes": 2037,
+      "sha256": "f6b3e766dd23d44dd001a0f86cb711f26d4701f5f82e529e8c9009cd10c497d9"
+    },
+    "aac_2ch_48000.aac": {
+      "bytes": 1493,
+      "sha256": "5c149de0f87ca7599d00b3120f232f5cab5e0bfe68c9c374e5977247f89d9c56"
+    },
+    "aac_2ch_48000.m4a": {
+      "bytes": 2271,
+      "sha256": "4df99110e4a47289fcd00a0f5bc407cb9a197693603ba368ea2d24726cc396a9"
+    },
+    "aac_2ch_48000.s32le": {
+      "bytes": 49152,
+      "sha256": "8ee054ec549b23eb0f1104b7208ebddedcd10110df2d06e4bff02787a9a230d3"
+    },
+    "aac_2ch_48000_tail.m4a": {
+      "bytes": 2271,
+      "sha256": "f144fabf947a90e41918d3aa78bf319983da03baf4023a95556d869fdaedbf12"
+    }
+  },
+  "generator": "cargo xtask gen-fixtures aac",
+  "reference": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "representation": "right-aligned signed24 in little-endian i32",
+  "source_frames": 4097,
+  "source_leading_silence_frames": 257
+}

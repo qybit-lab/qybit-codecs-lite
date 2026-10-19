@@ -1,0 +1,18 @@
+[package]
+name = "qy-codec-alac"
+description = "QyBit self-implemented ALAC integer decoder (no_std)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+qy-core.workspace = true
+qy-codec-mp4.workspace = true
+
+[dev-dependencies]
+qy-testkit.workspace = true
+
+[lints]
+workspace = true

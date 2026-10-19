@@ -1,0 +1,18 @@
+[package]
+name = "qy-codec-aac"
+description = "Independent fixed-point AAC-LC Decoder for M4A and MPEG-4 ADTS"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+qy-core.workspace = true
+qy-codec-mp4.workspace = true
+
+[dev-dependencies]
+qy-testkit.workspace = true
+
+[lints]
+workspace = true

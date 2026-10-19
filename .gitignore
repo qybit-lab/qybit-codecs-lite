@@ -1,0 +1,5 @@
+/target/
+/docs/specs/local/
+__pycache__/
+
+/dist/

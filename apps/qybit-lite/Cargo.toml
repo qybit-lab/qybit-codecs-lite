@@ -1,0 +1,32 @@
+[package]
+name = "qybit-lite"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+gui = ["dep:qybit-gui"]
+
+[dependencies]
+qy-codecs-lite-desktop = { path = "../../crates/qy-codecs-lite-desktop" }
+qybit.workspace = true
+qybit-gui = { workspace = true, optional = true }
+
+[dev-dependencies]
+qy-ui.workspace = true
+qy-player = { workspace = true, features = ["test-support"] }
+qy-testkit.workspace = true
+
+[[bin]]
+name = "qybit-lite"
+path = "src/bin/qybit-lite.rs"
+
+[[bin]]
+name = "qybit-lite-gui"
+path = "src/bin/qybit-lite-gui.rs"
+required-features = ["gui"]
+
+[lints]
+workspace = true

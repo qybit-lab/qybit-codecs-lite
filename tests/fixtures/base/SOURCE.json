@@ -1,0 +1,2632 @@
+{
+  "repository": "https://github.com/DKturing/qybit",
+  "tag": "v0.1.0",
+  "commit": "5e9a9fc075d1db84991913cd94bfc20604d18941",
+  "purpose": "Test-only upstream generated fixtures; no decoder implementation is copied.",
+  "files": [
+    {
+      "path": "qy-codec-aiff/aifc_FL32_stereo.aiff",
+      "sha256": "2f70bc086bb64a31d7f4d3c88bbd51d7ed72ed076f06e25859eb873577dad9c2"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_FL32_stereo.expect",
+      "sha256": "8cff327844271031e15903329ceb215a09ad61f83fbea2e0d3df8723ddde4502"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_FL64_mono.aiff",
+      "sha256": "b3b20874df26fc88045c6ede7a46370fff9c2bb5391ba82500005e0de071514e"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_FL64_mono.expect",
+      "sha256": "8cdd55cdad852d69f74f33bd932ea5c65364d6472043b5e72663615185350ae5"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_fl32_stereo.aiff",
+      "sha256": "991ad5ef2a15cad2d924f83dcbea6a7fde6087ed413377d67b920d301474b538"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_fl32_stereo.expect",
+      "sha256": "8cff327844271031e15903329ceb215a09ad61f83fbea2e0d3df8723ddde4502"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_fl64_mono.aiff",
+      "sha256": "9fbdaedc5275571f938d86c3c34d6e9ee87e34a1383057217a8ee0aa90635bb4"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_fl64_mono.expect",
+      "sha256": "8cdd55cdad852d69f74f33bd932ea5c65364d6472043b5e72663615185350ae5"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_none_16_stereo.aiff",
+      "sha256": "e4cfe64a13e65204b26739bfb81938a87c2ccb080bf4b05beb50c3fab88eaa57"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_none_16_stereo.expect",
+      "sha256": "24fb2bc32cfcda06c2056ac7701a891e18baf89f0034af2ac432f7402563dcc1"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_none_16_stereo.ffmpeg.s32le",
+      "sha256": "0b8dbad138ee71888638e11aad848eabb735a17d5485bc3bd5bf96b1c47a52e3"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_none_24_mono_oddname.aiff",
+      "sha256": "7b1621a96d57cedddc77d25aaf1714146ceb8a86dc0568f4a7c88e0fb36adb79"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_none_24_mono_oddname.expect",
+      "sha256": "29aa0a4c9e1edb0c49bfe2dfbb38c63d8bbe1595c10df22ae136fb5533115153"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_none_24_mono_oddname.ffmpeg.s32le",
+      "sha256": "33bfe5b85bac8fcbd5d90cb027f7330641e617c18a2185fa509ff4c14fe488be"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_sowt_12_stereo.aiff",
+      "sha256": "d9aef0d578068be3cf3b1af9d41b8fbc0ae0173ce3ef027932ae5248e0a0148c"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_sowt_12_stereo.expect",
+      "sha256": "0cd845741a4a2c75ac8aba4d2d262868f02ca06982221b71b9d670561a946694"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_sowt_12_stereo.ffmpeg.s32le",
+      "sha256": "683149172c7ab5e3c671d57b4bd15e97319fb56f30532be397363e8c94e057dc"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_sowt_16_3ch.aiff",
+      "sha256": "14601299e30ec5148257064e07e05a7ee75aebf9889bddf135781b867e04f788"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_sowt_16_3ch.expect",
+      "sha256": "4aaf824b40087a609c3e7f7f9706335bc91af0f9e97da36c674da3f2af34d814"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_sowt_16_3ch.ffmpeg.s32le",
+      "sha256": "4ba3bfd346296b01f485473dd387c17166a6e715684bd2c99d1e449b9faa0c79"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_sowt_16_stereo.aiff",
+      "sha256": "c24086b3eaa63a0c8c5de9e897ab3af1d572fbb521fac7e3ebf0c04e005f81f4"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_sowt_16_stereo.expect",
+      "sha256": "eb0f71ca8a3e895925f5a7c8f46ec9112120a67af92e804ce3d82a33106aeec7"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_sowt_16_stereo.ffmpeg.s32le",
+      "sha256": "7ad58d1440ab9936e125f61bf0204c26fbd72836fddaa526b21432165182e236"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_sowt_20_3ch.aiff",
+      "sha256": "0355867d0c34aefd3ef89c1a8ba983cd6002ebc86bb960f448e7bcbff62e0550"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_sowt_20_3ch.expect",
+      "sha256": "215c4e37ea9e6daa5ab3df5815109edcacdca6f6db6f5412aaf0cbaee940792d"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_sowt_20_dirty_pad_offset.aiff",
+      "sha256": "0ce924f1ac9e8b12f6c0cdaa6353abf29c6a0df797034c3977a79902eec39b3c"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_sowt_20_dirty_pad_offset.expect",
+      "sha256": "98337702117f7452fa04e45a7d7778d11f4d70ab51d11ba9b322e592d53e96bb"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_sowt_24_stereo.aiff",
+      "sha256": "9f1a388246099d07134a7aac32a0fd27c27bbf72b235aca001eec16796a0b038"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_sowt_24_stereo.expect",
+      "sha256": "50e836f8f3e964faf1380c2874697865b1ed1079be101cc909fff4e25238c1ba"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_sowt_32_mono.aiff",
+      "sha256": "2db95d2396a6e91f514bb8cd8597d8a4276694e7fa88c198a13bf6bbfc0a2903"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_sowt_32_mono.expect",
+      "sha256": "36582af44021aa7874270e25cb0d11e8ba35e3132868e3500597f893cc497c67"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_sowt_8_mono.aiff",
+      "sha256": "9e4eb5647743c5727df21d6977a9bc629850cda36e2effeae1b8477430fff77f"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_sowt_8_mono.expect",
+      "sha256": "c321d82b05339cea02f057556037d6f7c31588489d729bf237ff4732ac4bda4b"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_twos_12_dirty_pad_offset.aiff",
+      "sha256": "723f8d9a72e62ca7d15cc3958dfb9b358b842ea74dd698c8dedd4db1aeac9713"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_twos_12_dirty_pad_offset.expect",
+      "sha256": "f37225dcbaa21d9e73681fa36ea18693bd77501d102244403e09618c801c89af"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_twos_12_stereo.aiff",
+      "sha256": "16e54cf10817ddf0097a0c03d69e28663efd33aa72fd25ed4073460af507766c"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_twos_12_stereo.expect",
+      "sha256": "3b2cdd5034d05b12d1e273460c79743c2d668f31791b67bed6b1712be18ea60c"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_twos_12_stereo.ffmpeg.s32le",
+      "sha256": "a0293ca235633cd04e1f6cee961c56aa6695ae2acbda98b8b5d867beb90f43cb"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_twos_16_stereo.aiff",
+      "sha256": "764472fce5244f5844afeb290f2cc9bab0a22fc26d6d5dfbb1090f72efe24106"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_twos_16_stereo.expect",
+      "sha256": "f60496d75f02db6743824453fa28e7e84232623ea321f4bed491011a6973cb7d"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_twos_16_stereo.ffmpeg.s32le",
+      "sha256": "d2e8c26ad3006af12422720529a2f0b8cc53fbf517643b910693874b3429b933"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_twos_1_mono.aiff",
+      "sha256": "8da3209a4756d50657d419c16d2962ef856b3b0fdffa33e2c6a345bed2b2683a"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_twos_1_mono.expect",
+      "sha256": "96e981978b7090742f5bcf203bfafbb623b8c62505642282acb1d5751f41f527"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_twos_1_mono.ffmpeg.s32le",
+      "sha256": "40182cd5c3cf316be9e06793362f65a73544c666564a9c288bfca34bb4233254"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_twos_24_mono.aiff",
+      "sha256": "73b473c366a33cd4eea9964d37893930e1866f1b375adc6db3bb00c3a7abe7fc"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_twos_24_mono.expect",
+      "sha256": "51c31f6e5c833ea8a82b4dd294b1747d7c8b8864ece627e5667fb3eaf731365a"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_twos_24_mono.ffmpeg.s32le",
+      "sha256": "e8fc986c283d1a9a92d171879bfef42a8f8fed5b9c4d5d1823ae0520080b8a91"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_twos_32_stereo.aiff",
+      "sha256": "29bb42d9f00a2c0e58bbb417fe81c23667ed9a221f7016bef94f33852310b56b"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_twos_32_stereo.expect",
+      "sha256": "0cf075bfb6caf0486fc19bbb2735028067a21c280d1e1cb468d70850d4ebd759"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_twos_32_stereo.ffmpeg.s32le",
+      "sha256": "9e925e699e61f7e794e512be9699f356d266c5deaf53d02ba7cf607111473c9a"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_twos_8_stereo.aiff",
+      "sha256": "2a076cac472b657c10afb1f43cfbe06cc5bcbc6595908cdc89844b56bd3d6445"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_twos_8_stereo.expect",
+      "sha256": "bd566891d46c1727087f9a8f90f01d79c115d02cdee947c055d31be5cf08e54a"
+    },
+    {
+      "path": "qy-codec-aiff/aifc_twos_8_stereo.ffmpeg.s32le",
+      "sha256": "abe0986d717e37001c1503a787c0f99fd2d235ba4e63de1a12bf0f09a21e8fa4"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_12_dirty_pad.aiff",
+      "sha256": "21be97fed9e7e5048ae8b80000014017b82dd62f58699df03e0675ffcd2e5393"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_12_dirty_pad.expect",
+      "sha256": "e3de85f50f1c542508c1e53f5a000b96abe1140532c5018614ff4e2e59cbdf16"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_12_stereo_48k.aiff",
+      "sha256": "9e53fe3c534575be5c95b211ff82d13da875a4ef94b33b53f37d7019878470c3"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_12_stereo_48k.expect",
+      "sha256": "ed90ff9b9801b924591510f6c81543ed4e92f316a14711b46a2cb56517a82069"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_12_stereo_48k.ffmpeg.s32le",
+      "sha256": "c7fcd8d148d291c7b3e3da1eec7f4798c84938f2b941914f14c75452cdcbac93"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_16_3ch_48k.aiff",
+      "sha256": "4d3124d587f2e440a1f1fea6410737f8a3e18753069ce3700af6e4d1a8ca888a"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_16_3ch_48k.expect",
+      "sha256": "99b9c50885a33ce94d0d451f1f4cf0a62f03a2ebbdae9893d371429a140401d1"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_16_3ch_48k.ffmpeg.s32le",
+      "sha256": "3e618673472bf47fccb6e21fbeaf3a26b1a63c2b31733709b17efd5c3b3efeda"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_16_stereo_11025.aiff",
+      "sha256": "9dac7c77e8ba7f52941c1afb61a3f1988518ea3aa006685935071e8edc90e557"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_16_stereo_11025.expect",
+      "sha256": "b721504595bdea0c198d31d89c5c57a0129a090296ebe7a9058a625d8c73d939"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_16_stereo_11025.ffmpeg.s32le",
+      "sha256": "5e1fdbeb6072efe546926d4d56999510f687223c5cb89865b782d259e986fb6e"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_16_stereo_44k.aiff",
+      "sha256": "1d6619dceb0f95c02ee315429ae3781044a26bc952a5eaac469930ed1d50cb53"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_16_stereo_44k.expect",
+      "sha256": "a870db0cac1248693ba6ae7251da8ff7f33917aefd0352e120443486f2a691d3"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_16_stereo_44k.ffmpeg.s32le",
+      "sha256": "9895c00bf4c832ba5f3ccbd1813024daddc9b905d27a011b74c41dd198106ddb"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_1_mono_44k.aiff",
+      "sha256": "11db1737836f86b8b48d6273f4fc52ded50b9f22e4976d7e488c387167c41f71"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_1_mono_44k.expect",
+      "sha256": "729f6826f1e4d1060a621920bbe2d1c7a6e7887bed3da59b38d5b222a06f5ec3"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_1_mono_44k.ffmpeg.s32le",
+      "sha256": "24fd72d8aadc38c83767c557a785781f4b9829c9bb565e16af7bfa458c685c2d"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_20_mono_96k.aiff",
+      "sha256": "90ca76c28b3807af5f54a9803969fee950ad02ecc9931be59d2b9374c7eb8c2d"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_20_mono_96k.expect",
+      "sha256": "96af6591312e26a2c33cab4517b35f1feb31f66d2194f1baf472d0abc157e372"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_20_mono_96k.ffmpeg.s32le",
+      "sha256": "9ee57bff28dda2571618108cee7562826b2a6f320647b4f6482161535cc2cb49"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_24_mono_2822400.aiff",
+      "sha256": "c2000514ec325779e307674af09b64066c1de937329f41e40851706896f58868"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_24_mono_2822400.expect",
+      "sha256": "a8cf10bae5041e16921a07e567d781ef040611610f1eab52390199452e36e8d7"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_24_mono_2822400.ffmpeg.s32le",
+      "sha256": "3ce3d9de25495e5bb75872678b55efa2c639a8b2ed97069dac115a2f6d45cd1d"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_24_stereo_96k.aiff",
+      "sha256": "e7f87b0c02beadb5cd977ff2cf883b9c0e6bbe9c96c8c21899143c6a4a6da6e9"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_24_stereo_96k.expect",
+      "sha256": "0bf946563d7069e8a4f1144a51f6583791b69348a94a4a0c1a25421e9225c670"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_24_stereo_96k.ffmpeg.s32le",
+      "sha256": "a1286a6b3159fd997f9cc44736610615846a3781eeaa78d47ef7bc33722884ef"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_32_stereo_192k.aiff",
+      "sha256": "8f04b676ff10d8879e9b9b4275c0d601524c41db26e8ed584cae6c23602e3c70"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_32_stereo_192k.expect",
+      "sha256": "0d999305c0adb91e27b90a59d6273e8c894dd79f189c0079d36ca626f50b6691"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_32_stereo_192k.ffmpeg.s32le",
+      "sha256": "1e2bd652fc4851e895aa99907476e9aafdbb820d3fd8911f28803f51216467c9"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_8_mono_8k.aiff",
+      "sha256": "80e5025c6ad85272d11092af71a7ccba32f8d6d9f091f3615f687f431507dbb5"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_8_mono_8k.expect",
+      "sha256": "6ebbd2774407881d80f92261b4a9d6763ec346ffb44effbb2f202483f506607e"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_8_mono_8k.ffmpeg.s32le",
+      "sha256": "f12e093db8b60945cc3a79e53fcbc6baa99efb178f3eaf2e2c79e2bfb1732fd8"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_8_mono_odd.aiff",
+      "sha256": "9c5d2ddfaa3469716fcd4fe48896fb8ae99c0ac9ac5585895f6f1730fe8a6ef8"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_8_mono_odd.expect",
+      "sha256": "5c7fb86ae12895ca9ae6a180d88e94561177df7847046ac65f26ae9abc291103"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_8_mono_odd.ffmpeg.s32le",
+      "sha256": "33dc0852925ac362dc0eb7e9fd6bb6b396dd88c9853eab7f2e53dc9938f85b46"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_chunks_offset.aiff",
+      "sha256": "a834d041dfe07b77d1b29b9316a30c3669fef9fe0e1f948c84d37031670d0142"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_chunks_offset.expect",
+      "sha256": "106ee3b8dbdc5e3d24635c3e93a6a1c52946d75a7a25805bdf539ed38f6ddfae"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_chunks_offset.ffmpeg.s32le",
+      "sha256": "3de081c698207172bf605b98500450c954fe5d969f005f41909259984fc45954"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_ssnd_trailing_bytes.aiff",
+      "sha256": "7288e32330fbee42adce72525450808294fca8ca88c005722a07e71645ef68ac"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_ssnd_trailing_bytes.expect",
+      "sha256": "ca8c09e46a43cde6492df5afbbc592df398ddc832b4089963a660b7388649de0"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_trailing_after_form.aiff",
+      "sha256": "85c17d79bc96a3486281e8960a41c1744648ffbf601fec8f5438ed8b16e00aff"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_trailing_after_form.expect",
+      "sha256": "e506dd418b8362e4bb90cd462671f981e64f9effa901883c19ea9a5036b67e68"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_zero_frames.aiff",
+      "sha256": "5c2bc9f6fbe7590f6627f03574c8052d5fbe1cc33eb967f0738fa436a123374b"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_zero_frames.expect",
+      "sha256": "e398ad123640ee12a8e2ff8bc464f04ed8a04a63b569a3e559f8f9e5ba7b7791"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_zero_frames_ssnd.aiff",
+      "sha256": "dbfdf8c80cbf87ee85e4ba0d28e1ad8872d6544eefa415bd05f31794421e2dee"
+    },
+    {
+      "path": "qy-codec-aiff/aiff_zero_frames_ssnd.expect",
+      "sha256": "e398ad123640ee12a8e2ff8bc464f04ed8a04a63b569a3e559f8f9e5ba7b7791"
+    },
+    {
+      "path": "qy-codec-aiff/bad_FL32_size64.aiff",
+      "sha256": "cd0f26de1e6f2be3d0a23ddfef788aa1f7b3fbd81c5320a622783801f92bcef0"
+    },
+    {
+      "path": "qy-codec-aiff/bad_FL32_size64.expect",
+      "sha256": "5091b77ef717d18f9a1aad01b5d4416f3097ad08dce68803f78837914fb820b6"
+    },
+    {
+      "path": "qy-codec-aiff/bad_fl32_size16.aiff",
+      "sha256": "33a743fd2e426edcc207cd253be9bce91fefada2f4d02096f363012e24fabe39"
+    },
+    {
+      "path": "qy-codec-aiff/bad_fl32_size16.expect",
+      "sha256": "8b1f8e54513a618135d488f15a646d6cdbd1a7c5b183bd6276f34021d97c1c6c"
+    },
+    {
+      "path": "qy-codec-aiff/bad_fl64_size32.aiff",
+      "sha256": "e8e7855332255c7d4a120d246b57112c512e2709f419d215cac54c96e42fa983"
+    },
+    {
+      "path": "qy-codec-aiff/bad_fl64_size32.expect",
+      "sha256": "2897762e06bed8855c54475458c0ce2ae4d3237b5a5b1aa27dede800c7fc8507"
+    },
+    {
+      "path": "qy-codec-aiff/err_aifc_dup_fver.aiff",
+      "sha256": "50016e2eb64e6e1adac1865debfecb5c8d7083b7255789770b236ef11c7e0462"
+    },
+    {
+      "path": "qy-codec-aiff/err_aifc_dup_fver.expect",
+      "sha256": "4232661a4ccfda9d126b5b770f3cd5df0c7ad2f9e37616f69e466de06314b670"
+    },
+    {
+      "path": "qy-codec-aiff/err_aifc_no_fver.aiff",
+      "sha256": "77334a56b686b70dc39e4b603d066edd3653ed6e1819354d8403cefcc2c76727"
+    },
+    {
+      "path": "qy-codec-aiff/err_aifc_no_fver.expect",
+      "sha256": "3d4a1e8aa864ade899ebb4f010b90982a66d9a71fdf08964beee12337b6b0b03"
+    },
+    {
+      "path": "qy-codec-aiff/err_channels_zero.aiff",
+      "sha256": "10a541d514d2ca1d53b565af953c5af274bcab3e504ecfa0c8f16e207d5df6b2"
+    },
+    {
+      "path": "qy-codec-aiff/err_channels_zero.expect",
+      "sha256": "65c2d91f8393d2bf782ec991acdbd6576924d6981f24dbfafbb62bec2af21d15"
+    },
+    {
+      "path": "qy-codec-aiff/err_chunk_beyond_form.aiff",
+      "sha256": "c65b3a6b4ce6cef7c9e46b73a88e5ce7d427fcdd81546054125af555b975374f"
+    },
+    {
+      "path": "qy-codec-aiff/err_chunk_beyond_form.expect",
+      "sha256": "eb3440a01f7e74ed49e9cb65881535f13e7eac3ae2540acc7577cbfdb9c978fb"
+    },
+    {
+      "path": "qy-codec-aiff/err_chunk_size_negative.aiff",
+      "sha256": "099b96be57f10757cf47e779e301039021d3f76d6f911a6fb2086ff7418f7a63"
+    },
+    {
+      "path": "qy-codec-aiff/err_chunk_size_negative.expect",
+      "sha256": "093b7f2ca4cd228b3dcdd34e9678153555fe643e71eb0d119caa213ca8203963"
+    },
+    {
+      "path": "qy-codec-aiff/err_comm_size_aifc.aiff",
+      "sha256": "5ae4041d729bbde4d83d4a278fd47e8ab3eb0844fba54bf7483a203a7a6db336"
+    },
+    {
+      "path": "qy-codec-aiff/err_comm_size_aifc.expect",
+      "sha256": "52f0138cee5c62c720f00377093a2fc49542262495dd0950ba615aea306e6f00"
+    },
+    {
+      "path": "qy-codec-aiff/err_comm_size_aiff.aiff",
+      "sha256": "1bcf84f4c770ec34b15e0b7ce8294a29ec46aac0a8efd9a9fce9d0f342955178"
+    },
+    {
+      "path": "qy-codec-aiff/err_comm_size_aiff.expect",
+      "sha256": "695ad6246b63526b7fec63b5e9a7ec2ffcfbf5a228d63a20345f6247cbe006c6"
+    },
+    {
+      "path": "qy-codec-aiff/err_dup_comm.aiff",
+      "sha256": "e06ac4f0f2f1c4d4f7a4ba34bfeee239460566718df31c860da6e39ee9e7f30a"
+    },
+    {
+      "path": "qy-codec-aiff/err_dup_comm.expect",
+      "sha256": "cabf0b14d411dcc76eedcc6a4923ea0d0abc948997771ea95e7338d85347434f"
+    },
+    {
+      "path": "qy-codec-aiff/err_dup_ssnd.aiff",
+      "sha256": "cd9e5296adf49868c12ca344a1bbe25e59ac5ab22212722ffcbbd42bc15f3ea7"
+    },
+    {
+      "path": "qy-codec-aiff/err_dup_ssnd.expect",
+      "sha256": "b838b63a8d993e11d9081748719d528446766ec77a79ba2f2601bb074b76a116"
+    },
+    {
+      "path": "qy-codec-aiff/err_form_size.aiff",
+      "sha256": "813eccd3df361fd263d831402ea77b39ed3b39e3a49c347817709bf2df84d727"
+    },
+    {
+      "path": "qy-codec-aiff/err_form_size.expect",
+      "sha256": "eb59a042da4e4eba4854c7da45d7eb488d523336d7cc104e2bac16870285a21a"
+    },
+    {
+      "path": "qy-codec-aiff/err_fver_size.aiff",
+      "sha256": "e23ca59a892173954188fa26057ef5817fd34930f8a81a5af96584837f99a1bd"
+    },
+    {
+      "path": "qy-codec-aiff/err_fver_size.expect",
+      "sha256": "2d47453f234928cf4e8b38bdc58e6d191e5e7f93222a3252e9dc3aaac9256c44"
+    },
+    {
+      "path": "qy-codec-aiff/err_missing_ssnd.aiff",
+      "sha256": "d1f0d2042eba3d33c5bf4f80dd9cf51bf67ed22521a4c5efc2b2624ea795816c"
+    },
+    {
+      "path": "qy-codec-aiff/err_missing_ssnd.expect",
+      "sha256": "9321f3d118a16838e9e7306bf74f500c3c77b5bb14491d264ce06d868ca77b5a"
+    },
+    {
+      "path": "qy-codec-aiff/err_no_comm.aiff",
+      "sha256": "0a597f897fc8cc0cda513f95eee35099e298a8ecf5ad73ca628e2cb84ac2481d"
+    },
+    {
+      "path": "qy-codec-aiff/err_no_comm.expect",
+      "sha256": "31e2f3dd288febaa9afc551239b0e40ae04118c7203aa6233200296e3c3a95a6"
+    },
+    {
+      "path": "qy-codec-aiff/err_sample_size_0.aiff",
+      "sha256": "a59e14f64b8fe51d794b3f30ff7cdcd461bd71ce497d1433065ecd9a85490fce"
+    },
+    {
+      "path": "qy-codec-aiff/err_sample_size_0.expect",
+      "sha256": "834895a8e1b84e7a960cf483363d5ed5b619576478c740af44c82416edd20815"
+    },
+    {
+      "path": "qy-codec-aiff/err_sample_size_33.aiff",
+      "sha256": "c3dd8014fa61fef590bafc5a84f3309b767fb594529c5024a407489e61c41508"
+    },
+    {
+      "path": "qy-codec-aiff/err_sample_size_33.expect",
+      "sha256": "1cc524245b34e0ef30cc344ad76be7d0662b665773dc04532cf8af29bc5d2929"
+    },
+    {
+      "path": "qy-codec-aiff/err_ssnd_too_short.aiff",
+      "sha256": "5cc51ab22fb92b3a2f87c1283c6fe052480e20e4fcb5b354f0bd91596c1495ff"
+    },
+    {
+      "path": "qy-codec-aiff/err_ssnd_too_short.expect",
+      "sha256": "d74f0ef08dcbffa17d92a40ec18ba8be593cb997cae3c0e2fdb985f681f9e551"
+    },
+    {
+      "path": "qy-codec-aiff/err_stray_bytes.aiff",
+      "sha256": "767b6612d3bf0df1b163f15dc7bd9b4771481edb6682076c5362d25e20adde16"
+    },
+    {
+      "path": "qy-codec-aiff/err_stray_bytes.expect",
+      "sha256": "59a1b3973b5ebffcc29cd620e6ea91bce6910be2ae20c55559e9cf7ece894554"
+    },
+    {
+      "path": "qy-codec-aiff/ext_23ni.aiff",
+      "sha256": "798ee9fc37640cd41e5f0d27bf8576a70a74df6fd4b0635074fa5fbf47c09cd1"
+    },
+    {
+      "path": "qy-codec-aiff/ext_23ni.expect",
+      "sha256": "3156bff08a45b1c716478ec73ca876391c651d8df4b8d852056072722557ba17"
+    },
+    {
+      "path": "qy-codec-aiff/ext_in24.aiff",
+      "sha256": "76fc30bcf9a0ea0c76c337a518a0161c5f0587694fdf3d33c84fb6abe223c99b"
+    },
+    {
+      "path": "qy-codec-aiff/ext_in24.expect",
+      "sha256": "aa6e92fa1317b6196675255c62f1c7c487c5d0e791cb0e65e4847a3234df56c0"
+    },
+    {
+      "path": "qy-codec-aiff/ext_raw.aiff",
+      "sha256": "a8515c95ba50e1250ee37729fa8ea81e4cc9717b4d651cd109cc16b8fba2d0b1"
+    },
+    {
+      "path": "qy-codec-aiff/ext_raw.expect",
+      "sha256": "57536b46af9e18224b4dd19e723f0bae11fe1a45f6834dcce1174ebdca44dd9e"
+    },
+    {
+      "path": "qy-codec-aiff/ext_ulaw.aiff",
+      "sha256": "5878e143321554670825a3a2350914f1051afe6ef30a44a0f7e9ed650d8b6a5b"
+    },
+    {
+      "path": "qy-codec-aiff/ext_ulaw.expect",
+      "sha256": "83bc3470e376aa03657b18fa61a95dba71a56109ade2d306ec1bfdf0a6690e4f"
+    },
+    {
+      "path": "qy-codec-aiff/trunc_data.aiff",
+      "sha256": "66603a9d9827a79e93b40371e3059a8d262848a98947f9ca1a402f375d037ac7"
+    },
+    {
+      "path": "qy-codec-aiff/trunc_data.expect",
+      "sha256": "64f1f045f34d0f92d92bdd7c7d3abd12075e531551af19ad651546e6efa2628e"
+    },
+    {
+      "path": "qy-codec-aiff/trunc_form.aiff",
+      "sha256": "5ec81cc898380ec76320f6d385fabb569c355dcbce861fc6a5c8c114c09ccf42"
+    },
+    {
+      "path": "qy-codec-aiff/trunc_form.expect",
+      "sha256": "6f8f363b756e43dadc0c09e7e165bb34c53c78ee190a1a64727a71573409495c"
+    },
+    {
+      "path": "qy-codec-aiff/trunc_header.aiff",
+      "sha256": "e068c8733dd502c826aaf7feeb74b2522571b262d667c2cab806f29a6f8fe810"
+    },
+    {
+      "path": "qy-codec-aiff/trunc_header.expect",
+      "sha256": "85801127d963995f9dd28d19957529175eaeeca3915bb99f27f11be7fa07837b"
+    },
+    {
+      "path": "qy-codec-aiff/uns_compressed_ace2.aiff",
+      "sha256": "58cdc24cab421cc3b20b34ea3e90c51a516a0f03ac99adcc11f866fb297be070"
+    },
+    {
+      "path": "qy-codec-aiff/uns_compressed_ace2.expect",
+      "sha256": "1cb10e17ece22bb28774c8a18dd5667d4f47b62a406765952a78d7360b463ef3"
+    },
+    {
+      "path": "qy-codec-aiff/uns_compressed_mac3.aiff",
+      "sha256": "c6da38e7879cb76a76dabb8f2c8096f7e23cc00d717d7e614fdd515a9a8da3a1"
+    },
+    {
+      "path": "qy-codec-aiff/uns_compressed_mac3.expect",
+      "sha256": "57c51d93672704552df9ffa00823f07d1ed15d4e59579df2cd983129cae44ab1"
+    },
+    {
+      "path": "qy-codec-aiff/uns_fver_version.aiff",
+      "sha256": "65e2ce7f0804ae08d0210040d55c535b9fad4eaaa065f7296cc416e0ffea3b2d"
+    },
+    {
+      "path": "qy-codec-aiff/uns_fver_version.expect",
+      "sha256": "bb3665773393c6f847560ffd3684a0698ba0d0f4663fd0bf1ef7e517b4c0fb32"
+    },
+    {
+      "path": "qy-codec-aiff/uns_layout_4ch.aiff",
+      "sha256": "7aaa15fd0835ccb0dbca3297bbbeaa7e6f667137bc7d475c05423d471eca652d"
+    },
+    {
+      "path": "qy-codec-aiff/uns_layout_4ch.expect",
+      "sha256": "69e5a01bc82969cfd7687282efb09f8e979f3d0fa80b488a06a1cf7b13fe9e5f"
+    },
+    {
+      "path": "qy-codec-aiff/uns_layout_5ch.aiff",
+      "sha256": "8ef55b710d1a027a6e1159b372acb0615bf84a95c4ab6b70ac4e5e41458742ac"
+    },
+    {
+      "path": "qy-codec-aiff/uns_layout_5ch.expect",
+      "sha256": "448f3b254aeb7234af183e92e2bf4dc5663dc48680428f8af7457fd1697ea1c7"
+    },
+    {
+      "path": "qy-codec-aiff/uns_layout_6ch.aiff",
+      "sha256": "8d44c6fc45b8b1c4e750ca15d998fe7d1e9242aeb2f8e94d1bdde575f12abfcc"
+    },
+    {
+      "path": "qy-codec-aiff/uns_layout_6ch.expect",
+      "sha256": "e398b6a02ef7c1dea2758a7eb9686fce1b66fc400c367b1ea8c55bc083ac22ba"
+    },
+    {
+      "path": "qy-codec-aiff/uns_layout_8ch.aiff",
+      "sha256": "c57a9a8cd87737aa6cf26ea49650e147864bdcee2977a85de38c50e4c2b2f757"
+    },
+    {
+      "path": "qy-codec-aiff/uns_layout_8ch.expect",
+      "sha256": "6d3f8dbe3a38cc23c4097f8d8528e2dd06cb1ef9bcff550f4c5975555af318df"
+    },
+    {
+      "path": "qy-codec-aiff/uns_rate_fraction.aiff",
+      "sha256": "b58dcfbc353a196c9ea6dfbdb56c9f5422e719e60e77ebfc85495701eb32484a"
+    },
+    {
+      "path": "qy-codec-aiff/uns_rate_fraction.expect",
+      "sha256": "ebc4c4b8bdbe39f8d690ff867b630d65ee030d06765c0f170ed29cb37ed7297a"
+    },
+    {
+      "path": "qy-codec-aiff/uns_rate_too_big.aiff",
+      "sha256": "c0eaa058d7c66cfcfda06560281f468d36a6e8df80e960f7929ee3631d6e29fc"
+    },
+    {
+      "path": "qy-codec-aiff/uns_rate_too_big.expect",
+      "sha256": "176a38fbf935e393d12c40b80596988b49c26c2e93a763cb91c0df04c99d28cc"
+    },
+    {
+      "path": "qy-codec-aiff/uns_rate_zero.aiff",
+      "sha256": "1c7d0c8d21608fe5906c7333d14a651d118fdd2093de443f958b2e6a41531d98"
+    },
+    {
+      "path": "qy-codec-aiff/uns_rate_zero.expect",
+      "sha256": "910e1a6808920610763cce188c9f31bf9345d7a80c03642fed0e165dac2b38db"
+    },
+    {
+      "path": "qy-codec-aiff/uns_ssnd_before_comm.aiff",
+      "sha256": "cfe1c6ef380dae75b217e7fe1c700c38002a42e97bfabd152a316a5cb151635c"
+    },
+    {
+      "path": "qy-codec-aiff/uns_ssnd_before_comm.expect",
+      "sha256": "0fe5e9e57c02a425f5040a84081ee5f7cacac3d4f5b4bf06eed8baac8827e564"
+    },
+    {
+      "path": "qy-codec-flac/cli_16_3ch_48k.flac",
+      "sha256": "b3652440698dc2b9727c733c4df184b75a9c5fe0410edbddcd26db2eea12f566"
+    },
+    {
+      "path": "qy-codec-flac/cli_16_3ch_48k.meta",
+      "sha256": "6c8c357525c4ca1f1177ddffac79154699f7f729519cedd080caa501bf68f535"
+    },
+    {
+      "path": "qy-codec-flac/cli_16_4ch_44k_quad.flac",
+      "sha256": "f9baadedfaf6502ef9f98fa00cb8505b08604a26fca862a178b451e36252d71c"
+    },
+    {
+      "path": "qy-codec-flac/cli_16_4ch_44k_quad.meta",
+      "sha256": "cebc95b1d8ffac701f9dd1637d71b81adf5e1f5c68d14c1beab9ab23f1cf6746"
+    },
+    {
+      "path": "qy-codec-flac/cli_16_6ch_48k_51_side.flac",
+      "sha256": "69dfe213d9d710997afd7e06fc68be3fcb767da770befe68c2172f94f2fc7f12"
+    },
+    {
+      "path": "qy-codec-flac/cli_16_6ch_48k_51_side.meta",
+      "sha256": "4f84eae7a7d837aecfa4741085a633a96c551df73ea96888719fb54a6b609856"
+    },
+    {
+      "path": "qy-codec-flac/cli_16_blocksize_1000.flac",
+      "sha256": "14e320efb69fecff7b839dd96d29eaf85c1352fad84a15a4059040aef158f890"
+    },
+    {
+      "path": "qy-codec-flac/cli_16_blocksize_1000.meta",
+      "sha256": "b4f89c09e9cc67e51c184d75433d83e45548df97f1841644d37e2040d26e8b1d"
+    },
+    {
+      "path": "qy-codec-flac/cli_16_blocksize_1000.s32le",
+      "sha256": "855f38f57ea29b99a6596ccf1f94282e3779a186faf4b5acce2308255d3641ae"
+    },
+    {
+      "path": "qy-codec-flac/cli_16_blocksize_16384.meta",
+      "sha256": "d2941445d9a97fa0fb7454981f15112ff63768ce5c26d8b86c7f4bee4aca9e38"
+    },
+    {
+      "path": "qy-codec-flac/cli_16_constant_channel.flac",
+      "sha256": "1aaf60b64f14d263c192ecab57fc8d5bfa1e77824a8d351c2b6a622226ec667c"
+    },
+    {
+      "path": "qy-codec-flac/cli_16_constant_channel.meta",
+      "sha256": "67055fa4dc98c67f78b482390dd574fb12bac1727dbb2773cbc197cbb90e90a4"
+    },
+    {
+      "path": "qy-codec-flac/cli_16_constant_channel.s32le",
+      "sha256": "d4200a906920591dd237bd3d19342be2ef102fdf199068d12a5d03e84f198320"
+    },
+    {
+      "path": "qy-codec-flac/cli_16_stereo_44k_default.flac",
+      "sha256": "44438ab521f6b08c09b3dd941f17adc6a09882b0215a951cd995780a7240146e"
+    },
+    {
+      "path": "qy-codec-flac/cli_16_stereo_44k_default.meta",
+      "sha256": "6ff11ac6f95d7e6c4f65655db6512d65faf6aa074031f8a0760fbb2670693ed3"
+    },
+    {
+      "path": "qy-codec-flac/cli_16_stereo_44k_default.s32le",
+      "sha256": "40da756c0b2f1a1fe5f8d153e3715a159bf7c8e4d12903f0d9c488a457525d7c"
+    },
+    {
+      "path": "qy-codec-flac/cli_16_stereo_exhaustive_ms.flac",
+      "sha256": "99086a08e36e92918c218a3adf6ea759870eed88d580e48bdd0591bffa2d8cff"
+    },
+    {
+      "path": "qy-codec-flac/cli_16_stereo_exhaustive_ms.meta",
+      "sha256": "79e3452368a8c6ead45ff406152eb88d5ef4aaf5e53c0e9c9315ab559203c5b4"
+    },
+    {
+      "path": "qy-codec-flac/cli_16_wasted_bits.flac",
+      "sha256": "8f4d588cdf5567f2b8f5e08ee72e966a5370f5bea4f36908feab5358cbaee57c"
+    },
+    {
+      "path": "qy-codec-flac/cli_16_wasted_bits.meta",
+      "sha256": "3ca0ee10c369e0caf6255e37a066e1783f1a9fcd495898b1e40cbc12c82fb010"
+    },
+    {
+      "path": "qy-codec-flac/cli_16_wasted_bits.s32le",
+      "sha256": "a66ca97dacb687758dcbd5cf8d2529e39696e203bc78f1bfd356d319379fe784"
+    },
+    {
+      "path": "qy-codec-flac/cli_24_5ch_48k.flac",
+      "sha256": "80be731aadb4c4c9724055deb19dbaafafc0704904e42c3c8f2724ecd1c6436d"
+    },
+    {
+      "path": "qy-codec-flac/cli_24_5ch_48k.meta",
+      "sha256": "13cffd32a7a38f607d76c9f7a54129296ed440574d7a9348084e08d10a39292b"
+    },
+    {
+      "path": "qy-codec-flac/cli_24_6ch_96k_51.meta",
+      "sha256": "6e421345df8a3a35a257cf4ed9088d109b7117d1adbf4b16b756413a2c3180d1"
+    },
+    {
+      "path": "qy-codec-flac/cli_24_7ch_48k_61.meta",
+      "sha256": "1f1135de0ba1b0d8e3934d3ef22c6efcaf0c0bf594107f0ebff2fba0282dc5eb"
+    },
+    {
+      "path": "qy-codec-flac/cli_24_8ch_48k_71.meta",
+      "sha256": "383ac181286d6a8dbdf64eab67f569f0ef84064b499383e2855373e1ff82dce2"
+    },
+    {
+      "path": "qy-codec-flac/cli_24_mono_96k_lpc12.flac",
+      "sha256": "74db78256d4fdee063d1b7ebb5d6db576d45f3522662eb7a7f441972e4fbc8e1"
+    },
+    {
+      "path": "qy-codec-flac/cli_24_mono_96k_lpc12.meta",
+      "sha256": "a0e3228a71c04c502a3e999474b2b145f6fbb45194ed2f0048bd9d045c532b98"
+    },
+    {
+      "path": "qy-codec-flac/cli_24_mono_96k_lpc12.s32le",
+      "sha256": "ed89e4a77620180a1a0d8086fe7317cfc25eacbb7e68b249e6fd1325b559509f"
+    },
+    {
+      "path": "qy-codec-flac/cli_24_rice2_noise.flac",
+      "sha256": "a9fc22048bf84866d210cbb2ab287253fa46b24ab7c88ca3c0a5426bfff82665"
+    },
+    {
+      "path": "qy-codec-flac/cli_24_rice2_noise.meta",
+      "sha256": "47d0efc83429de5877df627929172a871d705835dd57deec91195174c394ce3e"
+    },
+    {
+      "path": "qy-codec-flac/cli_24_rice2_noise.s32le",
+      "sha256": "173d292a2c2fa9d2e0cdf8ed2b8d0fdd7ca4e74b47aae29af3ec39758d8cdddf"
+    },
+    {
+      "path": "qy-codec-flac/cli_24_stereo_fixed_only.flac",
+      "sha256": "a51489a0a24f5338b9380d9fe20c8e9888062e23b6cd8b9e686353de7e1511a9"
+    },
+    {
+      "path": "qy-codec-flac/cli_24_stereo_fixed_only.meta",
+      "sha256": "89bb4823f0be8173b7263a35742616ccecea656651e55cddefb4ebffbf2e4144"
+    },
+    {
+      "path": "qy-codec-flac/cli_32_noise_verbatim.meta",
+      "sha256": "f4e0914280ed38395fa44b7a2e4b01084c23bce7fdc74496a7402edb2e50c7ab"
+    },
+    {
+      "path": "qy-codec-flac/cli_32_stereo_192k.meta",
+      "sha256": "e94b318915502e77bf72237f01fd4b32133b8eb19aa26bfcd43e4ffbf9ee8782"
+    },
+    {
+      "path": "qy-codec-flac/crafted_2ch_tag_side.flac",
+      "sha256": "d83c9db8323a8a1fd9ea4ca5ef73dd4b6628c60ebe99e8066cc8dde4a385bb4e"
+    },
+    {
+      "path": "qy-codec-flac/crafted_2ch_tag_side.meta",
+      "sha256": "752fb96606f59dfc3c7b6e5fd952a252f93aaeb9e3e01edcd4ada5e6429da396"
+    },
+    {
+      "path": "qy-codec-flac/crafted_2ch_tag_side.s32le",
+      "sha256": "0c42eaf00e3f9faa4e7f0b60f45d5d55b98546306584e36b650ad8063fdb34ed"
+    },
+    {
+      "path": "qy-codec-flac/crafted_3ch_no_tag.flac",
+      "sha256": "03ec62b08fe4deab8df2681440b7efc0b4857cb40dd2f42487876d2ca861b3f6"
+    },
+    {
+      "path": "qy-codec-flac/crafted_3ch_no_tag.meta",
+      "sha256": "a2b070e26cdd59ab0abc4b2a58d9e7d3840aa65f3d845a04b2a0274750e8c023"
+    },
+    {
+      "path": "qy-codec-flac/crafted_3ch_no_tag.s32le",
+      "sha256": "c51797453b87381000d440ab297b08ebc8af567211ddf4c484e9d896e760a8ef"
+    },
+    {
+      "path": "qy-codec-flac/crafted_6ch_no_tag.flac",
+      "sha256": "4baf8a3f78e2a4b91b5a18894d5ebd6a627bfd97b9d590515ec4f4615e3b0bbf"
+    },
+    {
+      "path": "qy-codec-flac/crafted_6ch_no_tag.meta",
+      "sha256": "28ee2421f3a062c912677f6f4b3efce3263f10e597d7b419864acda2d3157646"
+    },
+    {
+      "path": "qy-codec-flac/crafted_6ch_no_tag.s32le",
+      "sha256": "215a910c9ba25a3e2e347b67e171cb9720787c545a2b68071e1680903f0c7bdf"
+    },
+    {
+      "path": "qy-codec-flac/crafted_6ch_tag_side_lowercase.flac",
+      "sha256": "94db7750e7b43e2cade1e7df01feac11ac994ea6f16077cee27f4528f150d278"
+    },
+    {
+      "path": "qy-codec-flac/crafted_6ch_tag_side_lowercase.meta",
+      "sha256": "321686baa04f4253ae3258defe7fd14e03d2f4fe464a90e4e0c08aee77b1a407"
+    },
+    {
+      "path": "qy-codec-flac/crafted_6ch_tag_side_lowercase.s32le",
+      "sha256": "0fe7e89760ea1dc13232b9893b7655d02f5da9dbb87942e38168a102dde47645"
+    },
+    {
+      "path": "qy-codec-flac/err_blocking_change.flac",
+      "sha256": "7e16936ab95cdad00c88c929a4001f845d2791e6ed2d86a01021e10334b9c190"
+    },
+    {
+      "path": "qy-codec-flac/err_blocking_change.meta",
+      "sha256": "305d8782f536024196435fbe5ed61eaad2ceabe9ffeaa649c2633f4f238c7be0"
+    },
+    {
+      "path": "qy-codec-flac/err_blocking_change.s32le",
+      "sha256": "273e7f606af3651954e78977ee03b674a5d014699325083d872cc4c47b5be014"
+    },
+    {
+      "path": "qy-codec-flac/err_first_block_not_streaminfo.flac",
+      "sha256": "48bbd30822cc1d65ce63321f68f98cbbc7709e667ed0dd79e1a7b9cd12576503"
+    },
+    {
+      "path": "qy-codec-flac/err_first_block_not_streaminfo.meta",
+      "sha256": "2472abd10ef41d7213548abc8033d51d2698124081d50a47d9844546f94f3dff"
+    },
+    {
+      "path": "qy-codec-flac/err_frame_crc.flac",
+      "sha256": "a59928d4b0238e729b982d8392c7dff427817db936832f34d95d62e00548bbbc"
+    },
+    {
+      "path": "qy-codec-flac/err_frame_crc.meta",
+      "sha256": "4f27ca643ef2246b018fc5cd98087709c9e3b97ce258877cacef7f4447a44697"
+    },
+    {
+      "path": "qy-codec-flac/err_frame_crc.s32le",
+      "sha256": "8864a39dfd4aab21b3a5e97523d765b562a30e52ac56f459830ae47a30e1cd43"
+    },
+    {
+      "path": "qy-codec-flac/err_header_crc.flac",
+      "sha256": "8ff3572c9dbbc2f47b7c6a93d4e4f16b81bdc986e1861a3c54cd38ae87b1a1f2"
+    },
+    {
+      "path": "qy-codec-flac/err_header_crc.meta",
+      "sha256": "ca9c46e2462f83b5d2f64420526130fd018d2da936f7595f0bad665f9747ab72"
+    },
+    {
+      "path": "qy-codec-flac/err_lpc_precision_15.flac",
+      "sha256": "60a3007c851469d6158e22e26ebcf4320ba31b5e442cab34766e116f0d1f7c14"
+    },
+    {
+      "path": "qy-codec-flac/err_lpc_precision_15.meta",
+      "sha256": "f0c218508f13c590c0146a00ca5571d0e61c68108d6a6fec15053012cb77dba3"
+    },
+    {
+      "path": "qy-codec-flac/err_mask_tag_bad_hex.flac",
+      "sha256": "c50ee213117894f5dbe45d32bb92ac0bb021b6ada9cb0757fc40523fb74d4e76"
+    },
+    {
+      "path": "qy-codec-flac/err_mask_tag_bad_hex.meta",
+      "sha256": "5fb87d54411507741c66f2b12de58ddcf134a959c1dce1bc02f4c1ec4131de58"
+    },
+    {
+      "path": "qy-codec-flac/err_mask_tag_conflict.flac",
+      "sha256": "1d118199c0c8628912662f69c8470ff5c2d727d48914155fd322a4ba3236dc12"
+    },
+    {
+      "path": "qy-codec-flac/err_mask_tag_conflict.meta",
+      "sha256": "4819798f7b148cb796854b02f037914ff09cbb6d6e481a81e54ce78cc3892bcb"
+    },
+    {
+      "path": "qy-codec-flac/err_mask_tag_count_mismatch.flac",
+      "sha256": "8022d1020243f89e6aebadabe2b0448d4f0743f5a800d94cc30d7c5e46cf226d"
+    },
+    {
+      "path": "qy-codec-flac/err_mask_tag_count_mismatch.meta",
+      "sha256": "be0680f1dc95cf5939c489d91a6cacc12514b271c8f32141f084f8e3a2b171a2"
+    },
+    {
+      "path": "qy-codec-flac/err_mask_tag_reserved_bit.flac",
+      "sha256": "4521ae33c848ffb98c0cc997bc82296c5f117656e64f9bcfea01d5ff8f2b150f"
+    },
+    {
+      "path": "qy-codec-flac/err_mask_tag_reserved_bit.meta",
+      "sha256": "4887e6cd9923ec2dbb4a5dfa179ba289b6ce7814966dfd97080bf90ca4ced35a"
+    },
+    {
+      "path": "qy-codec-flac/err_metadata_type_127.flac",
+      "sha256": "d875e2aa14904d2fa0f04553fe106339e69f5c5d57fc9f588c1f9820fccf415d"
+    },
+    {
+      "path": "qy-codec-flac/err_metadata_type_127.meta",
+      "sha256": "621fc726170c6a31b9a15a6dfc83f1425aff4df99b8c65fe80addcd07f4f7511"
+    },
+    {
+      "path": "qy-codec-flac/err_negative_lpc_shift.flac",
+      "sha256": "f1deb1c0320eeeb0a5622a5be3d1777e188c5daf3cddb3621f6bb7061f64fdcd"
+    },
+    {
+      "path": "qy-codec-flac/err_negative_lpc_shift.meta",
+      "sha256": "06271102498ab7055cfc7d2f883215ded96cf5c88f9f18d66d3b8492bf4523fe"
+    },
+    {
+      "path": "qy-codec-flac/err_no_marker.flac",
+      "sha256": "32be06f30395eea382f9b959876f1b700f94c10ce74a62002d51f985f765f050"
+    },
+    {
+      "path": "qy-codec-flac/err_no_marker.meta",
+      "sha256": "dc81169d591f3280668e58ecbdf14c50e313898f05c42e50e46706b25aee8c81"
+    },
+    {
+      "path": "qy-codec-flac/err_nonzero_padding.flac",
+      "sha256": "90535819244393e0b2765bc91be7cf0f4d299d8d954018f41aab5989cfb9f741"
+    },
+    {
+      "path": "qy-codec-flac/err_nonzero_padding.meta",
+      "sha256": "3e4a282174d4fc8ff13b413339873823ff9808378a1ede5717f11a1a1405509d"
+    },
+    {
+      "path": "qy-codec-flac/err_partition_order.flac",
+      "sha256": "b530de9d3671626138dbcad82b7a326d3ed5f517457acf84753cee4f1290015b"
+    },
+    {
+      "path": "qy-codec-flac/err_partition_order.meta",
+      "sha256": "90302c386e2f4fa97c8bbf9bce22a147afcb2f3154b4968120c48dd342eba6fc"
+    },
+    {
+      "path": "qy-codec-flac/err_reserved_blocksize.flac",
+      "sha256": "1668e6e6ddec8a2684c0c0554ebafc9eece1695674cc2fa575416a8892a4008d"
+    },
+    {
+      "path": "qy-codec-flac/err_reserved_blocksize.meta",
+      "sha256": "6a755a23ab410fe27061ed6555f651768606c5d804fc8b8984a9e14867ba5b45"
+    },
+    {
+      "path": "qy-codec-flac/err_reserved_channels.flac",
+      "sha256": "8e03f4f89e8b5ddf92bc16b0f563175b87042f1ecee8e5895148c244ac199665"
+    },
+    {
+      "path": "qy-codec-flac/err_reserved_channels.meta",
+      "sha256": "24ee964dfda74f93b16cf9d813656953ae1c313d564294845a118d524998949e"
+    },
+    {
+      "path": "qy-codec-flac/err_residual_overflow.flac",
+      "sha256": "674224f8680099cc1e52b81cbc7dea56a0509640d4a8f18c5f3be081961f4608"
+    },
+    {
+      "path": "qy-codec-flac/err_residual_overflow.meta",
+      "sha256": "63a067e796bda21b8d24452f8149d730645e2dba916343258532d15e5171e37f"
+    },
+    {
+      "path": "qy-codec-flac/err_sample_overflow.flac",
+      "sha256": "a55e01a41748ccff703a9b0e1d805357e4306bcc7c16ebd63dd69973de385b44"
+    },
+    {
+      "path": "qy-codec-flac/err_sample_overflow.meta",
+      "sha256": "343aaef933b38ac46d8cacd54284ac94d29a16ab112043e8984b6ebe6e0e360f"
+    },
+    {
+      "path": "qy-codec-flac/err_stream_mismatch.flac",
+      "sha256": "ae7e4b993956e10d7a4452a36d0258dc571ad5359b4edf008d86519190aca9e9"
+    },
+    {
+      "path": "qy-codec-flac/err_stream_mismatch.meta",
+      "sha256": "ff4e3b111d7e8ace55bd8e5f6ec8a7a437e1ef1f61e90d437d68971780525282"
+    },
+    {
+      "path": "qy-codec-flac/err_truncated_at_frame_boundary.flac",
+      "sha256": "ba6d8d63def630d4fc72a51028d05ce461dc723bafc7ae7a75e2452a5cc3ae22"
+    },
+    {
+      "path": "qy-codec-flac/err_truncated_at_frame_boundary.meta",
+      "sha256": "866b7193b9e40ad156a190d30ea9ad82f1786547a6e0fff9833cf7b959ae260e"
+    },
+    {
+      "path": "qy-codec-flac/err_truncated_at_frame_boundary.s32le",
+      "sha256": "8864a39dfd4aab21b3a5e97523d765b562a30e52ac56f459830ae47a30e1cd43"
+    },
+    {
+      "path": "qy-codec-flac/err_truncated_mid_frame.flac",
+      "sha256": "2791f0ddb3145b91952425680fc8c5c7d98ccfb05972d9334308ba8ef1458d19"
+    },
+    {
+      "path": "qy-codec-flac/err_truncated_mid_frame.meta",
+      "sha256": "44b028395f59fb6f1a97b61214828d2c9a171286d5730116efe975b83a7605b3"
+    },
+    {
+      "path": "qy-codec-flac/err_truncated_mid_frame.s32le",
+      "sha256": "8864a39dfd4aab21b3a5e97523d765b562a30e52ac56f459830ae47a30e1cd43"
+    },
+    {
+      "path": "qy-codec-flac/err_vorbis_comment_overrun.flac",
+      "sha256": "c462feb620926bea8e5a59b5c25725972457b0f3f3772be31c8d07c02d23273a"
+    },
+    {
+      "path": "qy-codec-flac/err_vorbis_comment_overrun.meta",
+      "sha256": "bfa56455053196fb88f560a4c43a6aa6f00491f41783d5a712726f3e4cf436f0"
+    },
+    {
+      "path": "qy-codec-flac/escape_partitions.flac",
+      "sha256": "729106bc0755935f598556ed51bfaf210afa623282b51ec37ec30354254882ee"
+    },
+    {
+      "path": "qy-codec-flac/escape_partitions.meta",
+      "sha256": "da31f7f389035a7d0a1d77fd9292264c20cfcf366b527805a12db17942328593"
+    },
+    {
+      "path": "qy-codec-flac/escape_partitions.s32le",
+      "sha256": "a1572891f1a64116be3386534652a3234411be939e4cdd824e749e0e78c283e8"
+    },
+    {
+      "path": "qy-codec-flac/fixed_orders_and_lpc32.flac",
+      "sha256": "7558e727292fa998f74c9ebaa01260cd000376952d5da242a9e1d6012111d9d0"
+    },
+    {
+      "path": "qy-codec-flac/fixed_orders_and_lpc32.meta",
+      "sha256": "6c0adcc2eb34cb49b14718202bdd47cc9a1cd69656e3073f45fef77dcbb5b904"
+    },
+    {
+      "path": "qy-codec-flac/fixed_orders_and_lpc32.s32le",
+      "sha256": "41e560789ad32f0052b4727a0e86c68e5192d19c087d0cc76344327dbb1a2f67"
+    },
+    {
+      "path": "qy-codec-flac/lying_max_frame.flac",
+      "sha256": "1ff0157f06bda73d11b97b48149457a0e305e2da348610cc8b896e6dc3ae0480"
+    },
+    {
+      "path": "qy-codec-flac/lying_max_frame.meta",
+      "sha256": "f0e893830e57c050b2dedb648cff4b9db39c726a9094c08cdc38d46bcf948623"
+    },
+    {
+      "path": "qy-codec-flac/lying_max_frame.s32le",
+      "sha256": "7c0252f4ff950ddc51135193b7c8632525ba81e50575ea384b8ff7f04f5ef242"
+    },
+    {
+      "path": "qy-codec-flac/max_block_verbatim_32_stereo.meta",
+      "sha256": "e63607a89f9901e165c98290bc825277bba68e8a1fe2dda557116d912f998e57"
+    },
+    {
+      "path": "qy-codec-flac/metadata_skip.meta",
+      "sha256": "321e1ca44bd778214c2592783dc5d2a7f85e9f77bacc3532569c1a03ef7c5ec2"
+    },
+    {
+      "path": "qy-codec-flac/metadata_skip.s32le",
+      "sha256": "7c0252f4ff950ddc51135193b7c8632525ba81e50575ea384b8ff7f04f5ef242"
+    },
+    {
+      "path": "qy-codec-flac/rate_384k_stereo_24.flac",
+      "sha256": "7957c4d48de4fc7a5db339e2a182526af865a39f5855c9fa3582359e239b59ea"
+    },
+    {
+      "path": "qy-codec-flac/rate_384k_stereo_24.meta",
+      "sha256": "ac50d90f4095a0c9e9b63b8ebb2fd34861cf5ea390f680c5089b0213e3ef275f"
+    },
+    {
+      "path": "qy-codec-flac/rate_384k_stereo_24.s32le",
+      "sha256": "29ec643c49e0bde5b1bb5b34ec6fb14c468043ac08d5a3b70515bc534d06e952"
+    },
+    {
+      "path": "qy-codec-flac/rate_code12_7khz.flac",
+      "sha256": "eaa17400a0196ef4eabf57f5070329fd64ee6169638de7431d3945efdc7a3a6a"
+    },
+    {
+      "path": "qy-codec-flac/rate_code12_7khz.meta",
+      "sha256": "3ee38ceeb197a8faaa0f32878bd82997ecb765bd3a66833bac876039aca23262"
+    },
+    {
+      "path": "qy-codec-flac/rate_code12_7khz.s32le",
+      "sha256": "cac5b20e26f21a9376cb688d4b9fd35ca3687fc4ee4471ac0fc50112a1c01ad6"
+    },
+    {
+      "path": "qy-codec-flac/rate_code13_11025.flac",
+      "sha256": "b903bd83e8e5b5b9822e3f8f04bb16dd11afcc2447ab41b49c327baef94d34c4"
+    },
+    {
+      "path": "qy-codec-flac/rate_code13_11025.meta",
+      "sha256": "cfffc0d62051dd68e8206d0d27d0dd61ca74cc0953f59d9c88cb949dcefded55"
+    },
+    {
+      "path": "qy-codec-flac/rate_code13_11025.s32le",
+      "sha256": "dc755882fee897394bbdcc9d5686974bf128b3607da3647719a64728b97e77ee"
+    },
+    {
+      "path": "qy-codec-flac/rate_code14_100k.flac",
+      "sha256": "92cc6cebb15f47b0175d5065a9ec66f89ca48a7e7eb83a8b86e850c93f24d854"
+    },
+    {
+      "path": "qy-codec-flac/rate_code14_100k.meta",
+      "sha256": "d7c3620d64f8f51b05c7a94e68523910fae553ee7cc79240f2a582bf86874d97"
+    },
+    {
+      "path": "qy-codec-flac/rate_code14_100k.s32le",
+      "sha256": "3bd7f6009bb7534ea64551d04802c1aaa7a91e3a5543403fc3048ab43bdb82d7"
+    },
+    {
+      "path": "qy-codec-flac/rice2_partitions.flac",
+      "sha256": "40b61b17fe541886c53233555ad868581f9da26e2152e029392f0a824b6393c5"
+    },
+    {
+      "path": "qy-codec-flac/rice2_partitions.meta",
+      "sha256": "c9dc5726dbe25a3ca498613883a494be87e4839d1cba9e08a253804313edcfd0"
+    },
+    {
+      "path": "qy-codec-flac/rice2_partitions.s32le",
+      "sha256": "9a50ae97ce0025d75706b2ceb5d389aed417d6995c61ac51c1190aa2ef26d28d"
+    },
+    {
+      "path": "qy-codec-flac/seek_bad_table.flac",
+      "sha256": "b26f73f0d62f49cb2b3537bc2d1768a1f2a274a4f838b1eefef365643fc02247"
+    },
+    {
+      "path": "qy-codec-flac/seek_bad_table.meta",
+      "sha256": "50302105327e1e1e9fb09e6de1f778a01db82e86d6a58a939e1f851ed25aaef1"
+    },
+    {
+      "path": "qy-codec-flac/seek_bad_table.s32le",
+      "sha256": "881439996592066dc7a4b0e65b2009ea29cbfcf078a8a0f974286c13343e02de"
+    },
+    {
+      "path": "qy-codec-flac/seek_cli_notable.flac",
+      "sha256": "208c0b7080393db26be2cfab68d9c8e9f1cf782b173ace794f0e149602aa9512"
+    },
+    {
+      "path": "qy-codec-flac/seek_cli_notable.meta",
+      "sha256": "df5e65d6165491363b95f29f15baccfc28032f0e748e416b9538ba4332f9a7b0"
+    },
+    {
+      "path": "qy-codec-flac/seek_cli_notable.s32le",
+      "sha256": "cce79a930bb22fc18c6c6007c157f66683655b23889fce0c4a1502f544262a0c"
+    },
+    {
+      "path": "qy-codec-flac/seek_cli_table.flac",
+      "sha256": "9e44ce1597e09fcaede65c3405cc89c38dbc65b41ea9c42463002092aaf25584"
+    },
+    {
+      "path": "qy-codec-flac/seek_cli_table.meta",
+      "sha256": "02894467d694604ed50dbb779edfe1f3657b5b18e11cf41763d6c64d440bfe41"
+    },
+    {
+      "path": "qy-codec-flac/seek_cli_table.s32le",
+      "sha256": "cce79a930bb22fc18c6c6007c157f66683655b23889fce0c4a1502f544262a0c"
+    },
+    {
+      "path": "qy-codec-flac/seek_falsesync.flac",
+      "sha256": "b517bcaec54daaeaead787f2241f2bd7292ad56949ddf9a7db991d0bf3bfd90d"
+    },
+    {
+      "path": "qy-codec-flac/seek_falsesync.meta",
+      "sha256": "987a57c9878e49a4409563448ee44a8f205943a1c6611bc9d2a7b463fca6f111"
+    },
+    {
+      "path": "qy-codec-flac/seek_falsesync.s32le",
+      "sha256": "3f701116e42d1a29d635818b37cc2cd01bf7ba974a1bce029d6a07c9ba51f846"
+    },
+    {
+      "path": "qy-codec-flac/seek_total0.flac",
+      "sha256": "0a6d53d9bcf8b4b8d38ed3bb2e87983d8b7c90c759706bce48d46060b339f8c0"
+    },
+    {
+      "path": "qy-codec-flac/seek_total0.meta",
+      "sha256": "c681e42520a758b56ba162d9c777d745073fb2fb7b6a6762a1a3c9f1a374bedb"
+    },
+    {
+      "path": "qy-codec-flac/seek_total0.s32le",
+      "sha256": "881439996592066dc7a4b0e65b2009ea29cbfcf078a8a0f974286c13343e02de"
+    },
+    {
+      "path": "qy-codec-flac/seek_total0_table.flac",
+      "sha256": "c0a8a7d0126537bba6d6be77f8e90a04d701853b03d09f6e97e4606b14f2faeb"
+    },
+    {
+      "path": "qy-codec-flac/seek_total0_table.meta",
+      "sha256": "da1e4135f6409cf56330e9491a74d1bba3f0722380c839ca5d137c1698692efa"
+    },
+    {
+      "path": "qy-codec-flac/seek_total0_table.s32le",
+      "sha256": "881439996592066dc7a4b0e65b2009ea29cbfcf078a8a0f974286c13343e02de"
+    },
+    {
+      "path": "qy-codec-flac/seek_variable_notable.flac",
+      "sha256": "e8438684dd35d23efe9b211b4851cc1ae1c8fbb8701601355649e0004ed954fd"
+    },
+    {
+      "path": "qy-codec-flac/seek_variable_notable.meta",
+      "sha256": "9167fda41c35dc7ef9fad7ef3dd1258e4d11c458510e2ca30d5936ee5848e175"
+    },
+    {
+      "path": "qy-codec-flac/seek_variable_notable.s32le",
+      "sha256": "881439996592066dc7a4b0e65b2009ea29cbfcf078a8a0f974286c13343e02de"
+    },
+    {
+      "path": "qy-codec-flac/seek_variable_table.flac",
+      "sha256": "854efc987d933f8e18e28df906ec88439531f765600abd41732c13680df87338"
+    },
+    {
+      "path": "qy-codec-flac/seek_variable_table.meta",
+      "sha256": "9d250570bda0b913b5619236bfebe905747b137ddc0e8d71e0acc717814c89b8"
+    },
+    {
+      "path": "qy-codec-flac/seek_variable_table.s32le",
+      "sha256": "881439996592066dc7a4b0e65b2009ea29cbfcf078a8a0f974286c13343e02de"
+    },
+    {
+      "path": "qy-codec-flac/short_tail_frame.flac",
+      "sha256": "5710241351adc88d24bf4065c310b64b537125ffaf1f085bfd9bd2a60e350790"
+    },
+    {
+      "path": "qy-codec-flac/short_tail_frame.meta",
+      "sha256": "a283ea27a8897d32c236fc04912d0b2a17c9f6815c5001405e83e966e16883f5"
+    },
+    {
+      "path": "qy-codec-flac/short_tail_frame.s32le",
+      "sha256": "467c9b19ce01fbff3337b887d6105d38d70dfa87f9b5701b1b85965095bbe93f"
+    },
+    {
+      "path": "qy-codec-flac/side_33bit_extremes.flac",
+      "sha256": "46fefbd6f5987642cb78550ccd0269f0d5883c7189424637233801c3f563bebb"
+    },
+    {
+      "path": "qy-codec-flac/side_33bit_extremes.meta",
+      "sha256": "35cd1c07a428e072ef10a3aecc03c352a04fae90649f1dcf20a63f571205c3e4"
+    },
+    {
+      "path": "qy-codec-flac/side_33bit_extremes.s32le",
+      "sha256": "714d47f429e93a4987ef7bbab7b645b83f91463f79bbdb44507fad27a0e2ecd5"
+    },
+    {
+      "path": "qy-codec-flac/unknown_max_frame.flac",
+      "sha256": "9e74edd2f077a585834bb946ab5f26117646a9af6bf093278a1190f94b3f519c"
+    },
+    {
+      "path": "qy-codec-flac/unknown_max_frame.meta",
+      "sha256": "3a536e8855ca3e058101e4d710a86007fe2e29ae1fbd5d17d62027dd9b0f5ebf"
+    },
+    {
+      "path": "qy-codec-flac/unknown_max_frame.s32le",
+      "sha256": "7c0252f4ff950ddc51135193b7c8632525ba81e50575ea384b8ff7f04f5ef242"
+    },
+    {
+      "path": "qy-codec-flac/variable_blocksize_uncommon.flac",
+      "sha256": "a4fc316d366d9b3f4436c9d8a9d17d718c831491fc87a5451fdc2a7e8da59886"
+    },
+    {
+      "path": "qy-codec-flac/variable_blocksize_uncommon.meta",
+      "sha256": "2165a619f90fcf76f847d063868fe906061688f307777a6a1cd98cdd49ab1a43"
+    },
+    {
+      "path": "qy-codec-flac/variable_blocksize_uncommon.s32le",
+      "sha256": "3d20a137660c1a9ac6422923ffb4a0b987c1ccf8ee0027be2953e21963880a3d"
+    },
+    {
+      "path": "qy-codec-flac/wasted_bits.flac",
+      "sha256": "38d7a3c1ab24d6e53fffffb9ac1232a979ed93026c771f6a73b28e2f5fca62b3"
+    },
+    {
+      "path": "qy-codec-flac/wasted_bits.meta",
+      "sha256": "c16e52045789a4ebc149b4fe188f5289c49a9abfdc4f0f4351f2410611668949"
+    },
+    {
+      "path": "qy-codec-flac/wasted_bits.s32le",
+      "sha256": "5c0ce97e69a0ad0c33ce477f648445e96ce4c90290a2edfa8d49177cb7e849d0"
+    },
+    {
+      "path": "qy-codec-wav/bw64_ds64_short.expect",
+      "sha256": "6a6212c9f453a6a4e52196b69b6b15f798737831a316db90c1e56cd4673cd11d"
+    },
+    {
+      "path": "qy-codec-wav/bw64_ds64_short.wav",
+      "sha256": "29bf9d6106046887029c07be1a5c78636c48afeefb26894f5ceb6f1bd7263304"
+    },
+    {
+      "path": "qy-codec-wav/bw64_pcm24_mono_adm.expect",
+      "sha256": "c4de2263e58ca957ebacb9f9319640a5ea2fbc95631e4278c114e18a22eea510"
+    },
+    {
+      "path": "qy-codec-wav/bw64_pcm24_mono_adm.ffmpeg.s32le",
+      "sha256": "feba0ffe1a0c1214e78104ec85633954604e0c2bc4c0d9fcc5cc3f924b617216"
+    },
+    {
+      "path": "qy-codec-wav/bw64_pcm24_mono_adm.wav",
+      "sha256": "e35c92d31da5427e5f169a8cd3c7fa73ab1deb97ec1203ec0e436210f5c5b4de"
+    },
+    {
+      "path": "qy-codec-wav/bw64_riff32_used.expect",
+      "sha256": "81e66f1e20f04974a689268a0e08071d71ff377dac6bc60db6ab718e1bd5e40f"
+    },
+    {
+      "path": "qy-codec-wav/bw64_riff32_used.wav",
+      "sha256": "884466bba8baf8d1c5a3e3f7deaedf1c4f9c74f3a556778a45a7297b281ca67e"
+    },
+    {
+      "path": "qy-codec-wav/chunk_between_fmt_data.expect",
+      "sha256": "bbeab4d4784e0b87b5056138f7d5997247bcdbc3b94298007da682a15d8ab875"
+    },
+    {
+      "path": "qy-codec-wav/chunk_between_fmt_data.ffmpeg.s32le",
+      "sha256": "97c16bed662948af6562fede4cce5c49a332972a7b4b23401af8ecfd83fb449a"
+    },
+    {
+      "path": "qy-codec-wav/chunk_between_fmt_data.wav",
+      "sha256": "4b67fac612ac511ef03cf8c3f029437f89141a6820ffab608d1cefbcc87f6f85"
+    },
+    {
+      "path": "qy-codec-wav/empty_data.expect",
+      "sha256": "8b673a03b65c55da0936aff4dba87778979b67c8a2943afc69c3e211239da983"
+    },
+    {
+      "path": "qy-codec-wav/empty_data.wav",
+      "sha256": "991cd2a53281fab26a26b23f2b3d7a020e277b83978ea36796679e0952ae7575"
+    },
+    {
+      "path": "qy-codec-wav/ext12in16_stereo.expect",
+      "sha256": "05397884d2d07f499b45ebefe2d6dd72951483cb2cc54df46348d663621d354f"
+    },
+    {
+      "path": "qy-codec-wav/ext12in16_stereo.ffmpeg.s32le",
+      "sha256": "42dffbfba12d2609d5a4f48fdaca55e7296c717f4ba5487855e2a15d0aed1113"
+    },
+    {
+      "path": "qy-codec-wav/ext12in16_stereo.wav",
+      "sha256": "6a08895c2ad4b59872493354bf99ff0462204c3362fdf92ccc57eeb5c5c1b0dd"
+    },
+    {
+      "path": "qy-codec-wav/ext16_3ch_30.expect",
+      "sha256": "f3143b6fdafdf9890a415b7a1808c09a1b0ab3e0727cdda34699573dd4cd4d68"
+    },
+    {
+      "path": "qy-codec-wav/ext16_3ch_30.ffmpeg.s32le",
+      "sha256": "d7ab4b903e8f6436e88fb1371c173c755c2050dc13b206b1568244107ada1209"
+    },
+    {
+      "path": "qy-codec-wav/ext16_3ch_30.wav",
+      "sha256": "52b8e8e0e1aa88c4f8179af8eb16d180ca91ac745e7bc087363a6709ffb8e87c"
+    },
+    {
+      "path": "qy-codec-wav/ext16_6ch_51_side.expect",
+      "sha256": "01367272544012f89fb979c72047d7e9fbfedbaae60adfcd9cd2267be65890a5"
+    },
+    {
+      "path": "qy-codec-wav/ext16_6ch_51_side.ffmpeg.s32le",
+      "sha256": "4f9eba83bbe1a7543c70394877fdd83fc0813fcb137fcebaf57837321c60df7b"
+    },
+    {
+      "path": "qy-codec-wav/ext16_6ch_51_side.wav",
+      "sha256": "c91cddc031931e660ec6ca481fde8c2f387cae54407ef57adfc6323f264f9958"
+    },
+    {
+      "path": "qy-codec-wav/ext16_mono_left_mask.expect",
+      "sha256": "f84167028914b28d5d07cc9f7de62d31455ca60fab9b3377d916f71423372dd7"
+    },
+    {
+      "path": "qy-codec-wav/ext16_mono_left_mask.ffmpeg.s32le",
+      "sha256": "a3d68e17f1d2c7a0e305a4c339d27ed16676c45c635a335cc7c17f1cc66449b9"
+    },
+    {
+      "path": "qy-codec-wav/ext16_mono_left_mask.wav",
+      "sha256": "f5960265dbb9f6df4347b04d247a71a1d180bf50f5e238985feed6373daa4462"
+    },
+    {
+      "path": "qy-codec-wav/ext16_mono_mask0.expect",
+      "sha256": "de7c9091cd90545db94469cf88237027a4e2c08280aa9e842a01a0112cc11f9d"
+    },
+    {
+      "path": "qy-codec-wav/ext16_mono_mask0.ffmpeg.s32le",
+      "sha256": "a842ca0cf6b28cbbd46d34f6c116ce09b3ea132df25af9da5d4073191dbdc70b"
+    },
+    {
+      "path": "qy-codec-wav/ext16_mono_mask0.wav",
+      "sha256": "edccea5b3cbb16f05ac82bc059bc73d4fc308cb68522da96af5f4e1556c22b66"
+    },
+    {
+      "path": "qy-codec-wav/ext16_stereo_side_mask.expect",
+      "sha256": "31fdcfce6100780bd9c428edb684e3b55c587628391e34f061731e524f663a62"
+    },
+    {
+      "path": "qy-codec-wav/ext16_stereo_side_mask.ffmpeg.s32le",
+      "sha256": "ad8e267c98cdb3d506e5d87ff5583e28af986e9ea8e585abc9094aa9554968f5"
+    },
+    {
+      "path": "qy-codec-wav/ext16_stereo_side_mask.wav",
+      "sha256": "bc523344f8749af55f3e9ec2ef318120e9ea4a82139013386152a4fc2a09aad6"
+    },
+    {
+      "path": "qy-codec-wav/ext20in24_dirty_pad_bits.expect",
+      "sha256": "8f2f676c54ff56c8cba7e933c7e27cc39de4d7e7a12a1afc100906ecb765a6e5"
+    },
+    {
+      "path": "qy-codec-wav/ext20in24_dirty_pad_bits.wav",
+      "sha256": "5b013c42aafcb52304a98d08957284607ae33c8504c9ea5273dc405b72f656fd"
+    },
+    {
+      "path": "qy-codec-wav/ext20in24_mono_center.expect",
+      "sha256": "b39a2b03eae4fa0c4202008ba79e05eff2f54e4332af1b880bbce4332666033d"
+    },
+    {
+      "path": "qy-codec-wav/ext20in24_mono_center.ffmpeg.s32le",
+      "sha256": "2b4c69625564f8f346fffeba8c704896599072e35e9d15291c4eb7e14b627970"
+    },
+    {
+      "path": "qy-codec-wav/ext20in24_mono_center.wav",
+      "sha256": "cb7b2bac483518c589775b984ae1bbde529e99816cdcbcd728348cbf269fe690"
+    },
+    {
+      "path": "qy-codec-wav/ext24_4ch_quad.expect",
+      "sha256": "a27a7858c0088d1e606bdc06acb1d4413c97454eafe6b9ba9c9b2cdfe93fbf96"
+    },
+    {
+      "path": "qy-codec-wav/ext24_4ch_quad.ffmpeg.s32le",
+      "sha256": "2c963fd04ff20cde840518420e71003d5fb83ac659e43918b03b54714313613f"
+    },
+    {
+      "path": "qy-codec-wav/ext24_4ch_quad.wav",
+      "sha256": "5a0f907b137e3c4ab79583d15ec8f4680d24605de21073632ad8b0124e9691cd"
+    },
+    {
+      "path": "qy-codec-wav/ext24_8ch_71.expect",
+      "sha256": "8120fe248934be05325650f1adf97432c76423499e3d4ba934bf54f44e1b7b76"
+    },
+    {
+      "path": "qy-codec-wav/ext24_8ch_71.ffmpeg.s32le",
+      "sha256": "56ac23b93a3fb9ab4970c7ea4d1dffe6b2620fac042640f8355780777c4d6ceb"
+    },
+    {
+      "path": "qy-codec-wav/ext24_8ch_71.wav",
+      "sha256": "7efb1f0860ba85bd7ee5a057557f8794ad1c8ed89f9ac4bc282def4bd12a22cc"
+    },
+    {
+      "path": "qy-codec-wav/ext24_stereo_cb24.expect",
+      "sha256": "940251ada50a2f8b23c04783e22476ff8ac1af8ed3dbb942fcafdc83e267200b"
+    },
+    {
+      "path": "qy-codec-wav/ext24_stereo_cb24.ffmpeg.s32le",
+      "sha256": "563e3b54a76937fdac66eea70f7ec13a96161155e10f70f0dcfae42d7bbd9f86"
+    },
+    {
+      "path": "qy-codec-wav/ext24_stereo_cb24.wav",
+      "sha256": "870cf2da095d33a8f0e02df194309294bc56a3b4d0660dde145d1cede6db9747"
+    },
+    {
+      "path": "qy-codec-wav/ext24in32_6ch_51.expect",
+      "sha256": "b860e75d74053b6e8edd713a9df3fc7c8eecfaadd3cc1ea6e55817da6520b9bd"
+    },
+    {
+      "path": "qy-codec-wav/ext24in32_6ch_51.ffmpeg.s32le",
+      "sha256": "e4783798e70fbba94d1df47bc0a1569dce0a6f5e5b5549b9d7360b6ed623e806"
+    },
+    {
+      "path": "qy-codec-wav/ext24in32_6ch_51.wav",
+      "sha256": "9fefa179a6e38a531d0354c9381517c7201077efff130ad20fb2253df8a7046e"
+    },
+    {
+      "path": "qy-codec-wav/ext24in32_stereo_192k.expect",
+      "sha256": "1ef354b7de86cb4f20109e1e6996138dd637dcc63732807dfc30ddaeb59daa9d"
+    },
+    {
+      "path": "qy-codec-wav/ext24in32_stereo_192k.ffmpeg.s32le",
+      "sha256": "f74572efeb7116c12d737d84da2ab064e931ae48d69899f5ba86dc18b676bc80"
+    },
+    {
+      "path": "qy-codec-wav/ext24in32_stereo_192k.wav",
+      "sha256": "dab92f34550db47879e2d237352f4383d9a7f446ac65a3b6b9f2a0bfa071f1bb"
+    },
+    {
+      "path": "qy-codec-wav/ext32_stereo.expect",
+      "sha256": "12c3969c08cec46b474db7cd0e03b244005779b90b39af3ba9cf1df2d5f87c81"
+    },
+    {
+      "path": "qy-codec-wav/ext32_stereo.ffmpeg.s32le",
+      "sha256": "94011e6ec0479b060825219e11d7eca82298df6f63ccbd2e84ff4e076daa4ff8"
+    },
+    {
+      "path": "qy-codec-wav/ext32_stereo.wav",
+      "sha256": "f1a6070c6a5c942d3137b93fbe1aa2927bda151d8ff68614b2a5223265ac24a1"
+    },
+    {
+      "path": "qy-codec-wav/ext6in8_dirty_pad_bits.expect",
+      "sha256": "209016e2394bbbfa2c6c20004d8d67f94491d1ff77cbc2d270011a2a08bc4a2d"
+    },
+    {
+      "path": "qy-codec-wav/ext6in8_dirty_pad_bits.wav",
+      "sha256": "273c5d399de98a38f0e4704c2d57387207be989074c7337e9aab878d3dc235b1"
+    },
+    {
+      "path": "qy-codec-wav/ext6in8_mono.expect",
+      "sha256": "ac64b5e9bdaf6550d657b45cbf99be11c3aa4bf74652cb2ecce1a2e98e028189"
+    },
+    {
+      "path": "qy-codec-wav/ext6in8_mono.ffmpeg.s32le",
+      "sha256": "bd9825ebd7b8d0faf3fb08a49e8725d69fbd08c7fad033af4687d31aaf5a2754"
+    },
+    {
+      "path": "qy-codec-wav/ext6in8_mono.wav",
+      "sha256": "7ff1fb02b8ec3d094b02146a57679d88b82131617e5f5fef84148e17c69808d9"
+    },
+    {
+      "path": "qy-codec-wav/ext8_stereo.expect",
+      "sha256": "e9501cadf5d7852fe8b05823f24605393c49e815985b8ef4fe8e6cd923cfeb23"
+    },
+    {
+      "path": "qy-codec-wav/ext8_stereo.ffmpeg.s32le",
+      "sha256": "d7fdcd4efe246ce876fe14ec5172ee998227849e80e3ce0e273b24f1858b818b"
+    },
+    {
+      "path": "qy-codec-wav/ext8_stereo.wav",
+      "sha256": "af1fccca0de5986a6bf0e64a2005e2eab3d8b3dace7e7d711e4fd11885ad4ae8"
+    },
+    {
+      "path": "qy-codec-wav/final_pad_missing.expect",
+      "sha256": "df8e24546a7396a655275bd940d94d59674456a0644d414657e88ea836cf1bf7"
+    },
+    {
+      "path": "qy-codec-wav/final_pad_missing.ffmpeg.s32le",
+      "sha256": "cd54ea44a4d791d5b0cf25d46173963c992cc2deb2a8cdd8e0cac0fc1f95de2a"
+    },
+    {
+      "path": "qy-codec-wav/final_pad_missing.wav",
+      "sha256": "a991868a0d27f503cf9a341760b54c14deeb364338dd8dc49a8274b6aaaed483"
+    },
+    {
+      "path": "qy-codec-wav/fix_data_odd_partial_then_list.expect",
+      "sha256": "3d9c6c1eb334cee7598c0eb02d4479ef6050c0932ddabedff15b7d3d0f8f2087"
+    },
+    {
+      "path": "qy-codec-wav/fix_data_odd_partial_then_list.ffmpeg.s32le",
+      "sha256": "bf99994de26f7899ff5fa7c8246c3f9a0c146584d0e0136eaa011dd2ba723bb1"
+    },
+    {
+      "path": "qy-codec-wav/fix_data_odd_partial_then_list.wav",
+      "sha256": "a410ffa22eb38357b689d745e9b79e875eae0f0697264e6a28edcce71baa97a9"
+    },
+    {
+      "path": "qy-codec-wav/fix_data_partial_frame.expect",
+      "sha256": "f1b73b8479117574d0043e654b48eb5190978faabe79785f0633f6cb070519d8"
+    },
+    {
+      "path": "qy-codec-wav/fix_data_partial_frame.ffmpeg.s32le",
+      "sha256": "43b87fee89f52b06283bbbc3031c517b0e4e728a4471d19cc6a8404557d70434"
+    },
+    {
+      "path": "qy-codec-wav/fix_data_partial_frame.wav",
+      "sha256": "d55f0d782e5f4bc9006367eadc62362acf049c66a7d12301f0a30c9bf8cd1234"
+    },
+    {
+      "path": "qy-codec-wav/fix_ext24_6ch_partial_frame.expect",
+      "sha256": "4e443deb56242ff1fb4a4bc9365628de2c88e0b58602acd54f6b6ac705417bf9"
+    },
+    {
+      "path": "qy-codec-wav/fix_ext24_6ch_partial_frame.ffmpeg.s32le",
+      "sha256": "68b82174a736a1684fcf486d1ef43e02ce73b5ec3cac43e00fef4a7aaf9870f3"
+    },
+    {
+      "path": "qy-codec-wav/fix_ext24_6ch_partial_frame.wav",
+      "sha256": "3c140a99d8be01c4e45e01e4e921c56c1eed8ca22e485ad9e060bee0fe343471"
+    },
+    {
+      "path": "qy-codec-wav/fix_ffmpeg_pipe.expect",
+      "sha256": "0bc922b5164a1bf325f1b8bbed4afc95b9ea4de14a0be349a5399b5b40a154d2"
+    },
+    {
+      "path": "qy-codec-wav/fix_ffmpeg_pipe.ffmpeg.s32le",
+      "sha256": "a04dd11621801705b24431f2cb494f23081ace73dfd6973e48ce50e76a8b72c1"
+    },
+    {
+      "path": "qy-codec-wav/fix_ffmpeg_pipe.wav",
+      "sha256": "f1dde4d93224cce0ee9e9477e1e4d03e4fa8c7ebd5092e36cdf8a610c04927ed"
+    },
+    {
+      "path": "qy-codec-wav/fix_list_after_data_beyond_riff.expect",
+      "sha256": "22dc4aa82eaba85c596c68a00dcbac3fc774271e3f0507a4f13dc9dce4a08449"
+    },
+    {
+      "path": "qy-codec-wav/fix_list_after_data_beyond_riff.ffmpeg.s32le",
+      "sha256": "7112216c1c612a27aaac20e21d510e9ec9ca6a81162ccf751bed3eb631f09358"
+    },
+    {
+      "path": "qy-codec-wav/fix_list_after_data_beyond_riff.wav",
+      "sha256": "00865b4cc79a0961d9cd1221096f016f56eaec40328502536019d6298e94c772"
+    },
+    {
+      "path": "qy-codec-wav/fix_pcm8_partial_frame.expect",
+      "sha256": "f56366bf337d6e70b8df0cc85f3ef6a6e5fed1e74ae86290c2b7988314c60572"
+    },
+    {
+      "path": "qy-codec-wav/fix_pcm8_partial_frame.ffmpeg.s32le",
+      "sha256": "d999f73e300d252ee6e17165d2631b3f3bd8c715024a55aa606d83b93969caf7"
+    },
+    {
+      "path": "qy-codec-wav/fix_pcm8_partial_frame.wav",
+      "sha256": "c7f7b12c81b167cd387dfd36f1eb20ee15bbf1308818e77ccbf08c9ed167ac4d"
+    },
+    {
+      "path": "qy-codec-wav/fix_pipe_ext24_partial_tail.expect",
+      "sha256": "74797b4a454e6b1aa2f18e603ebe59bd24d9f43fa21ae58d32c5f1970457c49c"
+    },
+    {
+      "path": "qy-codec-wav/fix_pipe_ext24_partial_tail.ffmpeg.s32le",
+      "sha256": "e89ca5875d1993eaa6477eb5177f195cbe32d38fea78beeb0f2deb0424b0e931"
+    },
+    {
+      "path": "qy-codec-wav/fix_pipe_ext24_partial_tail.wav",
+      "sha256": "3412ba3fc4ed909c8798bf0c57addbb80377cf9648dac892662ccd5431f35d3d"
+    },
+    {
+      "path": "qy-codec-wav/fix_riff_fffffffe.expect",
+      "sha256": "871ec769c3f704e8d4bdae6dfec5730d9075543e8dcdc472692c5c9014cc055d"
+    },
+    {
+      "path": "qy-codec-wav/fix_riff_fffffffe.ffmpeg.s32le",
+      "sha256": "4b334fcae5d68831a8d6f016c3aa4ca17ccb42251ba6d92470e9ba9a2cf4b35c"
+    },
+    {
+      "path": "qy-codec-wav/fix_riff_fffffffe.wav",
+      "sha256": "4374b6a0b12579e6d6fac2e76b8340b18f204a4be0e66d303748eb7b72d2fe02"
+    },
+    {
+      "path": "qy-codec-wav/fix_riff_is_file_size.expect",
+      "sha256": "82dad67a4e45117d7b97dabef02cffeca870836a896c1d84886eccc4749fa05f"
+    },
+    {
+      "path": "qy-codec-wav/fix_riff_is_file_size.ffmpeg.s32le",
+      "sha256": "3c72820ee68e5d221ff909869faa40571e173686a6ef07b09102f4f72bab3489"
+    },
+    {
+      "path": "qy-codec-wav/fix_riff_is_file_size.wav",
+      "sha256": "f947a0b5e85e1f4ef6433ee48f9fad9b2c8771a9fbbcde4b11e873f2e4428f21"
+    },
+    {
+      "path": "qy-codec-wav/fix_riff_long.expect",
+      "sha256": "78f2f9e513bcf047f2258e352e9c1b8e0af088a8817fc03ef151fe260e20da78"
+    },
+    {
+      "path": "qy-codec-wav/fix_riff_long.ffmpeg.s32le",
+      "sha256": "34d3670edf4ac018dc319eac7aea5d3a208faee6546bf09a913a41852dcdf7a5"
+    },
+    {
+      "path": "qy-codec-wav/fix_riff_long.wav",
+      "sha256": "dd5c56418b038220bb9bc0b4efca8ffb91a492cea4e82e3bdd734a46b23b01ee"
+    },
+    {
+      "path": "qy-codec-wav/fix_riff_long_by_2.expect",
+      "sha256": "839272d1222ba1704ec4273b679922c12bc66d124edfb74865421f2bb2846bbb"
+    },
+    {
+      "path": "qy-codec-wav/fix_riff_long_by_2.ffmpeg.s32le",
+      "sha256": "9b4899b4b6965b87e50bf9b82406d45631a41815fae297ecee73202580ed0331"
+    },
+    {
+      "path": "qy-codec-wav/fix_riff_long_by_2.wav",
+      "sha256": "465ca25426e96b3693c9218e675bff7b66fa0123c1e6a7135b117be8ecd3a117"
+    },
+    {
+      "path": "qy-codec-wav/fix_riff_long_partial_tail.expect",
+      "sha256": "c6a1a0d22012385e37093874ac249434024b03098b65eb2ce6d2d9cc9933f3b3"
+    },
+    {
+      "path": "qy-codec-wav/fix_riff_long_partial_tail.ffmpeg.s32le",
+      "sha256": "e97ceb1f2809924834fe7e56dcc4b24203b0eb958002bcfdfe5b08741144e805"
+    },
+    {
+      "path": "qy-codec-wav/fix_riff_long_partial_tail.wav",
+      "sha256": "d277e2b13308482ccd729c34ced1c07e6da49c75f39672d4fcbbc792cdbe398d"
+    },
+    {
+      "path": "qy-codec-wav/fix_riff_placeholder.expect",
+      "sha256": "3d2b0c9c71122dd03d4fee43b56a3de0ed027700d142502cc48f90fe880c89d2"
+    },
+    {
+      "path": "qy-codec-wav/fix_riff_placeholder.ffmpeg.s32le",
+      "sha256": "3f797be67630e3f01930e4ef7af51af21be213cd29a80e39e8de020255c222ff"
+    },
+    {
+      "path": "qy-codec-wav/fix_riff_placeholder.wav",
+      "sha256": "b8b20a02d7e536e511edb69f223c0c8e9be350d6105d16be850ba04315b2292c"
+    },
+    {
+      "path": "qy-codec-wav/fix_riff_short.expect",
+      "sha256": "f3b92c23130f9887f061820e6abc2fc7c64aea23c2732f1d7a13bb61cba65fb6"
+    },
+    {
+      "path": "qy-codec-wav/fix_riff_short.ffmpeg.s32le",
+      "sha256": "67d7dc082ab4fcbfc2aa70bcd49cc5c3e6fcfa2e98feee33455e69e7816daf28"
+    },
+    {
+      "path": "qy-codec-wav/fix_riff_short.wav",
+      "sha256": "c91ea5cd9c6348aa8688a33ef678be6cc42934286c529f7296958f83d3ffb938"
+    },
+    {
+      "path": "qy-codec-wav/fix_riff_short_partial_frame.expect",
+      "sha256": "7a76cdda5e646e05dd09a605426cc330fba4b74ce2fbe0ea4c485775e801d1bc"
+    },
+    {
+      "path": "qy-codec-wav/fix_riff_short_partial_frame.ffmpeg.s32le",
+      "sha256": "a2d33f1342dc0b09d5192f99290d756364dd0119af888ceaedc91bb390b5f2b3"
+    },
+    {
+      "path": "qy-codec-wav/fix_riff_short_partial_frame.wav",
+      "sha256": "3844606a8a4522feb098a334fa8744fab4fd0883ca21004f77885e96dd21dda3"
+    },
+    {
+      "path": "qy-codec-wav/fix_trailing_chunk_cut.expect",
+      "sha256": "026ab8c981aa844590aa1405fe1308ea1b9fd081f14c1afc963007de7a787168"
+    },
+    {
+      "path": "qy-codec-wav/fix_trailing_chunk_cut.ffmpeg.s32le",
+      "sha256": "04aab9e8fc2ba03619476ee0227901635edf8272132b8205c79d55e4fe5236ae"
+    },
+    {
+      "path": "qy-codec-wav/fix_trailing_chunk_cut.wav",
+      "sha256": "1e9b3737bb81196b032707b846fa4144dc9aa8327584d78d26685ac560c36c0a"
+    },
+    {
+      "path": "qy-codec-wav/float/bw64_f32_fact_dummy_ignored.expect",
+      "sha256": "55419c56bc6db92cb5a824e5dcd5ab91610ad6d6e380085e0525decb8d029f98"
+    },
+    {
+      "path": "qy-codec-wav/float/bw64_f32_fact_dummy_ignored.wav",
+      "sha256": "63e5d8b9c666b77a772eff9ce246e57a57fe1532f4ea4739221c3c0d6d41d59e"
+    },
+    {
+      "path": "qy-codec-wav/float/f16_tag3.expect",
+      "sha256": "5817332e01a55c37191d5fd90ab190553420ceb12ad919fcf860df9304680900"
+    },
+    {
+      "path": "qy-codec-wav/float/f16_tag3.wav",
+      "sha256": "a225cb5124f58954338ee41f99b3adf85cb99a9bd9c2e705efe4b2226bd61892"
+    },
+    {
+      "path": "qy-codec-wav/float/f24_ext.expect",
+      "sha256": "5817332e01a55c37191d5fd90ab190553420ceb12ad919fcf860df9304680900"
+    },
+    {
+      "path": "qy-codec-wav/float/f24_ext.wav",
+      "sha256": "3010a06356d6febd0f1deda9f89741455cdce7a6f2627bcb1693edc83c7cd83b"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_ext_valid24.expect",
+      "sha256": "3a7c58d13efaa34369f6c02f9a1c0e642c8b1e041e4e27e9ff08e39af00f630b"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_ext_valid24.wav",
+      "sha256": "743c35042371b3da9943c1ee2a8986ccce57b1469f68d3c758de70bf57f17d91"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_fact_after_data.expect",
+      "sha256": "db68d835119adb627d368e25795d26f2fe1388281e5b2a6b5543eeedbc5c2204"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_fact_after_data.wav",
+      "sha256": "9c95b9cb848108e3f466adfb7311023e6687139dff3c5a514f4ab2f6eda19917"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_fact_duplicate.expect",
+      "sha256": "88ffad532c69f7e6079febd092f582d5f9ff367900a777843b915b93ed35386e"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_fact_duplicate.wav",
+      "sha256": "e5cbf2ee7d33be642807ca83417bc5cae8d9603d5c52fe8aced3d9a2f4d83a53"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_fact_first_list.expect",
+      "sha256": "c445e74701a5c753a629ce1adc87188da5b2dfbe8776dffffe9515186936030b"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_fact_first_list.ffmpeg32.s32le",
+      "sha256": "5cc38c00418d0857cd0a8e83ffe7376dce4fdec957b1f12f62e26f3904cb3e9e"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_fact_first_list.wav",
+      "sha256": "1d434e87847204f8ae8d89343d4704459381f93792c97a6b7477de9fe9c76c47"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_fact_mismatch.expect",
+      "sha256": "15d3719ff5d95adcb44b8b2e75be9c25a4bfef479d17ce0e289cddc9dddcbfc8"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_fact_mismatch.wav",
+      "sha256": "dceef0b053dd69ba50f6457f6e8d39f34e2bed32be21bcbbedc1e02d0179c741"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_fact_placeholder.expect",
+      "sha256": "fc3b2d9e0aec32e1dcd83db968dc6485a1fa849b1bac7b81194a6f45273419aa"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_fact_placeholder.wav",
+      "sha256": "8b3c2d2cf022ec2124bd5c55af80974457d8bb83b00753c988dc47355d6f447f"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_mono_48k_ext.expect",
+      "sha256": "327f91bba22f5ba591bc503a622529a96e5a9b0b419de7d044881669dd4b1772"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_mono_48k_ext.ffmpeg32.s32le",
+      "sha256": "38ba0cf4dd0c0930769e5cd58117cd8eab4414a1fea5659926240b50ab6ebd84"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_mono_48k_ext.wav",
+      "sha256": "b73ea93c2d6618a3a9cb55aa6c1f78075a6789e675d89429b65a95d40427e1b9"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_no_fact.expect",
+      "sha256": "db68d835119adb627d368e25795d26f2fe1388281e5b2a6b5543eeedbc5c2204"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_no_fact.wav",
+      "sha256": "12c63cd30e14d0a377f5e9b63f8c658627484e2b2221db4b0c41789cd73b628a"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_pipe_placeholder.expect",
+      "sha256": "4f853b7565c029614ea6063699feab871eed268a931add8f5d927c378ccaeee8"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_pipe_placeholder.wav",
+      "sha256": "0c0900aaa032954806ff36c734f4cdfcbae0b740312a0cdddd5b2321180a8e1d"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_specials.expect",
+      "sha256": "a33e672a7456395c78a2d5721565ae19e384b2d5109f66070ac7813ece9eba24"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_specials.wav",
+      "sha256": "3db12a8bf4dd8b6e89d508f4bf28802318a2af5083cedcdd634e28bb1f5d0d32"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_stereo_44k_tag3.expect",
+      "sha256": "4a63beacf4cf1ae0d56437132bb0ec189e884b3e4c0d8d07a04d3807b123130a"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_stereo_44k_tag3.ffmpeg32.s32le",
+      "sha256": "d37f99dc3a9cb98a08385cac457c4eb835a23b475f8cae9d4ecdafc512640e41"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_stereo_44k_tag3.wav",
+      "sha256": "552cf09383305cc296812fb45cb8c6e3bc51e9798c35c306bb01c1694ba90701"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_truncated.expect",
+      "sha256": "4eeeb13df1f4465929f3030f32e6cad2e3d8164a9ab87a4cd32d59ce089b3e9c"
+    },
+    {
+      "path": "qy-codec-wav/float/f32_truncated.wav",
+      "sha256": "8845e3882d199357c68795f96b19739748cac912bd546b0385dcada928b6b4bc"
+    },
+    {
+      "path": "qy-codec-wav/float/f64_51_48k_ext.expect",
+      "sha256": "258196b92ca09db892244246aa6abef3d1b9cd15b4a09709ebba50016185ab4a"
+    },
+    {
+      "path": "qy-codec-wav/float/f64_51_48k_ext.ffmpeg32.s32le",
+      "sha256": "a7fe356c9c28462ed2f6f3b915f5ddeedd6114f934c9718ee2bc76ae7dfd0bf7"
+    },
+    {
+      "path": "qy-codec-wav/float/f64_51_48k_ext.wav",
+      "sha256": "1dbba520a6bf91cd979812bbb8a7cda65ed404b1c8f71ea77f2939a45ef6db25"
+    },
+    {
+      "path": "qy-codec-wav/float/f64_specials.expect",
+      "sha256": "eaba56937b38d0abcddcdfde04a80344a9c632a37610b79244fa093b7846d6b9"
+    },
+    {
+      "path": "qy-codec-wav/float/f64_specials.wav",
+      "sha256": "b8c4a727a8adb2f84fe91f0e88ac81e4358e78fdf95493983468bc57c92257e7"
+    },
+    {
+      "path": "qy-codec-wav/float/f64_stereo_96k_tag3.expect",
+      "sha256": "f68f3216b940b4de2e40c84d5967bb2667cac60ade249968ee39945e288a5670"
+    },
+    {
+      "path": "qy-codec-wav/float/f64_stereo_96k_tag3.ffmpeg32.s32le",
+      "sha256": "9b7f0b1270360e71cfa40cc6f169b114f3e4da2b4520ef69fc8bfa3964913701"
+    },
+    {
+      "path": "qy-codec-wav/float/f64_stereo_96k_tag3.wav",
+      "sha256": "61a18235263b227da60cbaa451c8593322f20ba0bd2da0312944ca4c55785a7c"
+    },
+    {
+      "path": "qy-codec-wav/float/rf64_f32_fact_ds64.expect",
+      "sha256": "eb5d6841799dd4cd38184ce387d4d1cf6b84da5c26124f8e813b2d927b1384dd"
+    },
+    {
+      "path": "qy-codec-wav/float/rf64_f32_fact_ds64.wav",
+      "sha256": "8bbd9ae07cc828b7e80f4093d59ecd460ab8fa6f1b5e35ce499d3dd1b43e2c9b"
+    },
+    {
+      "path": "qy-codec-wav/float/rf64_f32_fact_mismatch.expect",
+      "sha256": "e77c93a74e3168483d19ade2ceed1c0524e8b72d77997f6559c7b7e7543a8145"
+    },
+    {
+      "path": "qy-codec-wav/float/rf64_f32_fact_mismatch.wav",
+      "sha256": "ed478d291a111a479d31fbd9ab27153ad1103de420e01bb0f573b8bb73112d26"
+    },
+    {
+      "path": "qy-codec-wav/float/rf64_f64_mono_no_fact.expect",
+      "sha256": "fd44d18fed0336682f04e6773701846755976122cb080ec18a564d595206313a"
+    },
+    {
+      "path": "qy-codec-wav/float/rf64_f64_mono_no_fact.wav",
+      "sha256": "de771edc30304cdbcfca1e28e2dfa058c000addfdef6fab98a30b9f8b79f7e6f"
+    },
+    {
+      "path": "qy-codec-wav/mal_block_align.expect",
+      "sha256": "ff0e5058b02d1b3f3123ef960a4ceda048032a6ee1ad83356510f2d27c4816fa"
+    },
+    {
+      "path": "qy-codec-wav/mal_block_align.wav",
+      "sha256": "e6e3e156c8f6ed85a73a726be408a970769e19f29967aa3282e56032196f0e22"
+    },
+    {
+      "path": "qy-codec-wav/mal_cbsize_small.expect",
+      "sha256": "ff0e5058b02d1b3f3123ef960a4ceda048032a6ee1ad83356510f2d27c4816fa"
+    },
+    {
+      "path": "qy-codec-wav/mal_cbsize_small.wav",
+      "sha256": "3b1c9a81167241ebdd63ec4c45f760322bbcbf3262e6169d21293294dfea0cdb"
+    },
+    {
+      "path": "qy-codec-wav/mal_channels0.expect",
+      "sha256": "ff0e5058b02d1b3f3123ef960a4ceda048032a6ee1ad83356510f2d27c4816fa"
+    },
+    {
+      "path": "qy-codec-wav/mal_channels0.wav",
+      "sha256": "fd18fd0717386b3625dd72535096f5180c55fcc1ee7c2b0d9206c94d573a0fc0"
+    },
+    {
+      "path": "qy-codec-wav/mal_chunk_before_data_beyond_riff.expect",
+      "sha256": "ff0e5058b02d1b3f3123ef960a4ceda048032a6ee1ad83356510f2d27c4816fa"
+    },
+    {
+      "path": "qy-codec-wav/mal_chunk_before_data_beyond_riff.wav",
+      "sha256": "bc640465c6c4483431eb239666b3d4678bdb48b7502c69b5bb7b3f5fb6907e13"
+    },
+    {
+      "path": "qy-codec-wav/mal_data_before_fmt.expect",
+      "sha256": "ff0e5058b02d1b3f3123ef960a4ceda048032a6ee1ad83356510f2d27c4816fa"
+    },
+    {
+      "path": "qy-codec-wav/mal_data_before_fmt.wav",
+      "sha256": "bdd685548f3bfbec78ad77c754c767701fce1cb14be600dc10a2ddd00a247292"
+    },
+    {
+      "path": "qy-codec-wav/mal_dup_data.expect",
+      "sha256": "22421e6018db1d1db52ee4f93201e431231c571d8393f79673aae83186371f58"
+    },
+    {
+      "path": "qy-codec-wav/mal_dup_data.wav",
+      "sha256": "ac92b308dd7839ebea6edfe9dde78c1b8a63d7cd56c8f5f251cdf39caf6ed64e"
+    },
+    {
+      "path": "qy-codec-wav/mal_dup_fmt.expect",
+      "sha256": "ff0e5058b02d1b3f3123ef960a4ceda048032a6ee1ad83356510f2d27c4816fa"
+    },
+    {
+      "path": "qy-codec-wav/mal_dup_fmt.wav",
+      "sha256": "3e3993f37af2da361b769e0fd275c519263c4dea52f2e433cdb49089d845828e"
+    },
+    {
+      "path": "qy-codec-wav/mal_ext_container_not_byte.expect",
+      "sha256": "ff0e5058b02d1b3f3123ef960a4ceda048032a6ee1ad83356510f2d27c4816fa"
+    },
+    {
+      "path": "qy-codec-wav/mal_ext_container_not_byte.wav",
+      "sha256": "dd08b1779f0935974bc5b269bdff7571159b6ff670ed97f2a910442127ac05b5"
+    },
+    {
+      "path": "qy-codec-wav/mal_ext_fmt_short.expect",
+      "sha256": "ff0e5058b02d1b3f3123ef960a4ceda048032a6ee1ad83356510f2d27c4816fa"
+    },
+    {
+      "path": "qy-codec-wav/mal_ext_fmt_short.wav",
+      "sha256": "3ec867f0bbd4d20b3a45f7f2e98e0fc37f0aa6e40cef5407f6d3b23c4198e1c5"
+    },
+    {
+      "path": "qy-codec-wav/mal_fmt_short.expect",
+      "sha256": "ff0e5058b02d1b3f3123ef960a4ceda048032a6ee1ad83356510f2d27c4816fa"
+    },
+    {
+      "path": "qy-codec-wav/mal_fmt_short.wav",
+      "sha256": "8b09f5ed9784f77270945571e088039779c46b3586a921b853f8299c8439b761"
+    },
+    {
+      "path": "qy-codec-wav/mal_mask_too_many_bits.expect",
+      "sha256": "ff0e5058b02d1b3f3123ef960a4ceda048032a6ee1ad83356510f2d27c4816fa"
+    },
+    {
+      "path": "qy-codec-wav/mal_mask_too_many_bits.wav",
+      "sha256": "9e031ddadfa7605cfea713e4954728a9c07c1674b32e65147c0532d7aa3a52ba"
+    },
+    {
+      "path": "qy-codec-wav/mal_no_data.expect",
+      "sha256": "ff0e5058b02d1b3f3123ef960a4ceda048032a6ee1ad83356510f2d27c4816fa"
+    },
+    {
+      "path": "qy-codec-wav/mal_no_data.wav",
+      "sha256": "5214564ca5ba32915b6e58d73c8a1333386b26659e47086980abc683f14f6d9d"
+    },
+    {
+      "path": "qy-codec-wav/mal_not_riff.expect",
+      "sha256": "ff0e5058b02d1b3f3123ef960a4ceda048032a6ee1ad83356510f2d27c4816fa"
+    },
+    {
+      "path": "qy-codec-wav/mal_not_riff.wav",
+      "sha256": "10c105ede185e144c3e36c706eb20c52cf15e70da3bbf15fe29b42f3c1926922"
+    },
+    {
+      "path": "qy-codec-wav/mal_not_wave.expect",
+      "sha256": "ff0e5058b02d1b3f3123ef960a4ceda048032a6ee1ad83356510f2d27c4816fa"
+    },
+    {
+      "path": "qy-codec-wav/mal_not_wave.wav",
+      "sha256": "a08944084b3b416b14caff1cc44aa731d46f458067be71e8764e1c301d6c2440"
+    },
+    {
+      "path": "qy-codec-wav/mal_pipe_block_align.expect",
+      "sha256": "ff0e5058b02d1b3f3123ef960a4ceda048032a6ee1ad83356510f2d27c4816fa"
+    },
+    {
+      "path": "qy-codec-wav/mal_pipe_block_align.wav",
+      "sha256": "d7327c1869070ce32715e6d00fde2a150fdf2918029fb71d9237b7115d5259aa"
+    },
+    {
+      "path": "qy-codec-wav/mal_rate0.expect",
+      "sha256": "ff0e5058b02d1b3f3123ef960a4ceda048032a6ee1ad83356510f2d27c4816fa"
+    },
+    {
+      "path": "qy-codec-wav/mal_rate0.wav",
+      "sha256": "b68a04591baae0e5b52eaf81fd8350d4bb2f0b7a82110040f4aac3a6b2318754"
+    },
+    {
+      "path": "qy-codec-wav/mal_riff_placeholder_data_zero.expect",
+      "sha256": "ff0e5058b02d1b3f3123ef960a4ceda048032a6ee1ad83356510f2d27c4816fa"
+    },
+    {
+      "path": "qy-codec-wav/mal_riff_placeholder_data_zero.wav",
+      "sha256": "d8fd39b2f584c61a1600e69f28fe6943e13da7c997b4695b003ac88b540c97a0"
+    },
+    {
+      "path": "qy-codec-wav/mal_riff_placeholder_dup_data.expect",
+      "sha256": "a73958be6239c3cc018fcf9d9dd0b18a6aa14e3492ee0dc2173d76a08ef4ece4"
+    },
+    {
+      "path": "qy-codec-wav/mal_riff_placeholder_dup_data.wav",
+      "sha256": "dee95014de8ac89ef78b149ed6ac81f5502a767ed9143d811b8e6c80a29fb29a"
+    },
+    {
+      "path": "qy-codec-wav/mal_riff_size_lt4.expect",
+      "sha256": "ff0e5058b02d1b3f3123ef960a4ceda048032a6ee1ad83356510f2d27c4816fa"
+    },
+    {
+      "path": "qy-codec-wav/mal_riff_size_lt4.wav",
+      "sha256": "0375adc28f9d8a829ac49c4244f20023fbcde53427834a54ce86864df7114d99"
+    },
+    {
+      "path": "qy-codec-wav/mal_tail_lt8_in_riff.expect",
+      "sha256": "22421e6018db1d1db52ee4f93201e431231c571d8393f79673aae83186371f58"
+    },
+    {
+      "path": "qy-codec-wav/mal_tail_lt8_in_riff.wav",
+      "sha256": "3835f69b1619d2cfc5dafad2989db22d4bac3f8f6f5b4b900249de7ff0008fb7"
+    },
+    {
+      "path": "qy-codec-wav/mal_valid_gt_container.expect",
+      "sha256": "ff0e5058b02d1b3f3123ef960a4ceda048032a6ee1ad83356510f2d27c4816fa"
+    },
+    {
+      "path": "qy-codec-wav/mal_valid_gt_container.wav",
+      "sha256": "15f7824bf7c2ca43533efb31478bc0a4ed3dbe695aa64924299ccee45f9f41be"
+    },
+    {
+      "path": "qy-codec-wav/mal_valid_zero.expect",
+      "sha256": "ff0e5058b02d1b3f3123ef960a4ceda048032a6ee1ad83356510f2d27c4816fa"
+    },
+    {
+      "path": "qy-codec-wav/mal_valid_zero.wav",
+      "sha256": "c4b6eee82badf1f9bed31ab5d96a2ed7242b9d007d4710604fbd14699c55c57b"
+    },
+    {
+      "path": "qy-codec-wav/pcm16_dts14_near_miss.expect",
+      "sha256": "df7d6afa054834e200fd76e0c7527b6ab7119d68ac0157d3ad314ec36ed45063"
+    },
+    {
+      "path": "qy-codec-wav/pcm16_dts14_near_miss.ffmpeg.s32le",
+      "sha256": "643fcd1a99410a330a3a25414371614d3239a38c40bfba023bf0c4352cb0bc0e"
+    },
+    {
+      "path": "qy-codec-wav/pcm16_dts14_near_miss.wav",
+      "sha256": "f09269a305080b2b94fdfcaf8e8b43028bac512c0fdd89957c3aa80c9a23ea78"
+    },
+    {
+      "path": "qy-codec-wav/pcm16_dts16_sync_clipped.expect",
+      "sha256": "1e8969a7cb1d82587f98e1ef6a69f82319a434807b327926f776e798b5ace0fc"
+    },
+    {
+      "path": "qy-codec-wav/pcm16_dts16_sync_clipped.ffmpeg.s32le",
+      "sha256": "85ed5f6ea9e2b82227b853a888c92ff59e2e90f4806c32f72ef03a5ac649dc29"
+    },
+    {
+      "path": "qy-codec-wav/pcm16_dts16_sync_clipped.wav",
+      "sha256": "2f0c3e4d7d53ee6c6c7d8e46c8fcadade7104f5ab540012cc74fdfdcf11d6d55"
+    },
+    {
+      "path": "qy-codec-wav/pcm16_mono_8k_fmt18.expect",
+      "sha256": "a7b6d1693dae71b50b0cb4fdc4b66f9a4f0855f29e584c927b67a67b49c87ee5"
+    },
+    {
+      "path": "qy-codec-wav/pcm16_mono_8k_fmt18.ffmpeg.s32le",
+      "sha256": "63a1a058f64c3c607b7f14c3b0b3395e950c7d1baad16583f14cb6ac51427a8c"
+    },
+    {
+      "path": "qy-codec-wav/pcm16_mono_8k_fmt18.wav",
+      "sha256": "6fc0d1c6ad59c547d84cae641f9ab5ee7867e59af557324af4ba506c3e4d1e1c"
+    },
+    {
+      "path": "qy-codec-wav/pcm16_stereo_384k.expect",
+      "sha256": "2cd5a34ce9922d36016184e7af435e469b3fd245936fd7dcbd1863358991bd4a"
+    },
+    {
+      "path": "qy-codec-wav/pcm16_stereo_384k.ffmpeg.s32le",
+      "sha256": "39c096930242dcdf57a0fa5cb7db1a450cae6172b4324c51b942afaf1f764ccd"
+    },
+    {
+      "path": "qy-codec-wav/pcm16_stereo_384k.wav",
+      "sha256": "34e46df00aacf371560e96476be3c568dfbbc01020829c78222304628ffc2d37"
+    },
+    {
+      "path": "qy-codec-wav/pcm16_stereo_44k.expect",
+      "sha256": "cdbe40ced1245c5234e9dcd2a8f15e34d5cca87535bd82c936fb99658a3546a8"
+    },
+    {
+      "path": "qy-codec-wav/pcm16_stereo_44k.ffmpeg.s32le",
+      "sha256": "54c57b948a9b40d509d8ba06c87cd0f6f310accb3416d197f27d0d827e580301"
+    },
+    {
+      "path": "qy-codec-wav/pcm16_stereo_44k.wav",
+      "sha256": "74b0d37f56b2cb5494f9bb48055d395ea0f3cd50e7e68ff491f29aab5dddfc55"
+    },
+    {
+      "path": "qy-codec-wav/pcm24_mono_48k_odd_list.expect",
+      "sha256": "e4ee435c2fb87bf95bcd96a642d6e27387b4111405ba9ec95b4370affdb9143f"
+    },
+    {
+      "path": "qy-codec-wav/pcm24_mono_48k_odd_list.ffmpeg.s32le",
+      "sha256": "eb5687e9a6014673a0d19f3b11f25ece8516f273fd15d98ee44850942f38da02"
+    },
+    {
+      "path": "qy-codec-wav/pcm24_mono_48k_odd_list.wav",
+      "sha256": "1ad79ba42eac5d1fa450bb1f33430906d107a65c327a5824f67108189bf33c2d"
+    },
+    {
+      "path": "qy-codec-wav/pcm24_stereo_large.wav",
+      "sha256": "443ff0840e985ca34810c7d572a35966c6bf0404c99a09673311c168001b1bbc"
+    },
+    {
+      "path": "qy-codec-wav/pcm32_stereo_96k.expect",
+      "sha256": "b2b6c09d26d824f64fdc1eaf07dfeed3234f5f81ff345d2dad9938b130e68b8b"
+    },
+    {
+      "path": "qy-codec-wav/pcm32_stereo_96k.ffmpeg.s32le",
+      "sha256": "7d078e548143e1acc9ad3171608e76ed8a881fab3105bd017bc396ea1b6c7e9b"
+    },
+    {
+      "path": "qy-codec-wav/pcm32_stereo_96k.wav",
+      "sha256": "67b24ae3541ad4a974e1b015304657129eeff78c8b02bb8a78eb6c76e7bae50f"
+    },
+    {
+      "path": "qy-codec-wav/pcm8_mono_8k_odd.expect",
+      "sha256": "372bab96ac6e6ed4d8f85b6c1fb578b1a1328b050d329a2f34fa6ab6e61b9e8c"
+    },
+    {
+      "path": "qy-codec-wav/pcm8_mono_8k_odd.ffmpeg.s32le",
+      "sha256": "5a0824c2080786eb94936a1bbcf3e9c7ecc4335ffad5f3204d91ea466cc992ab"
+    },
+    {
+      "path": "qy-codec-wav/pcm8_mono_8k_odd.wav",
+      "sha256": "342a024b847cbd4cffe411640134cc2fb7106ac96730b058507eb1bc169102d5"
+    },
+    {
+      "path": "qy-codec-wav/pcm8_stereo_44k.expect",
+      "sha256": "87f3fca3f6930fc89cc806164bb1940cfb7b10de6788afd7c14553550869cafa"
+    },
+    {
+      "path": "qy-codec-wav/pcm8_stereo_44k.ffmpeg.s32le",
+      "sha256": "3597683f7940b5e228ff730885cce07f94af91294b7361415283deca5054cbf9"
+    },
+    {
+      "path": "qy-codec-wav/pcm8_stereo_44k.wav",
+      "sha256": "8d054bcafec7b87348592691cd0f8fb6a6572dfb680e459c111fe46e6cb62ab4"
+    },
+    {
+      "path": "qy-codec-wav/rf64_data32_used.expect",
+      "sha256": "81e66f1e20f04974a689268a0e08071d71ff377dac6bc60db6ab718e1bd5e40f"
+    },
+    {
+      "path": "qy-codec-wav/rf64_data32_used.wav",
+      "sha256": "1003bbbacaa8d07a2ff61e372eb06a94cdd9c951fd2d3ea22e22db453bb500c7"
+    },
+    {
+      "path": "qy-codec-wav/rf64_data_5gib_short.expect",
+      "sha256": "38fe16c829f63838920d6734346a69c039544fb94b9419408b5ffa7e791b79e5"
+    },
+    {
+      "path": "qy-codec-wav/rf64_data_5gib_short.wav",
+      "sha256": "3c26380c6bf8488670f356795adc18c4c331de76f865359316acabaff829b73f"
+    },
+    {
+      "path": "qy-codec-wav/rf64_ds64_duplicate.expect",
+      "sha256": "ec5788ef7b98d795d1e8e4497c5eadf233178d91ab7a09224f58fdb153ca6df1"
+    },
+    {
+      "path": "qy-codec-wav/rf64_ds64_duplicate.wav",
+      "sha256": "41191d53b742a8624a6ce091448a1a005b284dc0d77ae7d72f4729ac969a7439"
+    },
+    {
+      "path": "qy-codec-wav/rf64_ds64_in_riff_skipped.expect",
+      "sha256": "045f1ff2513a665f1dd5631c1bd44f5b4bc6012953c4debec0f6289824ed6a87"
+    },
+    {
+      "path": "qy-codec-wav/rf64_ds64_in_riff_skipped.ffmpeg.s32le",
+      "sha256": "fe7d5dd12123c5f83b19219a8536a3cbb918c890b989d3cbb7756377bd05e44d"
+    },
+    {
+      "path": "qy-codec-wav/rf64_ds64_in_riff_skipped.wav",
+      "sha256": "a8761be5615539bc589f887cac6e902be6bc16a047986a5c63d81ab0d631c1bc"
+    },
+    {
+      "path": "qy-codec-wav/rf64_ext24in32_51_data32.expect",
+      "sha256": "d5a7092e51122a721829e036dc39bedcb295067caf4001d0af0194c6c67a5a0e"
+    },
+    {
+      "path": "qy-codec-wav/rf64_ext24in32_51_data32.ffmpeg.s32le",
+      "sha256": "1112b91a167782fc5b57bb91525020330b6082a64eabb04c0cb99b74ba326cda"
+    },
+    {
+      "path": "qy-codec-wav/rf64_ext24in32_51_data32.wav",
+      "sha256": "d07e1eaf487c220b371fa7c3bdb5f55991c9fc2cc40c6d4baa3a8cca34b6e0e8"
+    },
+    {
+      "path": "qy-codec-wav/rf64_ffmpeg_pipe.expect",
+      "sha256": "6e41842ad79da0bd771f8285bf1b76e917b94920d1a9e7eb0bfacc84d34e4673"
+    },
+    {
+      "path": "qy-codec-wav/rf64_ffmpeg_pipe.wav",
+      "sha256": "a7f5c2c9f099ed32b26b2a0e2c8f3b55904610ee75d2cfa327b5bbf0732c2a9d"
+    },
+    {
+      "path": "qy-codec-wav/rf64_ffmpeg_seekable.expect",
+      "sha256": "aefebc13d9a042b84db932cc5dbfbc9b49d5911d0b28f1d28237ac712059abc0"
+    },
+    {
+      "path": "qy-codec-wav/rf64_ffmpeg_seekable.ffmpeg.s32le",
+      "sha256": "4fc17d524c601f3cc5c1664f67eaf179e4fd159103582be0a7250314670c19c4"
+    },
+    {
+      "path": "qy-codec-wav/rf64_ffmpeg_seekable.wav",
+      "sha256": "4fa7b924b8f31d8b537514cd51257f2d1ede5a710397529a1ecae3d655021b0c"
+    },
+    {
+      "path": "qy-codec-wav/rf64_no_ds64.expect",
+      "sha256": "957c251a90f1a2b7a1be568ca466bb03afaaf770a4801a9b851acff65692d1fc"
+    },
+    {
+      "path": "qy-codec-wav/rf64_no_ds64.wav",
+      "sha256": "b8e55d3eaa2194056c09cab4630eccf80e158df8bf06d03d9b0fdbbfe613d18b"
+    },
+    {
+      "path": "qy-codec-wav/rf64_no_table_entry.expect",
+      "sha256": "9b5ca90b1d93dc9df26b120b741997ea8537bc975b3ee9a6a27e16b9a153c436"
+    },
+    {
+      "path": "qy-codec-wav/rf64_no_table_entry.wav",
+      "sha256": "a87a1a68896a47c8a00d0cb8f4d9eff528d7cb61b9a29c7811b122b6024c60ef"
+    },
+    {
+      "path": "qy-codec-wav/rf64_partial_tail.expect",
+      "sha256": "3d484affb0f9acbd5f395eabb581df5605dd7c736f470f512d7fc768ce880021"
+    },
+    {
+      "path": "qy-codec-wav/rf64_partial_tail.wav",
+      "sha256": "2329e18d201ba8f4e57489c73ad7285cd2fd9589b00186fa150ed367b57fe75d"
+    },
+    {
+      "path": "qy-codec-wav/rf64_pcm16_stereo.expect",
+      "sha256": "d656585025a0a573c204dcad9b5860094f07d9bba19f7e8c924f07b238777f21"
+    },
+    {
+      "path": "qy-codec-wav/rf64_pcm16_stereo.ffmpeg.s32le",
+      "sha256": "f1b28622cb78c9d18f48881418787a0d01d6e8d7c1bf226af4a45aa34fee6d01"
+    },
+    {
+      "path": "qy-codec-wav/rf64_pcm16_stereo.wav",
+      "sha256": "bcad71d36039bbb53427c1d715733be22795041f5c77dd7f77aec2dfca15eba5"
+    },
+    {
+      "path": "qy-codec-wav/rf64_pipe_placeholder.expect",
+      "sha256": "bae291eb621debcb624b91f48036257fe00cc984201cd7087ca44cde001ac534"
+    },
+    {
+      "path": "qy-codec-wav/rf64_pipe_placeholder.wav",
+      "sha256": "a76ec5cc181118a21f3f8979e72af88671fa07a13915a7f05d39800a1e798d69"
+    },
+    {
+      "path": "qy-codec-wav/rf64_riff_longer.expect",
+      "sha256": "ed00b1abaac7bc11f193c80e82fca755c3644adee9eb5ce50aa41840ade3cf7f"
+    },
+    {
+      "path": "qy-codec-wav/rf64_riff_longer.wav",
+      "sha256": "0141ce7db7077634a98b191dc7ff3e848e3f5ae3a5465f95137c4dab76682002"
+    },
+    {
+      "path": "qy-codec-wav/rf64_riff_too_small.expect",
+      "sha256": "d4a2fe18f82793474f46d899cba48ef44824cbb1e1d167ba07c92c50bf419fd0"
+    },
+    {
+      "path": "qy-codec-wav/rf64_riff_too_small.wav",
+      "sha256": "13c8919ddbaf7d08deafa897f467b6ac1f2fbcf9617264682fc7618f374cfbed"
+    },
+    {
+      "path": "qy-codec-wav/rf64_table_capacity.expect",
+      "sha256": "62f90329ecc3819f86279d792f3ef9c3fe7081a06d97bc704a7ad02d812d649f"
+    },
+    {
+      "path": "qy-codec-wav/rf64_table_capacity.wav",
+      "sha256": "c3f10126d239127822c34c7412c9294def7d49cc459431e46b6f9edae8d865ce"
+    },
+    {
+      "path": "qy-codec-wav/rf64_table_junk.expect",
+      "sha256": "7febd6b5823f5e0ac921fe82c7145dbc36059a3d81cfd28ca6cb28f75ecd5e87"
+    },
+    {
+      "path": "qy-codec-wav/rf64_table_junk.wav",
+      "sha256": "1ec34ce0bd153619da65ec92ebecb1da89f5c2d5fe64e495ab545e0a1e2cbc39"
+    },
+    {
+      "path": "qy-codec-wav/rf64_table_overrun.expect",
+      "sha256": "78563ff9c0671f55fa3e1f5db33cf4fe6ab0c4d70512ea45f9edac6707a0d79f"
+    },
+    {
+      "path": "qy-codec-wav/rf64_table_overrun.wav",
+      "sha256": "2410a73663fbd42100861bcf0ef088c0e1665c2fcd6220486d2eebc7fadebeed"
+    },
+    {
+      "path": "qy-codec-wav/trailing_bytes_after_riff.expect",
+      "sha256": "a823c7b6500d595c3857081e7e8ff0b479598b8a27e71491c112415dbc7852bd"
+    },
+    {
+      "path": "qy-codec-wav/trailing_bytes_after_riff.wav",
+      "sha256": "9320c292ce72319410ce87b932e4af29c627ff07dee58da24748df463edf5725"
+    },
+    {
+      "path": "qy-codec-wav/trunc_arecord_placeholder.expect",
+      "sha256": "8549a258c6ad9873122ea6cb6015b106c694538253721a8560992b31d4c3eac3"
+    },
+    {
+      "path": "qy-codec-wav/trunc_arecord_placeholder.ffmpeg.s32le",
+      "sha256": "ecd7a240366dd457f4ca4da228aa3b2f78b74fd9bf0f86cadca25da7f83d6fb8"
+    },
+    {
+      "path": "qy-codec-wav/trunc_arecord_placeholder.wav",
+      "sha256": "d4e7714b9106d4d10aae13625fbc027baf40faa0f3f14fbecb3836864cab716b"
+    },
+    {
+      "path": "qy-codec-wav/trunc_data_fffffffe.expect",
+      "sha256": "4fa2edba84fefefb6cd758d00c43146bf55e336e4ac5643298b0ecee6a2ef40e"
+    },
+    {
+      "path": "qy-codec-wav/trunc_data_fffffffe.ffmpeg.s32le",
+      "sha256": "642051c9ab87eb8e74b59a5ce3e3c48f9d4ccd23be777fe87ca338a9fead2ab5"
+    },
+    {
+      "path": "qy-codec-wav/trunc_data_fffffffe.wav",
+      "sha256": "703e3a3a3f8a2db8477d1806315935904889c44a936e2164eb9f2315291992be"
+    },
+    {
+      "path": "qy-codec-wav/trunc_data_short_frame_boundary.expect",
+      "sha256": "715cea2bbe03e2068be737cfd982d9480f7bff55d07ea56bee772660c64e4b66"
+    },
+    {
+      "path": "qy-codec-wav/trunc_data_short_frame_boundary.ffmpeg.s32le",
+      "sha256": "b7b56f5247e008b4db3d3a8f996a17227e83fec2ec49217f09297bd0e6b11458"
+    },
+    {
+      "path": "qy-codec-wav/trunc_data_short_frame_boundary.wav",
+      "sha256": "bd89221efbf07be791eef5292acf83f564eb1ff7180807b748d20fd702724e6a"
+    },
+    {
+      "path": "qy-codec-wav/trunc_empty_file.expect",
+      "sha256": "ffeb57a3c90fd7a2d9ef0ff65e39cfa89a6dcd0402a1a805c8cf360164e365e7"
+    },
+    {
+      "path": "qy-codec-wav/trunc_empty_file.wav",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "qy-codec-wav/trunc_in_fmt.expect",
+      "sha256": "ffeb57a3c90fd7a2d9ef0ff65e39cfa89a6dcd0402a1a805c8cf360164e365e7"
+    },
+    {
+      "path": "qy-codec-wav/trunc_in_fmt.wav",
+      "sha256": "33f76a39631fabcad22b2bb11c8e962784e4f864c60ebff98351b296cf3d6494"
+    },
+    {
+      "path": "qy-codec-wav/trunc_mid_frame.expect",
+      "sha256": "b056a34093bfc3253e6a55af327fb0e8363644372c2459c8b138693c74f9a85a"
+    },
+    {
+      "path": "qy-codec-wav/trunc_mid_frame.wav",
+      "sha256": "21c43373cf65598e64d817535a32c18770192760fed1f5e2aeb25cf65570dd66"
+    },
+    {
+      "path": "qy-codec-wav/trunc_riff_header.expect",
+      "sha256": "ffeb57a3c90fd7a2d9ef0ff65e39cfa89a6dcd0402a1a805c8cf360164e365e7"
+    },
+    {
+      "path": "qy-codec-wav/trunc_riff_header.wav",
+      "sha256": "89e894c2989ecfba41e727766abfa937180fc22bb2010aeae717410d0b21afa3"
+    },
+    {
+      "path": "qy-codec-wav/unknown_chunks_odd.expect",
+      "sha256": "56405d218bb025a40f16ac02629a17ca587bc6da9dbda70f9a82b5ec8de99ef5"
+    },
+    {
+      "path": "qy-codec-wav/unknown_chunks_odd.ffmpeg.s32le",
+      "sha256": "2ea0e95768fd2b71396c552fc255b8ce39fdb288431e111ef0ed26574e6ab8e6"
+    },
+    {
+      "path": "qy-codec-wav/unknown_chunks_odd.wav",
+      "sha256": "a6e15a140cc7a776935b763a738ea289bd2bba294308993a2bfc15b9cfaea13f"
+    },
+    {
+      "path": "qy-codec-wav/unsup_3ch.expect",
+      "sha256": "68b2a174ce59a17be35390e1af91f9b6ef2130ef5df1975f109b9c3b52bd5ba0"
+    },
+    {
+      "path": "qy-codec-wav/unsup_3ch.wav",
+      "sha256": "a1272d5374df3157b1f802ddad51a95b8a2e5574212533c05c185a3ed766053e"
+    },
+    {
+      "path": "qy-codec-wav/unsup_6ch_mask0.expect",
+      "sha256": "68b2a174ce59a17be35390e1af91f9b6ef2130ef5df1975f109b9c3b52bd5ba0"
+    },
+    {
+      "path": "qy-codec-wav/unsup_6ch_mask0.wav",
+      "sha256": "0cf0ecb392ed64e3c2c35bed1b3b1e1b6ec88784fe8793a1cc6c6174ed63f46c"
+    },
+    {
+      "path": "qy-codec-wav/unsup_6ch_mask_fewer_bits.expect",
+      "sha256": "68b2a174ce59a17be35390e1af91f9b6ef2130ef5df1975f109b9c3b52bd5ba0"
+    },
+    {
+      "path": "qy-codec-wav/unsup_6ch_mask_fewer_bits.wav",
+      "sha256": "416ec01bbc881306cf463fb88ee7861be185a22e341ca3b3c4cf0bbe77c9150f"
+    },
+    {
+      "path": "qy-codec-wav/unsup_6ch_mask_reserved_bit.expect",
+      "sha256": "68b2a174ce59a17be35390e1af91f9b6ef2130ef5df1975f109b9c3b52bd5ba0"
+    },
+    {
+      "path": "qy-codec-wav/unsup_6ch_mask_reserved_bit.wav",
+      "sha256": "3100953e53917c8c7ac015a3f3fa73bda86576f72e9d0af63d1e242a36b712e4"
+    },
+    {
+      "path": "qy-codec-wav/unsup_6ch_pcm_tag1.expect",
+      "sha256": "68b2a174ce59a17be35390e1af91f9b6ef2130ef5df1975f109b9c3b52bd5ba0"
+    },
+    {
+      "path": "qy-codec-wav/unsup_6ch_pcm_tag1.wav",
+      "sha256": "a0a110499172a5a04a34fda1ae431ef7ea5c6d0298ddc61e28f4a616f8b4bebd"
+    },
+    {
+      "path": "qy-codec-wav/unsup_adpcm_tag2.expect",
+      "sha256": "68b2a174ce59a17be35390e1af91f9b6ef2130ef5df1975f109b9c3b52bd5ba0"
+    },
+    {
+      "path": "qy-codec-wav/unsup_adpcm_tag2.wav",
+      "sha256": "c5451cd03dd5c687235961c8589d9d556ee73e3a2dec4afb5650f910b70db419"
+    },
+    {
+      "path": "qy-codec-wav/unsup_bits64.expect",
+      "sha256": "68b2a174ce59a17be35390e1af91f9b6ef2130ef5df1975f109b9c3b52bd5ba0"
+    },
+    {
+      "path": "qy-codec-wav/unsup_bits64.wav",
+      "sha256": "9090d5ad9254b9dd82525e69cf3851b0f13306aa1672c29f1ffa1216980aa98e"
+    },
+    {
+      "path": "qy-codec-wav/unsup_dts14_be_after_silence.expect",
+      "sha256": "f75f397d418ebf9bb039e49d47943ecf60e913e3e596a6a80db2fca21b32b08d"
+    },
+    {
+      "path": "qy-codec-wav/unsup_dts14_be_after_silence.wav",
+      "sha256": "997ca7e5e0aadc87a1b29cfd942c23b22a7122f932d48e07534fd4cbad0d4de3"
+    },
+    {
+      "path": "qy-codec-wav/unsup_dts14_le_cd.expect",
+      "sha256": "c8329bd0ffb052c1262b3ece18e9e5d813d7862d921f8404d6df037ffefecfa5"
+    },
+    {
+      "path": "qy-codec-wav/unsup_dts14_le_cd.wav",
+      "sha256": "cf8c6bdecf8ed00486da8e398e2c1b618746441da3cedc98093f9c7f4a410c23"
+    },
+    {
+      "path": "qy-codec-wav/unsup_dts16_be.expect",
+      "sha256": "6c9b11dd356307850d968e2abd00b2e131361cac23f52496633f77a1fc01a312"
+    },
+    {
+      "path": "qy-codec-wav/unsup_dts16_be.wav",
+      "sha256": "4a828e3c38f0ae01678f805ef8052593e842c6b206d5f620495fd1f2d719a9e8"
+    },
+    {
+      "path": "qy-codec-wav/unsup_dts16_le.expect",
+      "sha256": "6c9b11dd356307850d968e2abd00b2e131361cac23f52496633f77a1fc01a312"
+    },
+    {
+      "path": "qy-codec-wav/unsup_dts16_le.wav",
+      "sha256": "06898644aea1da1c5ce334ab4ba83edac77acf90f1d2a8f753136b728838da3c"
+    },
+    {
+      "path": "qy-codec-wav/unsup_iec61937_ac3.expect",
+      "sha256": "91e7061820bef9657d5226030aff639919a231f7099f3f53c90213b7ef5a989b"
+    },
+    {
+      "path": "qy-codec-wav/unsup_iec61937_ac3.wav",
+      "sha256": "33d710ce964fd00d9256576b174b4a976bee2fd072651001f1e37a6583787003"
+    },
+    {
+      "path": "qy-codec-wav/unsup_pcm_bits12.expect",
+      "sha256": "68b2a174ce59a17be35390e1af91f9b6ef2130ef5df1975f109b9c3b52bd5ba0"
+    },
+    {
+      "path": "qy-codec-wav/unsup_pcm_bits12.wav",
+      "sha256": "cf73cad2bacf966df960322bee24e7e6976e09ff0c050d26780eb40128a56757"
+    },
+    {
+      "path": "qy-codec-wav/unsup_rifx.expect",
+      "sha256": "68b2a174ce59a17be35390e1af91f9b6ef2130ef5df1975f109b9c3b52bd5ba0"
+    },
+    {
+      "path": "qy-codec-wav/unsup_rifx.wav",
+      "sha256": "d65ca48c2bd31878e792beb392d8b74061ec75b59a7b248769aa2b1e913bea3b"
+    }
+  ]
+}

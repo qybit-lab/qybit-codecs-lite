@@ -1,0 +1,36 @@
+[package]
+name = "qy-codecs-lite-desktop"
+description = "QyBit Lite X1 desktop assembly and diagnostics (std)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = ["aac", "mp3"]
+aac = ["qy-codecs-lite/aac"]
+mp3 = ["qy-codecs-lite/mp3"]
+
+[dependencies]
+qy-codec-auto.workspace = true
+qy-codec-aac.workspace = true
+qy-codec-flac.workspace = true
+qy-codec-mp4.workspace = true
+qy-core.workspace = true
+qy-codecs-lite = { path = "../qy-codecs-lite" }
+qy-player.workspace = true
+
+[dev-dependencies]
+qy-codec-mp3.workspace = true
+qy-codec-aac.workspace = true
+qy-codec-alac.workspace = true
+qy-host-embedded.workspace = true
+qy-pcm-format.workspace = true
+qy-codec-auto.workspace = true
+qy-codec-flac.workspace = true
+qy-ext-demo.workspace = true
+qy-testkit.workspace = true
+
+[lints]
+workspace = true
