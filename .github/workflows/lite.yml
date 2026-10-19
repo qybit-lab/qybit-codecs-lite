@@ -1,0 +1,75 @@
+name: lite-codecs
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install 1.97.0 --profile minimal --component clippy,rustfmt --target thumbv7em-none-eabihf
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: bash tools/verify_lite.sh
+      - run: rustup target add --toolchain 1.97.0 x86_64-unknown-linux-musl
+      - run: cargo +1.97.0 build --locked --release -p qybit-lite --features gui --bins --target x86_64-unknown-linux-musl
+      - run: cargo +1.97.0 xtask smoke target/x86_64-unknown-linux-musl/release/qybit-lite --output dist/smoke
+      - run: cargo +1.97.0 xtask package x86_64-unknown-linux-musl
+      - run: cargo +1.97.0 xtask verify-package dist/qybit-lite-0.1.0-linux-x86_64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qybit-lite-linux-x86_64
+          path: |
+            dist/*.zip
+            dist/linux-x86_64-manifest.json
+            dist/smoke/result.json
+          if-no-files-found: error
+  fuzz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install nightly-2026-10-17 --profile minimal
+      - run: cargo +nightly-2026-10-17 install cargo-fuzz --version 0.13.2 --locked
+      - name: Seed and fuzz final decoder and assembly
+        run: |
+          cargo +nightly-2026-10-17 xtask seed-base
+          cargo +nightly-2026-10-17 run --locked -p qy-codec-alac --example seed_alac_corpus -- fuzz/corpus/lite_decode
+          cargo +nightly-2026-10-17 run --locked -p qy-codec-aac --example seed_aac_corpus -- fuzz/corpus/lite_decode
+          cargo +nightly-2026-10-17 run --locked -p qy-codec-mp3 --example seed_mp3_corpus -- fuzz/corpus/lite_decode
+          cargo +nightly-2026-10-17 run --locked -p qy-codec-mp3 --example seed_mp3_corpus -- fuzz/corpus/mp3_decode
+          cargo +nightly-2026-10-17 run --locked -p qy-codec-alac --example seed_alac_corpus -- fuzz/corpus/alac_decode
+          cargo +nightly-2026-10-17 fuzz run alac_decode -- -max_total_time=600 -max_len=65536 -seed=15
+          cargo +nightly-2026-10-17 run --locked -p qy-codec-alac --example seed_alac_corpus -- fuzz/corpus/mp4_faststart
+          cargo +nightly-2026-10-17 fuzz run mp4_faststart -- -max_total_time=60 -timeout=3 -max_len=65536 -seed=19
+          cargo +nightly-2026-10-17 run --locked -p qy-codec-aac --example seed_aac_corpus -- fuzz/corpus/aac_decode
+          cargo +nightly-2026-10-17 fuzz run aac_decode -- -max_total_time=600 -timeout=3 -max_len=65536 -seed=29
+          cargo +nightly-2026-10-17 fuzz run mp3_decode -- -max_total_time=600 -timeout=10 -max_len=65536 -seed=73
+          cargo +nightly-2026-10-17 fuzz run lite_decode -- -max_total_time=120 -timeout=10 -max_len=65536 -seed=83
+          mkdir -p fuzz/corpus/mp4_identify
+          cp fuzz/corpus/lite_decode/* fuzz/corpus/mp4_identify/
+          cargo +nightly-2026-10-17 fuzz run mp4_identify -- -max_total_time=120 -timeout=10 -max_len=65536 -seed=83
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: lite-fuzz-artifacts
+          path: fuzz/artifacts/
+          if-no-files-found: ignore
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install 1.97.0 --profile minimal --component clippy,rustfmt
+      - run: cargo +1.97.0 clippy --locked -p qybit-lite --features gui --all-targets -- -D warnings
+      - run: cargo +1.97.0 build --locked --release -p qybit-lite --features gui --bins
+      - run: cargo +1.97.0 test --locked -p qybit-lite --test application
+      - run: cargo +1.97.0 xtask smoke target/release/qybit-lite.exe --output dist/smoke
+      - run: cargo +1.97.0 xtask package x86_64-pc-windows-msvc --bin-dir target/release
+      - run: cargo +1.97.0 xtask verify-package dist/qybit-lite-0.1.0-windows-x86_64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qybit-lite-windows-x86_64
+          path: |
+            dist/*.zip
+            dist/windows-x86_64-manifest.json
+            dist/smoke/result.json
+          if-no-files-found: error
