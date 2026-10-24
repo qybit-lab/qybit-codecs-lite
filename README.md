@@ -2,6 +2,8 @@
 
 仓库：<https://github.com/qybit-lab/qybit-codecs-lite>。
 
+首个正式源码版本为 **v0.1.0**，见 [发布说明](docs/releases/v0.1.0.md) 和 [更新记录](CHANGELOG.md)。
+
 自有纯 Rust 的 ALAC/M4A、AAC-LC/M4A/ADTS、MP3 解码插件库。
 Windows、Linux与嵌入式宿主共用同一套源码；系统I/O与设备适配由宿主负责。
 所有基础 crate 通过 `git = "https://github.com/qybit-lab/qybit", tag = "v0.1.0"` 依赖同一提交 `5e9a9fc075d1db84991913cd94bfc20604d18941`；
@@ -11,6 +13,16 @@ Windows、Linux与嵌入式宿主共用同一套源码；系统I/O与设备适�
 
 本仓库采用编译期接入。插件本身不必生成EXE，也不需要按Windows/Linux维护两套源码。
 宿主引用插件库，在各自构建时链接；当前没有复制到插件文件夹即可加载的DLL/SO协议。
+
+在宿主的 Cargo.toml 中固定插件版本：
+
+```toml
+[dependencies]
+qy-codecs-lite = { git = "https://github.com/qybit-lab/qybit-codecs-lite", tag = "v0.1.0" }
+```
+
+桌面完整组装使用同仓库、同tag的 `qy-codecs-lite-desktop::LiteFormats`；
+最小CLI示例及GUI接入见 [发布说明](docs/releases/v0.1.0.md)。构建者需要具有两个Git仓库的访问权限。
 
 | 目录 | 用途 |
 | --- | --- |
@@ -31,22 +43,23 @@ cargo build --locked -p qy-codecs-lite --target thumbv7em-none-eabihf
 
 ## 可选：构建和使用播放器
 
-### 直接运行发行包
+### 可选应用与运行包
 
-0.1.0 提供 Windows x86_64 与 Linux x86_64 两种独立 ZIP。解压后：
+本次GitHub正式发布提供源码ZIP/tar.gz，不附加播放器二进制包。
+CI会构建Windows x86_64与Linux x86_64的可选应用ZIP；取得或自行生成运行包后：
 
 - Windows：双击 `qybit-lite-gui.exe` 添加音乐；命令行在 PowerShell 中运行 `.\qybit-lite.exe --help`。
 - Linux：运行 `./qybit-lite-gui`；命令行为 `./qybit-lite --help`。GUI 需要 X11/XWayland 与系统字体。
 - 查看包内 `开始使用.txt`、`SUPPORTED.md` 和 `manifest.json`，确认平台、格式范围和固定依赖。
 
 运行不需要 Rust 或 FFmpeg，也不需要把插件目录放入另一个播放器。
-Windows 两个 EXE 已实际链接；Linux 静态 CLI 已解压运行并完成 28 项音频核对。
-Windows 运行、原生 GUI 窗口与真实声卡/MCU 验收仍待实际环境验证，详见 [L8 发行记录](docs/l8-release.md)。
+Windows与Linux的CI均完成CLI参考核对，GUI完成构建和模型测试。
+原生GUI窗口、真实声卡与MCU硬件验收尚未完成；最新验证边界见 [发布说明](docs/releases/v0.1.0.md)。
 
 ### 从源码构建
 
 本项目是独立 Cargo 工作区，任意目录均可检出，不必放进 QyBit 主仓库。
-源码包使用 `source/` 为根目录。安装 Rust 1.97.0 后：
+GitHub源码归档解压后，在包含Cargo.toml的根目录运行。安装 Rust 1.97.0 后：
 
 ```sh
 # 命令行
@@ -127,3 +140,6 @@ FFmpeg仅用于独立测试参考。原Python工具已迁为Rust xtask；ROM生�
 当前发行与验证见 [L8](docs/l8-release.md)，接口接入见 [L7](docs/l7-application.md)，资源及子格式细节见
 [L2 ALAC](docs/l2-alac.md)、[L3 AAC](docs/l3-aac.md)、[L4 MP3](docs/l4-mp3.md)。
 历史L5/L6/L7记录只描述当时基线；L7的Windows未链接状态已由L8补齐。
+
+许可证为 MIT OR Apache-2.0，见 [LICENSE-MIT](LICENSE-MIT) 与 [LICENSE-APACHE](LICENSE-APACHE)。
+已有第三方材料保留各自的许可和来源说明。
