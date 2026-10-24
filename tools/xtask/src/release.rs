@@ -93,7 +93,7 @@ fn upstream() -> Result<String> {
     let sources: BTreeSet<_> = lock
         .lines()
         .filter_map(|line| {
-            line.strip_prefix("source = \"git+https://github.com/DKturing/qybit?")
+            line.strip_prefix("source = \"git+https://github.com/qybit-lab/qybit?")
                 .and_then(|s| s.strip_suffix('"'))
         })
         .collect();
@@ -104,7 +104,7 @@ fn upstream() -> Result<String> {
     if !source.starts_with("tag=v0.1.0#") {
         return Err(fail("unexpected QyBit interface tag"));
     }
-    Ok(format!("https://github.com/DKturing/qybit?{source}"))
+    Ok(format!("https://github.com/qybit-lab/qybit?{source}"))
 }
 
 fn instructions(windows: bool) -> String {

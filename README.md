@@ -4,7 +4,7 @@
 
 自有纯 Rust 的 ALAC/M4A、AAC-LC/M4A/ADTS、MP3 解码插件库。
 Windows、Linux与嵌入式宿主共用同一套源码；系统I/O与设备适配由宿主负责。
-所有基础 crate 通过 Git `tag = "v0.1.0"` 依赖同一提交 `5e9a9fc075d1db84991913cd94bfc20604d18941`；
+所有基础 crate 通过 `git = "https://github.com/qybit-lab/qybit", tag = "v0.1.0"` 依赖同一提交 `5e9a9fc075d1db84991913cd94bfc20604d18941`；
 不修改或复制 Core、基础解码器、设备后端与界面。生产解码路径 no_std、无 alloc/unsafe；桌面组装使用 std。
 
 ## 作为插件库使用
@@ -123,6 +123,7 @@ FFmpeg仅用于独立测试参考。原Python工具已迁为Rust xtask；ROM生�
 不携带基础格式的解码实现；因此独立检出也能运行回归，不依赖相邻源码目录。
 标准原文、ISO原向量和派生PCM不随包分发。
 
+依赖地址迁移、M4A复核与MCU的J/k声明见 [L9](docs/l9-m4a-migration.md)。
 当前发行与验证见 [L8](docs/l8-release.md)，接口接入见 [L7](docs/l7-application.md)，资源及子格式细节见
 [L2 ALAC](docs/l2-alac.md)、[L3 AAC](docs/l3-aac.md)、[L4 MP3](docs/l4-mp3.md)。
 历史L5/L6/L7记录只描述当时基线；L7的Windows未链接状态已由L8补齐。

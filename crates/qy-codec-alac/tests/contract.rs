@@ -227,6 +227,92 @@ fn front_tail_identification_matches_the_jump_aware_decoder() {
     }
 }
 
+/// Observe actual requests while qy-testkit executes the normal Decoder protocol.
+struct CountedJumps {
+    decoder: AlacDecoder,
+    header: usize,
+    data: usize,
+    emitted: bool,
+}
+impl Decoder for CountedJumps {
+    fn reset(&mut self) {
+        self.decoder.reset();
+        self.header = 0;
+        self.data = 0;
+        self.emitted = false;
+    }
+    fn format(&self) -> Option<qy_core::SourceFormat> {
+        self.decoder.format()
+    }
+    fn decode(&mut self, input: &[u8], eof: bool) -> Result<qy_core::Progress, DecodeError> {
+        let progress = self.decoder.decode(input, eof)?;
+        self.emitted |= matches!(progress.status, Status::Frames(_));
+        Ok(progress)
+    }
+    fn pcm(&self) -> &[i32] {
+        self.decoder.pcm()
+    }
+    fn release(&mut self, frames: usize) {
+        self.decoder.release(frames);
+    }
+    fn take_jump(&mut self) -> Option<u64> {
+        let target = self.decoder.take_jump()?;
+        if self.emitted {
+            self.data += 1;
+        } else {
+            self.header += 1;
+        }
+        Some(target)
+    }
+}
+
+#[test]
+fn mcu_jump_budget_covers_front_tail_and_multiple_media_boxes() {
+    let reference: Vec<_> = file("alac16_2ch_44100.s32le")
+        .chunks_exact(4)
+        .map(|b| i32::from_le_bytes(b.try_into().unwrap()))
+        .collect();
+    let mut sources = vec![(file("alac16_2ch_44100.m4a"), 0)];
+    let tail = file("alac16_2ch_44100_tail.m4a");
+    let moov = tail.windows(4).position(|b| b == b"moov").unwrap() - 4;
+    for extra_media in [0, 1, 3, 7] {
+        // Empty mdat boxes follow all audio, preserving the sample offsets.
+        let mut bytes = tail[..moov].to_vec();
+        for _ in 0..extra_media {
+            bytes.extend_from_slice(&[0, 0, 0, 8, b'm', b'd', b'a', b't']);
+        }
+        bytes.extend_from_slice(&tail[moov..]);
+        sources.push((bytes, extra_media + 2));
+    }
+    let mut observed = CountedJumps {
+        decoder: make(),
+        header: 0,
+        data: 0,
+        emitted: false,
+    };
+    for (bytes, header_jumps) in sources {
+        for chunking in [
+            Chunking::Whole,
+            Chunking::Bytewise,
+            Chunking::Random { seed: 83, max: 97 },
+        ] {
+            let got = decode(&mut observed, &bytes, chunking).unwrap();
+            assert_eq!(got.ending, Ending::End);
+            assert_eq!(got.words, reference);
+            assert_eq!(observed.header, header_jumps);
+            assert_eq!(observed.data, 0);
+        }
+        let recognizer = make();
+        qy_testkit::check_identify(
+            |head, eof| recognizer.identify(head, eof),
+            &mut make(),
+            |d| d.last_detail(),
+            &bytes,
+        )
+        .unwrap();
+    }
+}
+
 #[test]
 fn unknown_open_ended_box_identifies_as_the_streaming_truncation() {
     let bytes = include_bytes!("../../../tests/fixtures/regressions/mp4-open-ended-unknown.m4a");
