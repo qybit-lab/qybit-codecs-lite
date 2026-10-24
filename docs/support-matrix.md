@@ -28,9 +28,11 @@ Full尚未实现：HE-AAC v1/v2、WavPack整数无损、APE、Ogg Vorbis/Opus、
 
 ## 验证口径
 
-0.1.0本地交付：97项测试通过；Linux静态CLI解压后通过28个独立参考音频核对，
-覆盖ALAC/AAC的前置、尾置moov及MP3裁剪。Windows CLI/GUI已实际链接并检查系统DLL导入，
-受当前环境套接字限制，未完成Windows运行或原生GUI窗口验证。声卡与MCU硬件均未实测。
+v0.1.0正式源码发布：98项本地工作区测试通过，CLI通过28个独立参考音频核对，
+覆盖ALAC/AAC的前置、尾置moov及MP3裁剪。PR #1 的Linux verify、Windows、fuzz
+在push/pull_request下共六项CI通过；Windows CI完成CLI运行与参考核对，GUI完成构建与模型测试。
+原生GUI窗口、真实声卡与MCU硬件均未实测，按用户要求留待后续单独验收。
+正式交付为源码ZIP/tar.gz；二进制应用属于可选构建，见 [发布说明](releases/v0.1.0.md)。
 
 构建、Wine兼容层运行、虚拟设备/时间与真实设备实测是不同层次。
 各发行包的实际验证记录以交付报告为准；未将兼容层或模拟输出称为真实声卡/MCU验收。
