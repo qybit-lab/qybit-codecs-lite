@@ -123,6 +123,7 @@ FFmpeg仅用于独立测试参考。原Python工具已迁为Rust xtask；ROM生�
 不携带基础格式的解码实现；因此独立检出也能运行回归，不依赖相邻源码目录。
 标准原文、ISO原向量和派生PCM不随包分发。
 
+依赖地址迁移、M4A复核与MCU的J/k声明见 [L9](docs/l9-m4a-migration.md)。
 当前发行与验证见 [L8](docs/l8-release.md)，接口接入见 [L7](docs/l7-application.md)，资源及子格式细节见
 [L2 ALAC](docs/l2-alac.md)、[L3 AAC](docs/l3-aac.md)、[L4 MP3](docs/l4-mp3.md)。
 历史L5/L6/L7记录只描述当时基线；L7的Windows未链接状态已由L8补齐。
