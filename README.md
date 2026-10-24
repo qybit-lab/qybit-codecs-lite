@@ -4,7 +4,7 @@
 
 自有纯 Rust 的 ALAC/M4A、AAC-LC/M4A/ADTS、MP3 解码插件库。
 Windows、Linux与嵌入式宿主共用同一套源码；系统I/O与设备适配由宿主负责。
-所有基础 crate 通过 Git `tag = "v0.1.0"` 依赖同一提交 `5e9a9fc075d1db84991913cd94bfc20604d18941`；
+所有基础 crate 通过 `git = "https://github.com/qybit-lab/qybit", tag = "v0.1.0"` 依赖同一提交 `5e9a9fc075d1db84991913cd94bfc20604d18941`；
 不修改或复制 Core、基础解码器、设备后端与界面。生产解码路径 no_std、无 alloc/unsafe；桌面组装使用 std。
 
 ## 作为插件库使用
