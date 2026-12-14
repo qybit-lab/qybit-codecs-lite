@@ -635,7 +635,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -1272,8 +1272,8 @@ dependencies = [
 
 [[package]]
 name = "qy-codec-aiff"
-version = "0.1.0"
-source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#efbdbb9edb2246ca2bae2aa53c8e98a790b15af7"
+version = "0.2.0"
+source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#284624b59243c5242a015b565de38d5da2b7a756"
 dependencies = [
  "qy-core",
 ]
@@ -1289,8 +1289,8 @@ dependencies = [
 
 [[package]]
 name = "qy-codec-auto"
-version = "0.1.0"
-source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#efbdbb9edb2246ca2bae2aa53c8e98a790b15af7"
+version = "0.2.0"
+source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#284624b59243c5242a015b565de38d5da2b7a756"
 dependencies = [
  "qy-codec-aiff",
  "qy-codec-flac",
@@ -1300,8 +1300,8 @@ dependencies = [
 
 [[package]]
 name = "qy-codec-flac"
-version = "0.1.0"
-source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#efbdbb9edb2246ca2bae2aa53c8e98a790b15af7"
+version = "0.2.0"
+source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#284624b59243c5242a015b565de38d5da2b7a756"
 dependencies = [
  "qy-core",
 ]
@@ -1324,8 +1324,8 @@ dependencies = [
 
 [[package]]
 name = "qy-codec-wav"
-version = "0.1.0"
-source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#efbdbb9edb2246ca2bae2aa53c8e98a790b15af7"
+version = "0.2.0"
+source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#284624b59243c5242a015b565de38d5da2b7a756"
 dependencies = [
  "qy-core",
 ]
@@ -1377,16 +1377,16 @@ dependencies = [
 
 [[package]]
 name = "qy-core"
-version = "0.1.0"
-source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#efbdbb9edb2246ca2bae2aa53c8e98a790b15af7"
+version = "0.2.0"
+source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#284624b59243c5242a015b565de38d5da2b7a756"
 dependencies = [
  "qy-pcm-format",
 ]
 
 [[package]]
 name = "qy-ext-demo"
-version = "0.1.0"
-source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#efbdbb9edb2246ca2bae2aa53c8e98a790b15af7"
+version = "0.2.0"
+source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#284624b59243c5242a015b565de38d5da2b7a756"
 dependencies = [
  "qy-codec-auto",
  "qy-codec-flac",
@@ -1399,8 +1399,8 @@ dependencies = [
 
 [[package]]
 name = "qy-host-alsa"
-version = "0.1.0"
-source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#efbdbb9edb2246ca2bae2aa53c8e98a790b15af7"
+version = "0.2.0"
+source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#284624b59243c5242a015b565de38d5da2b7a756"
 dependencies = [
  "libc",
  "qy-core",
@@ -1410,8 +1410,8 @@ dependencies = [
 
 [[package]]
 name = "qy-host-embedded"
-version = "0.1.0"
-source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#efbdbb9edb2246ca2bae2aa53c8e98a790b15af7"
+version = "0.2.0"
+source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#284624b59243c5242a015b565de38d5da2b7a756"
 dependencies = [
  "embedded-sdmmc",
  "embedded-storage",
@@ -1421,8 +1421,8 @@ dependencies = [
 
 [[package]]
 name = "qy-host-wasapi"
-version = "0.1.0"
-source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#efbdbb9edb2246ca2bae2aa53c8e98a790b15af7"
+version = "0.2.0"
+source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#284624b59243c5242a015b565de38d5da2b7a756"
 dependencies = [
  "qy-core",
  "qy-pcm-format",
@@ -1433,8 +1433,8 @@ dependencies = [
 
 [[package]]
 name = "qy-pcm-format"
-version = "0.1.0"
-source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#efbdbb9edb2246ca2bae2aa53c8e98a790b15af7"
+version = "0.2.0"
+source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#284624b59243c5242a015b565de38d5da2b7a756"
 dependencies = [
  "bbqueue",
  "rtrb",
@@ -1442,8 +1442,8 @@ dependencies = [
 
 [[package]]
 name = "qy-player"
-version = "0.1.0"
-source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#efbdbb9edb2246ca2bae2aa53c8e98a790b15af7"
+version = "0.2.0"
+source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#284624b59243c5242a015b565de38d5da2b7a756"
 dependencies = [
  "qy-codec-auto",
  "qy-codec-flac",
@@ -1454,16 +1454,16 @@ dependencies = [
 
 [[package]]
 name = "qy-testkit"
-version = "0.1.0"
-source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#efbdbb9edb2246ca2bae2aa53c8e98a790b15af7"
+version = "0.2.0"
+source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#284624b59243c5242a015b565de38d5da2b7a756"
 dependencies = [
  "qy-core",
 ]
 
 [[package]]
 name = "qy-ui"
-version = "0.1.0"
-source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#efbdbb9edb2246ca2bae2aa53c8e98a790b15af7"
+version = "0.2.0"
+source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#284624b59243c5242a015b565de38d5da2b7a756"
 dependencies = [
  "qy-codec-auto",
  "qy-codec-flac",
@@ -1473,8 +1473,8 @@ dependencies = [
 
 [[package]]
 name = "qybit"
-version = "0.1.0"
-source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#efbdbb9edb2246ca2bae2aa53c8e98a790b15af7"
+version = "0.2.0"
+source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#284624b59243c5242a015b565de38d5da2b7a756"
 dependencies = [
  "qy-core",
  "qy-host-alsa",
@@ -1485,8 +1485,8 @@ dependencies = [
 
 [[package]]
 name = "qybit-gui"
-version = "0.1.0"
-source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#efbdbb9edb2246ca2bae2aa53c8e98a790b15af7"
+version = "0.2.0"
+source = "git+https://github.com/qybit-lab/qybit?tag=v0.2.0#284624b59243c5242a015b565de38d5da2b7a756"
 dependencies = [
  "accesskit",
  "accesskit_unix",
@@ -1619,7 +1619,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -1968,7 +1968,7 @@ dependencies = [
  "getrandom 0.4.4",
  "once_cell",
  "rustix",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
