@@ -284,6 +284,7 @@ fn transient_noise_independent_channels_vbr_gapless_and_chunking() {
                 "gapless duration rate{rate} kind{kind}"
             );
             assert!(d.gapless().is_some());
+            assert_eq!(d.declared_frames(), Some(frames as u64));
             assert!(d.skipped_tag_bytes() >= 10);
             let reference: Vec<f64> = std::fs::read(&reference)
                 .unwrap()

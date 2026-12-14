@@ -113,6 +113,17 @@ impl Mp3Decoder {
     pub fn gapless(&self) -> Option<Gapless> {
         self.xing.and_then(|x| x.gapless)
     }
+    /// Output frames the Xing/Info header declares, after the LAME start and
+    /// end trim; `None` without a frame count (or before the first frame).
+    pub fn declared_frames(&self) -> Option<u64> {
+        let per_packet = self.frames_per_packet();
+        let packets = u64::from(self.xing?.frames?);
+        Some(match self.gapless() {
+            Some(g) => (packets * per_packet)
+                .saturating_sub(u64::from(g.encoder_delay) + u64::from(g.encoder_padding)),
+            None => packets * per_packet,
+        })
+    }
     /// The Xing/Info frame count was decoded in full and further data
     /// followed (tags or padding); it was not read. Samples are unaffected.
     pub fn trailing_data(&self) -> bool {
