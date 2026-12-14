@@ -107,4 +107,33 @@ impl Diagnostics for DesktopDecoder {
     fn skipped_tag_bytes(&self) -> u64 {
         self.0.skipped_tag_bytes()
     }
+    fn end_notes(&self, out: &mut Vec<String>) {
+        if let Some(base) = self.0.builtin() {
+            base.end_notes(out);
+        }
+        #[cfg(feature = "mp3")]
+        if let Some(mp3) = self.0.mp3() {
+            if mp3.trailing_data() {
+                out.push(
+                    "MP3 码流已按 Xing/Info 声明的帧数解码完整；其后还有不属于码流的数据\
+                     （如 APE、Lyrics3、ID3v1 标签或填充），未读取，样本不受影响"
+                        .into(),
+                );
+            }
+            if mp3.padding_bytes() > 0 {
+                out.push(format!(
+                    "MP3 音频之后有 {} 字节零填充，已跳过，样本不受影响",
+                    mp3.padding_bytes()
+                ));
+            }
+            if mp3.tail_shortfall() > 0 {
+                out.push(format!(
+                    "MP3 的 LAME 信息声明的结尾比码流可解出的最后一个样本还晚 {} 个样本\
+                     （编码器填充小于 529，常见于剪切或转封装过的文件）；在可解出的最后一个样本处结束，\
+                     没有补出这段",
+                    mp3.tail_shortfall()
+                ));
+            }
+        }
+    }
 }

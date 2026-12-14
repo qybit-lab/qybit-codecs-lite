@@ -9,7 +9,7 @@ pub mod header;
 pub mod huffman;
 mod side;
 mod spectral;
-pub use frame::{Buffers, Detail, FrameDecoder};
+pub use frame::{Buffers, Detail, FrameDecoder, Output};
 mod stream;
 pub use stream::Mp3Decoder;
 #[allow(dead_code)]

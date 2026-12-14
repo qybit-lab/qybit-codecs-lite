@@ -126,9 +126,9 @@ pub(crate) fn xing(frame: &[u8], h: Header) -> Result<Option<Xing>, DecodeError>
             }));
         }
         let count = frames.ok_or(DecodeError::Unsupported)?;
-        if padding < 529 {
-            return Err(DecodeError::Unsupported);
-        }
+        // padding < 529 (e.g. 0 after an FFmpeg stream copy): the declared end
+        // lies after the last decodable sample. The stream decodes up to that
+        // sample and reports the shortfall; no tail is synthesized.
         if u64::from(count) * (h.frames() as u64) < u64::from(delay) + u64::from(padding) {
             return Err(DecodeError::Malformed);
         }

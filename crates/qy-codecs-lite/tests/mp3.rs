@@ -89,12 +89,17 @@ fn large_id3_forwarding_preserves_builtin_offsets_and_terminal_diagnostics() {
         let mut d = make();
         decode(&mut d, &wrapped, Chunking::Whole).unwrap();
         assert_eq!(d.skipped_tag_bytes(), prefix as u64);
-        if d.active() == Some(Active::Builtin) {
-            assert_eq!(
-                qy_testkit::check_seek(make, &wrapped, &[0, 1]),
-                Ok(qy_testkit::SeekSupport::Supported)
-            );
-        }
+        // Both seek exactly; MP3 positions include the 150 KB ID3 prefix.
+        let targets: &[u64] = if d.active() == Some(Active::Builtin) {
+            &[0, 1]
+        } else {
+            assert_eq!(d.active(), Some(Active::Mp3));
+            &[0, 1, 1152, 3000, 5000]
+        };
+        assert_eq!(
+            qy_testkit::check_seek(make, &wrapped, targets),
+            Ok(qy_testkit::SeekSupport::Supported)
+        );
     }
     let bytes = b"ID3\x22\x22\0\0\0\0\x04*IF\x01ID3\0\x01\0r$\0X";
     for mode in [
@@ -120,7 +125,7 @@ fn large_id3_forwarding_preserves_builtin_offsets_and_terminal_diagnostics() {
     }
 }
 #[test]
-fn real_core_sequential_seek_keeps_reservoir_overlap_and_gapless_state() {
+fn real_core_seek_keeps_reservoir_overlap_and_gapless_state() {
     use qy_core::{Action, Core, Event};
     for name in [
         "mp3_2ch_44100_gapless.mp3",
@@ -132,7 +137,12 @@ fn real_core_sequential_seek_keeps_reservoir_overlap_and_gapless_state() {
         let mut direct = mp3();
         decode(&mut direct, &bytes, Chunking::Whole).unwrap();
         let channels = usize::from(direct.format().unwrap().channels());
-        for target in [1usize, 1152, 4096] {
+        // A seekable source is positioned directly; an unseekable one makes the
+        // core reopen it and decode sequentially. Both must be exact.
+        for (target, seekable) in [1usize, 1152, 4096]
+            .into_iter()
+            .flat_map(|t| [(t, true), (t, false)])
+        {
             let d = make();
             let window = d.required_window();
             let mut core = Core::with_window(common::leak(window), window, d).unwrap();
@@ -142,6 +152,7 @@ fn real_core_sequential_seek_keeps_reservoir_overlap_and_gapless_state() {
             let mut words = vec![];
             let mut finished = false;
             let mut sequential = false;
+            let mut seeks = 0;
             for _ in 0..10000 {
                 let action = core.poll();
                 sequential |= core.take_sequential_seek();
@@ -188,6 +199,27 @@ fn real_core_sequential_seek_keeps_reservoir_overlap_and_gapless_state() {
                         })
                         .unwrap();
                     }
+                    Action::Seek {
+                        generation,
+                        request,
+                        offset,
+                    } => {
+                        seeks += 1;
+                        if seekable {
+                            at = offset as usize;
+                            core.handle(Event::SeekDone {
+                                generation,
+                                request,
+                            })
+                            .unwrap();
+                        } else {
+                            core.handle(Event::SeekFailed {
+                                generation,
+                                request,
+                            })
+                            .unwrap();
+                        }
+                    }
                     Action::Close { .. } => {}
                     Action::Finished { .. } => {
                         finished = true;
@@ -197,8 +229,11 @@ fn real_core_sequential_seek_keeps_reservoir_overlap_and_gapless_state() {
                 }
             }
             assert!(finished);
-            assert_eq!(opens, 1);
-            assert!(sequential);
+            assert!(seeks >= 1);
+            assert_eq!(
+                (opens, sequential),
+                if seekable { (1, false) } else { (2, true) }
+            );
             assert_eq!(words, reference.words[target * channels..]);
         }
     }

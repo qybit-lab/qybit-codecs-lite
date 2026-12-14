@@ -394,6 +394,15 @@ impl Decoder for LiteDecoder {
                 .seek(frame)?
                 .checked_add(self.base.skipped_tag_bytes())
                 .ok_or(SeekError::Unsupported),
+            // The MP3 decoder sees the stream after the leading ID3 tags.
+            #[cfg(feature = "mp3")]
+            Some(Selected::Mp3) => self
+                .mp3
+                .as_mut()
+                .ok_or(SeekError::Unsupported)?
+                .seek(frame)?
+                .checked_add(self.base.skipped_tag_bytes())
+                .ok_or(SeekError::Unsupported),
             _ => Err(SeekError::Unsupported),
         }
     }
@@ -403,7 +412,11 @@ impl Decoder for LiteDecoder {
             #[cfg(any(feature = "alac", feature = "aac"))]
             Selected::Mp4 => self.mp4.as_mut()?.seek_request(),
             #[cfg(feature = "mp3")]
-            Selected::Mp3 => None,
+            Selected::Mp3 => self
+                .mp3
+                .as_mut()?
+                .seek_request()
+                .map(|to| to.saturating_add(self.base.skipped_tag_bytes())),
             #[cfg(feature = "aac")]
             Selected::Adts => None,
         }

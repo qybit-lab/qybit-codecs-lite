@@ -18,5 +18,5 @@ done
 # CLI and native GUI both call the upstream application libraries.
 "${qy_cargo[@]}" clippy --locked -p qybit-lite --features gui --all-targets -- -D warnings
 "${qy_cargo[@]}" build --locked -p qybit-lite --features gui --bins
-# All upstream crates above are resolved from the same immutable v0.1.0 Git source.
+# All upstream crates above are resolved from the same immutable v0.2.0 Git source.
 # Base regression fixture snapshots are test-only and carry source hashes.

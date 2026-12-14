@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/qy-codecs-lite", "crates/qy-codecs-lite-desktop", "crates/qy-codec-mp4", "crates/qy-codec-alac", "crates/qy-codec-aac", "crates/qy-codec-mp3", "tools/xtask", "apps/qybit-lite"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.88"
 license = "MIT OR Apache-2.0"
@@ -14,17 +14,17 @@ qy-codec-mp3 = { path = "crates/qy-codec-mp3" }
 qy-codec-aac = { path = "crates/qy-codec-aac" }
 qy-codec-mp4 = { path = "crates/qy-codec-mp4" }
 qy-codec-alac = { path = "crates/qy-codec-alac" }
-qy-testkit = { git = "https://github.com/qybit-lab/qybit", tag = "v0.1.0" }
-qy-codec-auto = { git = "https://github.com/qybit-lab/qybit", tag = "v0.1.0", default-features = false }
-qy-codec-flac = { git = "https://github.com/qybit-lab/qybit", tag = "v0.1.0" }
-qy-player = { git = "https://github.com/qybit-lab/qybit", tag = "v0.1.0" }
-qy-ext-demo = { git = "https://github.com/qybit-lab/qybit", tag = "v0.1.0" }
-qy-host-embedded = { git = "https://github.com/qybit-lab/qybit", tag = "v0.1.0" }
-qy-pcm-format = { git = "https://github.com/qybit-lab/qybit", tag = "v0.1.0", features = ["static-queue"] }
-qybit = { git = "https://github.com/qybit-lab/qybit", tag = "v0.1.0" }
-qybit-gui = { git = "https://github.com/qybit-lab/qybit", tag = "v0.1.0" }
-qy-ui = { git = "https://github.com/qybit-lab/qybit", tag = "v0.1.0" }
-qy-core = { git = "https://github.com/qybit-lab/qybit", tag = "v0.1.0" }
+qy-testkit = { git = "https://github.com/qybit-lab/qybit", tag = "v0.2.0" }
+qy-codec-auto = { git = "https://github.com/qybit-lab/qybit", tag = "v0.2.0", default-features = false }
+qy-codec-flac = { git = "https://github.com/qybit-lab/qybit", tag = "v0.2.0" }
+qy-player = { git = "https://github.com/qybit-lab/qybit", tag = "v0.2.0" }
+qy-ext-demo = { git = "https://github.com/qybit-lab/qybit", tag = "v0.2.0" }
+qy-host-embedded = { git = "https://github.com/qybit-lab/qybit", tag = "v0.2.0" }
+qy-pcm-format = { git = "https://github.com/qybit-lab/qybit", tag = "v0.2.0", features = ["static-queue"] }
+qybit = { git = "https://github.com/qybit-lab/qybit", tag = "v0.2.0" }
+qybit-gui = { git = "https://github.com/qybit-lab/qybit", tag = "v0.2.0" }
+qy-ui = { git = "https://github.com/qybit-lab/qybit", tag = "v0.2.0" }
+qy-core = { git = "https://github.com/qybit-lab/qybit", tag = "v0.2.0" }
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

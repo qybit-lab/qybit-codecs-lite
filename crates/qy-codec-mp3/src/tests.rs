@@ -115,3 +115,70 @@ fn all_versions_modes_rates_and_crc_are_checked() {
         Err(DecodeError::Malformed)
     );
 }
+#[test]
+fn seek_fallback_to_a_full_decode_is_exact() {
+    use crate::{Buffers, FrameDecoder, Mp3Decoder};
+    use std::boxed::Box;
+    fn leak<T: Default + Clone>(n: usize) -> &'static mut [T] {
+        Box::leak(vec![T::default(); n].into_boxed_slice())
+    }
+    fn make(preroll: Option<u64>) -> Mp3Decoder {
+        let audio = FrameDecoder::new(Buffers {
+            pcm: leak(2304),
+            quant: leak(1152),
+            spectrum: leak(1152),
+            overlap: leak(1152),
+            hybrid: leak(1152),
+            work: leak(576),
+            polyphase: leak(2048),
+            reservoir: leak(2048),
+            scalefactors: leak(128),
+            intensity_limits: leak(64),
+        })
+        .unwrap_or_else(|e| panic!("{e:?}"));
+        let mut d = Mp3Decoder::new(audio, 2048).unwrap_or_else(|e| panic!("{e:?}"));
+        d.preroll_override = preroll;
+        d
+    }
+    let source = include_bytes!("../tests/fixtures/mp3_2ch_44100_gapless.mp3");
+    // With no preroll the fallback is actually taken: a jump back to the
+    // first audio frame is requested.
+    {
+        use qy_core::{Decoder, Status};
+        let mut d = make(Some(0));
+        let mut start = 0;
+        let mut requested = None;
+        let mut seeked = false;
+        loop {
+            let p = d
+                .decode(&source[start..], true)
+                .unwrap_or_else(|e| panic!("{e:?}"));
+            start += p.consumed;
+            if let Some(to) = d.seek_request() {
+                requested = Some(to);
+                break;
+            }
+            match p.status {
+                Status::Frames(_) if !seeked => {
+                    seeked = true;
+                    let to = d.seek(4000).unwrap_or_else(|e| panic!("{e:?}"));
+                    assert_eq!(to, d.audio_start);
+                    start = to as usize;
+                }
+                Status::Frames(n) => d.release(n),
+                Status::End => break,
+                _ => {}
+            }
+        }
+        assert_eq!(requested, Some(d.audio_start));
+    }
+    // No preroll: the frames before the target are never decoded, so every
+    // seek beyond the first frames must take the full-decode fallback.
+    for preroll in [Some(0), Some(1), None] {
+        assert_eq!(
+            qy_testkit::check_seek(|| make(preroll), source, &[0, 1, 1152, 3000, 4000, 9000]),
+            Ok(qy_testkit::SeekSupport::Supported),
+            "{preroll:?}"
+        );
+    }
+}

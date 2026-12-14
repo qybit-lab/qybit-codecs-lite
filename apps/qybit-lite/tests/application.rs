@@ -196,3 +196,35 @@ fn shared_gui_model_probes_and_plays_tail_m4a() {
     let outs = outputs.outputs();
     assert_eq!(&outs[0].rendered[..expected.len()], expected.as_slice());
 }
+#[test]
+fn cli_decodes_mp3_with_trailing_ape_tag_and_reports_it() {
+    let temp = Temp::new("mp3-ape");
+    let mp3 = fixture("mp3", "mp3_2ch_44100_gapless.mp3");
+    let mut footer = b"APETAGEX".to_vec();
+    footer.extend(2000u32.to_le_bytes());
+    footer.extend(32u32.to_le_bytes());
+    footer.extend([0; 16]);
+    let mut outputs = vec![];
+    for (name, bytes) in [
+        ("plain", mp3.clone()),
+        ("ape", [mp3.as_slice(), &footer].concat()),
+    ] {
+        let input = temp.0.join(format!("{name}.mp3"));
+        let output = temp.0.join(format!("{name}.wav"));
+        std::fs::write(&input, bytes).unwrap();
+        let result = cli(&["decode", input.to_str().unwrap(), output.to_str().unwrap()]);
+        assert!(
+            result.status.success(),
+            "{}",
+            String::from_utf8_lossy(&result.stderr)
+        );
+        let report = String::from_utf8_lossy(&result.stdout).into_owned();
+        assert_eq!(
+            report.contains("未读取，样本不受影响"),
+            name == "ape",
+            "{report}"
+        );
+        outputs.push(data(&std::fs::read(output).unwrap()).to_vec());
+    }
+    assert_eq!(outputs[0], outputs[1]);
+}

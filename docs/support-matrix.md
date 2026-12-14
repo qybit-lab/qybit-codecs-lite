@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | ALAC | M4A/MP4，16/20/24/32位，单/双声道 | 多声道ALAC及其他ALAC容器 |
 | AAC-LC | M4A/MP4、MPEG-4 ADTS，1024帧，单/双声道，标记有损 | HE-AAC/SBR/PS、960帧、多声道、MPEG-2 ADTS与未实现的ADTS CRC |
-| MP3 | MPEG-1/2 Layer III及MPEG-2.5，CBR/VBR，单/双声道，ID3、可信LAME裁剪，标记有损 | Layer I/II、free-format、VBRI及未实现的emphasis |
+| MP3 | MPEG-1/2 Layer III及MPEG-2.5，CBR/VBR，单/双声道，ID3、可信LAME裁剪，尾部APEv2/Lyrics3/ID3v1/零填充，标记有损 | Layer I/II、free-format、VBRI及未实现的emphasis |
 | M4A容器 | 首box为ftyp，前置/尾置moov，stco/co64及32/64位box长度，单个受支持音轨 | fragmented MP4、外部媒体引用、多音轨选择及未实现的子编码 |
 | 基础格式 | 复用固定QyBit版本的WAV（含RF64/BW64）、FLAC、AIFF/AIFF-C未压缩 | 基础实现不在插件内复制或另行维护 |
 
@@ -20,7 +20,7 @@
 - portable crates：纯Rust、no_std、无alloc/unsafe；thumb目标编译与虚拟嵌入式播放验证。
   其他架构可从源码构建，但没有对应二进制包不等于已在该架构实测。
 - macOS及其他系统：解码库设计可移植；完整播放器尚无已验收的系统后端，不提供运行包。
-- AAC/MP3工作区约180/110KiB，桌面全部格式与Probe各自工作区另计。Lite是格式范围，不是低RAM承诺。
+- AAC/MP3工作区约180/61KiB，桌面全部格式与Probe各自工作区另计。Lite是格式范围，不是低RAM承诺。
 - 尾置moov需要可定位存储；普通文件可用，不可定位源明确报错。前置索引的顺序媒体布局可顺序解码。
 - 有损解码精度与无损逐样本一致分开报告；不重采样、不软件调音量、不静默回退共享输出。
 

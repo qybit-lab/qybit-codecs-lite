@@ -1,13 +1,24 @@
 use crate::{bits::Bits, dsp, header::Header, side::Side, spectral};
-use qy_core::{DecodeError, SourceFormat};
+use qy_core::{ChannelLayout, DecodeError, SampleEncoding, SourceFormat};
+/// How decoded samples are written. All arithmetic is integer either way.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Output {
+    /// 24-bit integer. A reconstruction beyond full scale is clipped and
+    /// counted ([`FrameDecoder::clipped_samples`]).
+    #[default]
+    Int24,
+    /// IEEE f32 (bits in the `i32` words): the exact integer sum is converted
+    /// once, so values beyond full scale are kept for the device or mixer.
+    Float32,
+}
 pub struct Buffers {
     pub pcm: &'static mut [i32],
     pub quant: &'static mut [i16],
-    pub spectrum: &'static mut [i128],
-    pub overlap: &'static mut [i128],
-    pub hybrid: &'static mut [i128],
-    pub work: &'static mut [i128],
-    pub polyphase: &'static mut [i128],
+    pub spectrum: &'static mut [i64],
+    pub overlap: &'static mut [i64],
+    pub hybrid: &'static mut [i64],
+    pub work: &'static mut [i64],
+    pub polyphase: &'static mut [i64],
     pub reservoir: &'static mut [u8],
     pub scalefactors: &'static mut [u8],
     pub intensity_limits: &'static mut [u8],
@@ -36,6 +47,12 @@ pub struct FrameDecoder {
     end: usize,
     failure: Option<DecodeError>,
     detail: Option<Detail>,
+    output: Output,
+    clipped: u64,
+    /// Seeking: a frame whose bit reservoir lies before the restart point is
+    /// stored for the following frames instead of being an error.
+    priming: bool,
+    primed: bool,
 }
 impl FrameDecoder {
     pub fn new(buffers: Buffers) -> Result<Self, DecodeError> {
@@ -54,6 +71,10 @@ impl FrameDecoder {
             end: 0,
             failure: None,
             detail: None,
+            output: Output::Int24,
+            clipped: 0,
+            priming: false,
+            primed: false,
         };
         value.reset();
         Ok(value)
@@ -66,12 +87,60 @@ impl FrameDecoder {
         self.end = 0;
         self.failure = None;
         self.detail = None;
+        self.clipped = 0;
         self.buffers.overlap.fill(0);
         self.buffers.polyphase.fill(0);
         self.buffers.scalefactors.fill(0);
     }
+    /// Restart decoding at another frame of the same stream (seek): empty the
+    /// bit reservoir and the filter bank state, keep the configuration.
+    pub(crate) fn restart(&mut self) {
+        self.length = 0;
+        self.available = 0;
+        self.start = 0;
+        self.end = 0;
+        self.failure = None;
+        self.detail = None;
+        self.buffers.overlap.fill(0);
+        self.buffers.polyphase.fill(0);
+        self.buffers.scalefactors.fill(0);
+    }
+    /// Decode a seek preroll frame: `Ok(None)` if its bit reservoir is not
+    /// available yet and its main data was only stored for later frames.
+    pub(crate) fn preroll_frame(&mut self, bytes: &[u8]) -> Result<Option<usize>, DecodeError> {
+        self.priming = true;
+        self.primed = false;
+        let result = self.decode_frame(bytes);
+        self.priming = false;
+        result.map(|n| (!self.primed).then_some(n))
+    }
+    /// Select the sample representation; takes effect from the next track.
+    pub fn with_output(mut self, output: Output) -> Self {
+        self.output = output;
+        self
+    }
+    pub fn output(&self) -> Output {
+        self.output
+    }
+    /// Samples of the current track clipped to 24-bit full scale (`Int24`).
+    pub fn clipped_samples(&self) -> u64 {
+        self.clipped
+    }
     pub fn format(&self) -> Option<SourceFormat> {
-        self.header.and_then(|h| h.format().ok())
+        let h = self.header?;
+        match self.output {
+            Output::Int24 => h.format().ok(),
+            Output::Float32 => {
+                let layout = if h.channels == 1 {
+                    ChannelLayout::MONO
+                } else {
+                    ChannelLayout::STEREO
+                };
+                SourceFormat::float(h.rate, layout, SampleEncoding::Float32)
+                    .ok()
+                    .map(SourceFormat::lossy)
+            }
+        }
     }
     pub fn last_detail(&self) -> Option<Detail> {
         self.detail
@@ -163,6 +232,23 @@ impl FrameDecoder {
         self.configure(h)?;
         self.detail = Some(Detail::Side);
         let mut side = Side::parse(bytes, h)?;
+        if self.priming && (side.back > self.length || side.back > self.available) {
+            // The reservoir starts before the restart point: keep this frame's
+            // main data for the next frames; nothing is decoded or output.
+            let data = &bytes[4 + usize::from(h.crc) * 2 + h.side_bytes..];
+            let keep = self.length.min(511);
+            self.buffers
+                .reservoir
+                .copy_within(self.length - keep..self.length, 0);
+            self.buffers.reservoir[keep..keep + data.len()].copy_from_slice(data);
+            self.length = keep + data.len();
+            self.available = self.length;
+            self.start = 0;
+            self.end = 0;
+            self.detail = None;
+            self.primed = true;
+            return Ok(0);
+        }
         if side.back > self.length || side.back > self.available {
             self.detail = Some(Detail::Reservoir {
                 back: side.back,
@@ -243,6 +329,8 @@ impl FrameDecoder {
                     &mut self.buffers.pcm[gr * 576 * h.channels..(gr + 1) * 576 * h.channels],
                     ch,
                     h.channels,
+                    self.output,
+                    &mut self.clipped,
                 )?;
             }
         }
