@@ -1,8 +1,22 @@
 //! Checked fixed-point Layer III hybrid and polyphase filterbanks, normalized Q40.
+//!
+//! Samples are stored as `i64` Q40 (full scale 2^40, headroom 2^23); every
+//! product is formed exactly in `i128` and a sum is rounded to Q40 once.
+//! A value that does not fit is a decode error, never a wrap. The IMDCT and the
+//! polyphase matrixing use exact symmetries of their cosine kernels (see
+//! `hybrid` and `synth`); the unit tests check both against direct float
+//! evaluation of the defining equations.
 use crate::{header::Header, side::Granule, spectral, tables::*};
 use qy_core::DecodeError;
 pub const FRACTION: u32 = 40;
-pub fn inverse_quant(value: i16, quarter: i16) -> Result<i128, DecodeError> {
+fn narrow(value: i128) -> Result<i64, DecodeError> {
+    i64::try_from(value).map_err(|_| DecodeError::Malformed)
+}
+/// Round a sum of exact Q40 × Q40 products (Q80) to Q40.
+fn round40(sum: i128) -> Result<i64, DecodeError> {
+    narrow((sum + (1i128 << 39)) >> 40)
+}
+pub fn inverse_quant(value: i16, quarter: i16) -> Result<i64, DecodeError> {
     if !(-512..=45).contains(&quarter) {
         return Err(DecodeError::Malformed);
     }
@@ -17,17 +31,14 @@ pub fn inverse_quant(value: i16, quarter: i16) -> Result<i128, DecodeError> {
     } else {
         (product + (1i128 << (shift - 1))) >> shift
     };
-    Ok(if value < 0 { -result } else { result })
+    narrow(if value < 0 { -result } else { result })
 }
-pub(crate) fn mul(value: i128, gain: i64) -> Result<i128, DecodeError> {
-    value
-        .checked_mul(i128::from(gain))
-        .map(|v| v >> 40)
-        .ok_or(DecodeError::Malformed)
+pub(crate) fn mul(value: i64, gain: i64) -> Result<i64, DecodeError> {
+    narrow((i128::from(value) * i128::from(gain)) >> 40)
 }
 pub(crate) fn requant(
     quant: &[i16],
-    spectrum: &mut [i128],
+    spectrum: &mut [i64],
     sf: &[u8],
     h: Header,
     g: Granule,
@@ -56,7 +67,7 @@ pub(crate) fn requant(
     Ok(())
 }
 pub(crate) fn stereo(
-    spectrum: &mut [i128],
+    spectrum: &mut [i64],
     quant: &[i16],
     sf: &[u8],
     limits: &[u8],
@@ -142,8 +153,8 @@ pub(crate) fn stereo(
     Ok(())
 }
 pub(crate) fn reorder(
-    spectrum: &mut [i128],
-    work: &mut [i128],
+    spectrum: &mut [i64],
+    work: &mut [i64],
     h: Header,
     g: Granule,
 ) -> Result<(), DecodeError> {
@@ -165,7 +176,7 @@ pub(crate) fn reorder(
     }
     Ok(())
 }
-pub(crate) fn alias(spectrum: &mut [i128], h: Header, g: Granule) -> Result<(), DecodeError> {
+pub(crate) fn alias(spectrum: &mut [i64], h: Header, g: Granule) -> Result<(), DecodeError> {
     let subbands = if g.block != 2 {
         32
     } else if !g.mixed {
@@ -191,10 +202,50 @@ pub(crate) fn alias(spectrum: &mut [i128], h: Header, g: Granule) -> Result<(), 
     }
     Ok(())
 }
+/// One subband's 18-point IMDCT for long, start and stop blocks. The kernel
+/// rows satisfy x[i] = -x[17 - i] and x[18 + i] = x[35 - i] exactly (also in
+/// IMDCT_18_Q40), so only rows 9..27 are evaluated.
+fn imdct_long(x: &[i64; 18], window: &[i64; 36], time: &mut [i64; 36]) -> Result<(), DecodeError> {
+    let mut half = [0i64; 18];
+    for (r, out) in half.iter_mut().enumerate() {
+        let start = 18 * (9 + r);
+        let Some(row) = IMDCT_18_Q40.get(start..start + 18) else {
+            return Err(DecodeError::Malformed);
+        };
+        let mut sum = 0i128;
+        for (&v, &c) in x.iter().zip(row) {
+            sum += i128::from(v) * i128::from(c);
+        }
+        *out = round40(sum)?;
+    }
+    for (i, t) in time.iter_mut().enumerate() {
+        let sum = match i {
+            0..=8 => half[8 - i].checked_neg().ok_or(DecodeError::Malformed)?,
+            9..=26 => half[i - 9],
+            _ => half[44 - i],
+        };
+        *t = mul(sum, window[i])?;
+    }
+    Ok(())
+}
+fn imdct_short(x: &[i64; 18], time: &mut [i64; 36]) -> Result<(), DecodeError> {
+    for w in 0..3 {
+        for i in 0..12 {
+            let sum: i128 = (0..6)
+                .map(|k| i128::from(x[3 * k + w]) * i128::from(IMDCT_6_Q40[6 * i + k]))
+                .sum();
+            let at = 6 + 6 * w + i;
+            time[at] = time[at]
+                .checked_add(mul(round40(sum)?, WINDOW_SHORT_Q40[i])?)
+                .ok_or(DecodeError::Malformed)?;
+        }
+    }
+    Ok(())
+}
 pub(crate) fn hybrid(
-    spectrum: &[i128],
-    overlap: &mut [i128],
-    output: &mut [i128],
+    spectrum: &[i64],
+    overlap: &mut [i64],
+    output: &mut [i64],
     h: Header,
     g: Granule,
 ) -> Result<(), DecodeError> {
@@ -204,40 +255,22 @@ pub(crate) fn hybrid(
         } else {
             g.block
         };
-        let mut time = [0i128; 36];
-        if block == 2 {
-            for w in 0..3 {
-                for i in 0..12 {
-                    let mut sum = 0i128;
-                    for k in 0..6 {
-                        sum = sum
-                            .checked_add(mul(
-                                spectrum[18 * sb + 3 * k + w],
-                                IMDCT_6_Q40[6 * i + k],
-                            )?)
-                            .ok_or(DecodeError::Malformed)?;
-                    }
-                    time[6 + 6 * w + i] = time[6 + 6 * w + i]
-                        .checked_add(mul(sum, WINDOW_SHORT_Q40[i])?)
-                        .ok_or(DecodeError::Malformed)?;
-                }
-            }
-        } else {
-            let window = match block {
-                0 => &WINDOW_LONG_Q40,
-                1 => &WINDOW_START_Q40,
-                3 => &WINDOW_STOP_Q40,
+        let x: &[i64; 18] = spectrum[18 * sb..18 * sb + 18]
+            .try_into()
+            .map_err(|_| DecodeError::Malformed)?;
+        let mut time = [0i64; 36];
+        // Subbands above the coded bandwidth are all zero: the IMDCT of zero
+        // is zero, only the previous overlap remains.
+        if x.iter().any(|&v| v != 0) {
+            match block {
+                0 => imdct_long(x, &WINDOW_LONG_Q40, &mut time)?,
+                1 => imdct_long(x, &WINDOW_START_Q40, &mut time)?,
+                2 => imdct_short(x, &mut time)?,
+                3 => imdct_long(x, &WINDOW_STOP_Q40, &mut time)?,
                 _ => return Err(DecodeError::Malformed),
-            };
-            for i in 0..36 {
-                let mut sum = 0i128;
-                for k in 0..18 {
-                    sum = sum
-                        .checked_add(mul(spectrum[18 * sb + k], IMDCT_18_Q40[18 * i + k])?)
-                        .ok_or(DecodeError::Malformed)?;
-                }
-                time[i] = mul(sum, window[i])?;
             }
+        } else if block > 3 {
+            return Err(DecodeError::Malformed);
         }
         for i in 0..18 {
             let value = time[i]
@@ -253,40 +286,77 @@ pub(crate) fn hybrid(
     }
     Ok(())
 }
+/// C[j][k] = cos(j(2k + 1)π/64), the 32-point DCT kernel, read from the rows
+/// of SYNTH_N_Q40 (N[i][k] = cos((16 + i)(2k + 1)π/64) = C[16 + i] for i < 16
+/// and -C[i - 48] for i >= 48). No other table and no float at run time.
+static DCT32_Q40: [[i64; 16]; 32] = {
+    let mut c = [[0i64; 16]; 32];
+    let mut j = 0;
+    while j < 32 {
+        let mut k = 0;
+        while k < 16 {
+            c[j][k] = if j >= 16 {
+                SYNTH_N_Q40[32 * (j - 16) + k]
+            } else {
+                -SYNTH_N_Q40[32 * (j + 48) + k]
+            };
+            k += 1;
+        }
+        j += 1;
+    }
+    c
+};
+/// One output sample: 16 window products, each exact in `i128`.
+fn window_sum(state: &[i64], j: usize) -> i128 {
+    let mut sum = 0i128;
+    for i in 0..16 {
+        let at = 128 * (i / 2) + (if i % 2 == 0 { 0 } else { 96 }) + j;
+        sum += i128::from(state[at]) * i128::from(SYNTH_D_Q16[32 * i + j]);
+    }
+    sum
+}
 pub(crate) fn synth(
-    hybrid: &[i128],
-    state: &mut [i128],
+    hybrid: &[i64],
+    state: &mut [i64],
     pcm: &mut [i32],
     channel: usize,
     channels: usize,
 ) -> Result<(), DecodeError> {
     for time in 0..18 {
+        // Matrixing V[i] = sum N[i][k] x[k] through S = DCT-32 of x:
+        // V[i] = S[i + 16] (i < 16), 0 (i = 16), -S[48 - i] (16 < i < 48),
+        // -S[i - 48] (i >= 48). C[j][31 - k] = (-1)^j C[j][k] halves the
+        // products of S.
+        let mut even = [0i64; 16];
+        let mut odd = [0i64; 16];
+        for k in 0..16 {
+            let a = hybrid[18 * k + time];
+            let b = hybrid[18 * (31 - k) + time];
+            even[k] = a.checked_add(b).ok_or(DecodeError::Malformed)?;
+            odd[k] = a.checked_sub(b).ok_or(DecodeError::Malformed)?;
+        }
+        let mut s = [0i64; 32];
+        for (j, (out, row)) in s.iter_mut().zip(&DCT32_Q40).enumerate() {
+            let source = if j % 2 == 0 { &even } else { &odd };
+            let mut sum = 0i128;
+            for k in 0..16 {
+                sum += i128::from(source[k]) * i128::from(row[k]);
+            }
+            *out = round40(sum)?;
+        }
         state.copy_within(..960, 64);
         for i in 0..64 {
-            let mut value = 0i128;
-            for sb in 0..32 {
-                value = value
-                    .checked_add(mul(hybrid[18 * sb + time], SYNTH_N_Q40[32 * i + sb])?)
-                    .ok_or(DecodeError::Malformed)?;
-            }
-            state[i] = value;
+            state[i] = match i {
+                0..=15 => s[i + 16],
+                16 => 0,
+                17..=47 => s[48 - i].checked_neg().ok_or(DecodeError::Malformed)?,
+                _ => s[i - 48].checked_neg().ok_or(DecodeError::Malformed)?,
+            };
         }
+        let state: &[i64] = state;
         for j in 0..32 {
-            let mut value = 0i128;
-            for i in 0..16 {
-                let at = 128 * (i / 2) + (if i % 2 == 0 { 0 } else { 96 }) + j;
-                value = value
-                    .checked_add(
-                        state[at]
-                            .checked_mul(i128::from(SYNTH_D_Q16[32 * i + j]))
-                            .ok_or(DecodeError::Malformed)?,
-                    )
-                    .ok_or(DecodeError::Malformed)?;
-            }
-            let rounded = (value >> 16)
-                .checked_add(1i128 << 16)
-                .ok_or(DecodeError::Malformed)?
-                >> 17;
+            let value = window_sum(state, j);
+            let rounded = ((value >> 16) + (1i128 << 16)) >> 17;
             pcm[(time * 32 + j) * channels + channel] = rounded.clamp(-8388608, 8388607) as i32;
         }
     }
@@ -304,7 +374,7 @@ mod tests {
             compress: 86,
             ..Granule::default()
         };
-        let mut spectrum = vec![1i128 << 40; 1152];
+        let mut spectrum = vec![1i64 << 40; 1152];
         spectrum[576..].fill(0);
         let mut quant = vec![0; 1152];
         quant[576 + 521] = 1;
@@ -318,17 +388,23 @@ mod tests {
         );
         // 22.05kHz long band20 is [464,522); final band21 is implicit.
         assert_eq!(spectrum[576 + 521], 0);
-        assert_eq!(spectrum[576 + 522], 1i128 << 40);
+        assert_eq!(spectrum[576 + 522], 1i64 << 40);
     }
     #[test]
     fn inverse_quantization_matches_independent_equation_across_valid_gain_extremes() {
         for quarter in -512..=45 {
             for q in [-8206i16, -8191, -16, -1, 0, 1, 16, 8191, 8206] {
-                let actual = inverse_quant(q, quarter).unwrap_or_else(|e| panic!("{e:?}")) as f64
-                    / 2f64.powi(40);
                 let expected = f64::from(q).signum()
                     * f64::from(q).abs().powf(4.0 / 3.0)
                     * 2f64.powf(f64::from(quarter) / 4.0);
+                // Q40 in i64 holds 2^23 times full scale (+138 dBFS); larger
+                // syntactically valid values are rejected, not wrapped.
+                if expected.abs() >= 2f64.powi(23) {
+                    assert_eq!(inverse_quant(q, quarter), Err(DecodeError::Malformed));
+                    continue;
+                }
+                let actual = inverse_quant(q, quarter).unwrap_or_else(|e| panic!("{e:?}")) as f64
+                    / 2f64.powi(40);
                 assert!(
                     (actual - expected).abs() <= expected.abs() * 2e-10 + 2f64.powi(-40),
                     "q{q} quarter{quarter}"
@@ -380,8 +456,8 @@ mod tests {
                 mixed,
                 ..Granule::default()
             };
-            let spectrum: std::vec::Vec<i128> = (0..576)
-                .map(|i| ((i * 17 + frame * 11) % 37) as i128 * (1 << 24) - (18 << 24))
+            let spectrum: std::vec::Vec<i64> = (0..576)
+                .map(|i| ((i * 17 + frame * 11) % 37) as i64 * (1 << 24) - (18 << 24))
                 .collect();
             assert_eq!(hybrid(&spectrum, &mut overlap, &mut actual, h, g), Ok(()));
             for sb in 0..32 {
@@ -432,8 +508,8 @@ mod tests {
         let mut expected_state = vec![0.0; 1024];
         let mut pcm = vec![0; 1152];
         for frame in 0..3 {
-            let input: std::vec::Vec<i128> = (0..576)
-                .map(|i| (((i * 29 + frame * 11) % 31) as i128 - 15) * (1 << 24))
+            let input: std::vec::Vec<i64> = (0..576)
+                .map(|i| (((i * 29 + frame * 11) % 31) as i64 - 15) * (1 << 24))
                 .collect();
             assert_eq!(synth(&input, &mut state, &mut pcm, 1, 2), Ok(()));
             for t in 0..18 {
