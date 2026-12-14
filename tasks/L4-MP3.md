@@ -50,4 +50,5 @@ polyphase shift register、PCM、scalefactor/side-info；容量固定后在本�
 89项插件工作区测试与13项上游 X1 回归、主机/MCU构建与 Clippy 全部通过。
 初次600秒 fuzz通过，最终 CRC 修复后又完成解码器和组合层各60秒 fuzz。
 不以直接定位占位：seek 明确 Unsupported，由 Core 顺序解码保留准确状态。
+2026-12-14：改为精确直接定位（帧头计数 + 预滚，状态未收敛时回退为完整解码），见 docs/l4-mp3.md。
 无真实硬件验收；Full 另立任务，未作为本卡已完成内容。

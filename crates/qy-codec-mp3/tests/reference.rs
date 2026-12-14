@@ -310,7 +310,7 @@ fn transient_noise_independent_channels_vbr_gapless_and_chunking() {
                 assert_eq!(checked[0], actual);
                 assert_eq!(
                     qy_testkit::check_seek(make, &source, &[0, 1, 1151, 1152, 9000]),
-                    Ok(qy_testkit::SeekSupport::Unsupported)
+                    Ok(qy_testkit::SeekSupport::Supported)
                 );
             }
         }
@@ -535,6 +535,55 @@ fn ffmpeg_stream_copy_with_zero_padding_decodes_and_reports_the_short_end() {
     assert_eq!(d.words[..n], reference.words[..n]);
     for d in all_chunkings(&copied) {
         assert_eq!(d.ending, Ending::End);
+    }
+    std::fs::remove_dir_all(dir).unwrap();
+}
+#[test]
+fn seek_is_exact_across_versions_bitrates_and_targets() {
+    let dir = std::env::temp_dir().join(format!("qy-mp3-seek-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let cases: [(&str, u32, &[&str]); 6] = [
+        ("cbr44", 44_100, &["-b:a", "128k"]),
+        ("vbr44", 44_100, &["-q:a", "9"]),
+        ("low48", 48_000, &["-b:a", "32k"]),
+        ("lsf22", 22_050, &["-b:a", "32k"]),
+        ("lsf16", 16_000, &["-b:a", "8k"]),
+        ("v25_8", 8_000, &["-b:a", "8k"]),
+    ];
+    for (name, rate, extra) in cases {
+        if Command::new("ffmpeg").arg("-version").output().is_err() {
+            assert!(std::env::var_os("QY_FFMPEG_REQUIRED").is_none());
+            return;
+        }
+        let path = dir.join(format!("{name}.mp3"));
+        let input = format!("anoisesrc=c=pink:r={rate}:a=0.4:d=4");
+        let mut args = vec!["-nostdin", "-v", "error", "-y", "-f", "lavfi", "-i", &input];
+        args.extend_from_slice(&["-ac", "2", "-c:a", "libmp3lame"]);
+        args.extend_from_slice(extra);
+        args.push(path.to_str().unwrap());
+        run(&args);
+        let source = std::fs::read(&path).unwrap();
+        let total = decode(&mut make(), &source, Chunking::Whole)
+            .unwrap()
+            .frames() as u64;
+        let targets = [
+            0,
+            1,
+            575,
+            576,
+            577,
+            1151,
+            1152,
+            1153,
+            total / 3,
+            total / 2 + 7,
+            total - 1,
+        ];
+        assert_eq!(
+            qy_testkit::check_seek(make, &source, &targets),
+            Ok(qy_testkit::SeekSupport::Supported),
+            "{name}"
+        );
     }
     std::fs::remove_dir_all(dir).unwrap();
 }

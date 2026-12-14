@@ -49,6 +49,10 @@ pub struct FrameDecoder {
     detail: Option<Detail>,
     output: Output,
     clipped: u64,
+    /// Seeking: a frame whose bit reservoir lies before the restart point is
+    /// stored for the following frames instead of being an error.
+    priming: bool,
+    primed: bool,
 }
 impl FrameDecoder {
     pub fn new(buffers: Buffers) -> Result<Self, DecodeError> {
@@ -69,6 +73,8 @@ impl FrameDecoder {
             detail: None,
             output: Output::Int24,
             clipped: 0,
+            priming: false,
+            primed: false,
         };
         value.reset();
         Ok(value)
@@ -85,6 +91,28 @@ impl FrameDecoder {
         self.buffers.overlap.fill(0);
         self.buffers.polyphase.fill(0);
         self.buffers.scalefactors.fill(0);
+    }
+    /// Restart decoding at another frame of the same stream (seek): empty the
+    /// bit reservoir and the filter bank state, keep the configuration.
+    pub(crate) fn restart(&mut self) {
+        self.length = 0;
+        self.available = 0;
+        self.start = 0;
+        self.end = 0;
+        self.failure = None;
+        self.detail = None;
+        self.buffers.overlap.fill(0);
+        self.buffers.polyphase.fill(0);
+        self.buffers.scalefactors.fill(0);
+    }
+    /// Decode a seek preroll frame: `Ok(None)` if its bit reservoir is not
+    /// available yet and its main data was only stored for later frames.
+    pub(crate) fn preroll_frame(&mut self, bytes: &[u8]) -> Result<Option<usize>, DecodeError> {
+        self.priming = true;
+        self.primed = false;
+        let result = self.decode_frame(bytes);
+        self.priming = false;
+        result.map(|n| (!self.primed).then_some(n))
     }
     /// Select the sample representation; takes effect from the next track.
     pub fn with_output(mut self, output: Output) -> Self {
@@ -204,6 +232,23 @@ impl FrameDecoder {
         self.configure(h)?;
         self.detail = Some(Detail::Side);
         let mut side = Side::parse(bytes, h)?;
+        if self.priming && (side.back > self.length || side.back > self.available) {
+            // The reservoir starts before the restart point: keep this frame's
+            // main data for the next frames; nothing is decoded or output.
+            let data = &bytes[4 + usize::from(h.crc) * 2 + h.side_bytes..];
+            let keep = self.length.min(511);
+            self.buffers
+                .reservoir
+                .copy_within(self.length - keep..self.length, 0);
+            self.buffers.reservoir[keep..keep + data.len()].copy_from_slice(data);
+            self.length = keep + data.len();
+            self.available = self.length;
+            self.start = 0;
+            self.end = 0;
+            self.detail = None;
+            self.primed = true;
+            return Ok(0);
+        }
         if side.back > self.length || side.back > self.available {
             self.detail = Some(Detail::Reservoir {
                 back: side.back,

@@ -4,7 +4,19 @@ use crate::{
     tags::{self, Gapless, Xing},
 };
 use qy_core::engine::{CapabilityError, DecoderDemand, Resources, Unit};
-use qy_core::{DecodeError, Decoder, Progress, SourceFormat, Status};
+use qy_core::{DecodeError, Decoder, Progress, SeekError, SourceFormat, Status};
+/// A seek in progress: frames far before the target are only parsed; the
+/// last frames before it are decoded to rebuild the bit reservoir and the
+/// filter bank state, and their output is discarded.
+#[derive(Debug, Clone, Copy)]
+struct Seek {
+    /// Index of the frame (packet) that holds the target sample.
+    target_packet: u64,
+    /// Fully decoded frames in a row; two rebuild IMDCT overlap and polyphase.
+    streak: u32,
+    /// Fallback: decode every frame from the start (exact, slower).
+    full: bool,
+}
 static FRAME: Unit = Unit {
     codec: "MP3 (lossy)",
     name: "Layer III frame",
@@ -34,6 +46,20 @@ pub struct Mp3Decoder {
     /// The Xing frame count was reached with data left that was not read.
     trailing: bool,
     shortfall: u64,
+    /// Input bytes consumed since reset (this decoder's coordinates).
+    position: u64,
+    /// Position and MPEG byte count of the first audio frame (after Xing).
+    pub(crate) audio_start: u64,
+    start_mpeg_bytes: u64,
+    /// Smallest main-data size seen; sizes the seek preroll.
+    min_main: usize,
+    seek: Option<Seek>,
+    /// Output before this decoded-timeline frame is discarded (seek target).
+    discard_to: u64,
+    request: Option<u64>,
+    /// Tests only: force a preroll length to reach the full-decode fallback.
+    #[cfg(test)]
+    pub(crate) preroll_override: Option<u64>,
 }
 impl Mp3Decoder {
     pub fn new(audio: FrameDecoder, window: usize) -> Result<Self, DecodeError> {
@@ -61,6 +87,15 @@ impl Mp3Decoder {
             after_audio: false,
             trailing: false,
             shortfall: 0,
+            position: 0,
+            audio_start: 0,
+            start_mpeg_bytes: 0,
+            min_main: usize::MAX,
+            seek: None,
+            discard_to: 0,
+            request: None,
+            #[cfg(test)]
+            preroll_override: None,
         })
     }
     pub fn audio(&self) -> &FrameDecoder {
@@ -223,6 +258,7 @@ impl Mp3Decoder {
         loop {
             let p = self.step(&input[consumed..], eof)?;
             consumed += p.consumed;
+            self.position += p.consumed as u64;
             if p.status != Status::NeedInput || p.consumed == 0 {
                 return Ok(Progress {
                     consumed,
@@ -350,7 +386,11 @@ impl Mp3Decoder {
             self.detail = Some(Detail::Tag);
             self.xing = tags::xing(frame, h)?;
             self.detail = None;
+            self.audio_start = self.position;
+            self.start_mpeg_bytes = self.mpeg_bytes - h.frame_bytes as u64;
             if self.xing.is_some() {
+                self.audio_start += h.frame_bytes as u64;
+                self.start_mpeg_bytes = self.mpeg_bytes;
                 // Xing occupies two side-info bytes when protection is enabled.
                 // It is not synthesized, but its physical MPEG CRC still applies.
                 self.detail = Some(Detail::Tag);
@@ -365,7 +405,50 @@ impl Mp3Decoder {
                 return Err(DecodeError::Unsupported);
             }
         }
-        let frames = self.audio.decode_frame(frame)?;
+        let main = h
+            .frame_bytes
+            .saturating_sub(4 + usize::from(h.crc) * 2 + h.side_bytes);
+        self.min_main = self.min_main.min(main);
+        let mut decoded = true;
+        if let Some(mut seek) = self.seek {
+            // Up to 511 reservoir bytes reach back over earlier frames, plus
+            // two complete frames for the IMDCT overlap and polyphase history.
+            let preroll = 511 / self.min_main.max(1) as u64 + 3;
+            #[cfg(test)]
+            let preroll = self.preroll_override.unwrap_or(preroll);
+            if !seek.full && self.packets + preroll < seek.target_packet {
+                self.packets += 1;
+                self.decoded_frames = self
+                    .decoded_frames
+                    .checked_add(h.frames() as u64)
+                    .ok_or(DecodeError::Malformed)?;
+                return Ok(Progress {
+                    consumed: h.frame_bytes,
+                    status: Status::NeedInput,
+                });
+            }
+            if self.packets >= seek.target_packet {
+                if !seek.full && seek.streak < 2 {
+                    // The state may not have converged: start over from the
+                    // first audio frame and decode everything.
+                    return Ok(self.restart_full());
+                }
+                self.seek = None;
+                self.audio.decode_frame(frame)?;
+            } else {
+                match self.audio.preroll_frame(frame)? {
+                    Some(_) => seek.streak += 1,
+                    None => {
+                        seek.streak = 0;
+                        decoded = false;
+                    }
+                }
+                self.seek = Some(seek);
+            }
+        } else {
+            self.audio.decode_frame(frame)?;
+        }
+        let frames = h.frames();
         self.packets = self.packets.checked_add(1).ok_or(DecodeError::Malformed)?;
         if self
             .xing
@@ -380,17 +463,22 @@ impl Mp3Decoder {
             .checked_add(frames as u64)
             .ok_or(DecodeError::Malformed)?;
         self.decoded_frames = end;
-        let produced = if let Some(g) = self.gapless() {
-            let first = u64::from(g.encoder_delay) + 529;
-            let last = (u64::from(g.audio_frames) * h.frames() as u64 + 529)
-                .saturating_sub(u64::from(g.encoder_padding));
-            let a = start.max(first).min(end);
+        let produced = if decoded {
+            let (first, last) = match self.gapless() {
+                Some(g) => (
+                    u64::from(g.encoder_delay) + 529,
+                    (u64::from(g.audio_frames) * h.frames() as u64 + 529)
+                        .saturating_sub(u64::from(g.encoder_padding)),
+                ),
+                None => (0, u64::MAX),
+            };
+            let a = start.max(first).max(self.discard_to).min(end);
             let b = end.min(last).max(a);
             self.audio.release((a - start) as usize);
             self.audio.truncate((b - a) as usize);
             (b - a) as usize
         } else {
-            frames
+            0
         };
         Ok(Progress {
             consumed: h.frame_bytes,
@@ -400,6 +488,24 @@ impl Mp3Decoder {
                 Status::Frames(produced)
             },
         })
+    }
+    /// Seek fallback: request a jump back to the first audio frame and decode
+    /// every frame up to the target.
+    fn restart_full(&mut self) -> Progress {
+        self.audio.restart();
+        self.packets = 0;
+        self.decoded_frames = 0;
+        self.mpeg_bytes = self.start_mpeg_bytes;
+        if let Some(seek) = &mut self.seek {
+            seek.full = true;
+            seek.streak = 0;
+        }
+        self.request = Some(self.audio_start);
+        self.position = self.audio_start;
+        Progress {
+            consumed: 0,
+            status: Status::NeedInput,
+        }
     }
     fn need(&mut self, eof: bool) -> Result<Progress, DecodeError> {
         if eof {
@@ -434,6 +540,13 @@ impl Decoder for Mp3Decoder {
         self.after_audio = false;
         self.trailing = false;
         self.shortfall = 0;
+        self.position = 0;
+        self.audio_start = 0;
+        self.start_mpeg_bytes = 0;
+        self.min_main = usize::MAX;
+        self.seek = None;
+        self.discard_to = 0;
+        self.request = None;
     }
     fn format(&self) -> Option<SourceFormat> {
         self.audio.format()
@@ -457,6 +570,56 @@ impl Decoder for Mp3Decoder {
             self.failure = Some(error);
         }
         result
+    }
+    /// Exact seek. Returns the first audio frame's position: frames are then
+    /// counted by their headers only, the last frames before the target are
+    /// decoded to rebuild the decoder state, and output starts at `frame`.
+    /// If too few of them could be decoded, the whole stream is decoded from
+    /// the first frame instead (`seek_request`). The result always equals a
+    /// decode from the start.
+    fn seek(&mut self, frame: u64) -> Result<u64, SeekError> {
+        let Some(h) = self.header else {
+            return Err(SeekError::Unsupported);
+        };
+        if !self.first || self.failure.is_some() {
+            return Err(SeekError::Unsupported);
+        }
+        let first = self
+            .gapless()
+            .map_or(0, |g| u64::from(g.encoder_delay) + 529);
+        let target = first.checked_add(frame).ok_or(SeekError::PastEnd)?;
+        if let Some(g) = self.gapless()
+            && frame
+                >= (u64::from(g.audio_frames) * h.frames() as u64 + 529)
+                    .saturating_sub(u64::from(g.encoder_padding))
+                    .saturating_sub(first)
+        {
+            return Err(SeekError::PastEnd);
+        }
+        self.audio.restart();
+        self.packets = 0;
+        self.decoded_frames = 0;
+        self.mpeg_bytes = self.start_mpeg_bytes;
+        self.ended = false;
+        self.tail = false;
+        self.after_audio = false;
+        self.lyrics = false;
+        self.tag_left = 0;
+        self.trailing = false;
+        self.shortfall = 0;
+        self.padding_bytes = 0;
+        self.request = None;
+        self.discard_to = target;
+        self.seek = Some(Seek {
+            target_packet: target / h.frames() as u64,
+            streak: 0,
+            full: false,
+        });
+        self.position = self.audio_start;
+        Ok(self.audio_start)
+    }
+    fn seek_request(&mut self) -> Option<u64> {
+        self.request.take()
     }
 }
 impl Resources for Mp3Decoder {
