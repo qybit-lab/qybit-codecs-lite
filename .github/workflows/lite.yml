@@ -14,7 +14,9 @@ jobs:
       - run: cargo +1.97.0 build --locked --release -p qybit-lite --features gui --bins --target x86_64-unknown-linux-musl
       - run: cargo +1.97.0 xtask smoke target/x86_64-unknown-linux-musl/release/qybit-lite --output dist/smoke
       - run: cargo +1.97.0 xtask package x86_64-unknown-linux-musl
-      - run: cargo +1.97.0 xtask verify-package dist/qybit-lite-0.1.0-linux-x86_64.zip
+      # The package name carries the workspace version; match it instead of hardcoding.
+      - run: cargo +1.97.0 xtask verify-package dist/qybit-lite-*-linux-x86_64.zip
+        shell: bash
       - uses: actions/upload-artifact@v4
         with:
           name: qybit-lite-linux-x86_64
@@ -64,7 +66,8 @@ jobs:
       - run: cargo +1.97.0 test --locked -p qybit-lite --test application
       - run: cargo +1.97.0 xtask smoke target/release/qybit-lite.exe --output dist/smoke
       - run: cargo +1.97.0 xtask package x86_64-pc-windows-msvc --bin-dir target/release
-      - run: cargo +1.97.0 xtask verify-package dist/qybit-lite-0.1.0-windows-x86_64.zip
+      - run: cargo +1.97.0 xtask verify-package dist/qybit-lite-*-windows-x86_64.zip
+        shell: bash
       - uses: actions/upload-artifact@v4
         with:
           name: qybit-lite-windows-x86_64
