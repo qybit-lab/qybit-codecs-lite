@@ -79,8 +79,8 @@ dependencies = [
 
 [[package]]
 name = "qy-codec-aiff"
-version = "0.1.0"
-source = "git+https://github.com/qybit-lab/qybit?tag=v0.1.0#5e9a9fc075d1db84991913cd94bfc20604d18941"
+version = "0.2.0"
+source = "git+https://github.com/qybit-lab/qybit?rev=a621d59ac64ba39397c6867f37690adf04a9c2b0#a621d59ac64ba39397c6867f37690adf04a9c2b0"
 dependencies = [
  "qy-core",
 ]
@@ -95,8 +95,8 @@ dependencies = [
 
 [[package]]
 name = "qy-codec-auto"
-version = "0.1.0"
-source = "git+https://github.com/qybit-lab/qybit?tag=v0.1.0#5e9a9fc075d1db84991913cd94bfc20604d18941"
+version = "0.2.0"
+source = "git+https://github.com/qybit-lab/qybit?rev=a621d59ac64ba39397c6867f37690adf04a9c2b0#a621d59ac64ba39397c6867f37690adf04a9c2b0"
 dependencies = [
  "qy-codec-aiff",
  "qy-codec-flac",
@@ -106,8 +106,8 @@ dependencies = [
 
 [[package]]
 name = "qy-codec-flac"
-version = "0.1.0"
-source = "git+https://github.com/qybit-lab/qybit?tag=v0.1.0#5e9a9fc075d1db84991913cd94bfc20604d18941"
+version = "0.2.0"
+source = "git+https://github.com/qybit-lab/qybit?rev=a621d59ac64ba39397c6867f37690adf04a9c2b0#a621d59ac64ba39397c6867f37690adf04a9c2b0"
 dependencies = [
  "qy-core",
 ]
@@ -128,8 +128,8 @@ dependencies = [
 
 [[package]]
 name = "qy-codec-wav"
-version = "0.1.0"
-source = "git+https://github.com/qybit-lab/qybit?tag=v0.1.0#5e9a9fc075d1db84991913cd94bfc20604d18941"
+version = "0.2.0"
+source = "git+https://github.com/qybit-lab/qybit?rev=a621d59ac64ba39397c6867f37690adf04a9c2b0#a621d59ac64ba39397c6867f37690adf04a9c2b0"
 dependencies = [
  "qy-core",
 ]
@@ -161,24 +161,24 @@ dependencies = [
 
 [[package]]
 name = "qy-core"
-version = "0.1.0"
-source = "git+https://github.com/qybit-lab/qybit?tag=v0.1.0#5e9a9fc075d1db84991913cd94bfc20604d18941"
+version = "0.2.0"
+source = "git+https://github.com/qybit-lab/qybit?rev=a621d59ac64ba39397c6867f37690adf04a9c2b0#a621d59ac64ba39397c6867f37690adf04a9c2b0"
 dependencies = [
  "qy-pcm-format",
 ]
 
 [[package]]
 name = "qy-pcm-format"
-version = "0.1.0"
-source = "git+https://github.com/qybit-lab/qybit?tag=v0.1.0#5e9a9fc075d1db84991913cd94bfc20604d18941"
+version = "0.2.0"
+source = "git+https://github.com/qybit-lab/qybit?rev=a621d59ac64ba39397c6867f37690adf04a9c2b0#a621d59ac64ba39397c6867f37690adf04a9c2b0"
 dependencies = [
  "rtrb",
 ]
 
 [[package]]
 name = "qy-player"
-version = "0.1.0"
-source = "git+https://github.com/qybit-lab/qybit?tag=v0.1.0#5e9a9fc075d1db84991913cd94bfc20604d18941"
+version = "0.2.0"
+source = "git+https://github.com/qybit-lab/qybit?rev=a621d59ac64ba39397c6867f37690adf04a9c2b0#a621d59ac64ba39397c6867f37690adf04a9c2b0"
 dependencies = [
  "qy-codec-auto",
  "qy-codec-flac",
@@ -206,8 +206,8 @@ dependencies = [
 
 [[package]]
 name = "qy-testkit"
-version = "0.1.0"
-source = "git+https://github.com/qybit-lab/qybit?tag=v0.1.0#5e9a9fc075d1db84991913cd94bfc20604d18941"
+version = "0.2.0"
+source = "git+https://github.com/qybit-lab/qybit?rev=a621d59ac64ba39397c6867f37690adf04a9c2b0#a621d59ac64ba39397c6867f37690adf04a9c2b0"
 dependencies = [
  "qy-core",
 ]

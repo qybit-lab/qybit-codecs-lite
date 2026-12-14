@@ -10,16 +10,16 @@ cargo-fuzz = true
 [workspace]
 
 [dependencies]
-qy-codec-flac = { git = "https://github.com/qybit-lab/qybit", tag = "v0.1.0" }
+qy-codec-flac = { git = "https://github.com/qybit-lab/qybit", rev = "a621d59ac64ba39397c6867f37690adf04a9c2b0" }
 qy-codec-mp3 = { path = "../crates/qy-codec-mp3" }
 qy-codec-aac = { path = "../crates/qy-codec-aac" }
 qy-codec-alac = { path = "../crates/qy-codec-alac" }
 qy-codec-mp4 = { path = "../crates/qy-codec-mp4" }
 qy-codecs-lite = { path = "../crates/qy-codecs-lite", features = ["aac", "mp3"] }
-qy-testkit = { git = "https://github.com/qybit-lab/qybit", tag = "v0.1.0" }
+qy-testkit = { git = "https://github.com/qybit-lab/qybit", rev = "a621d59ac64ba39397c6867f37690adf04a9c2b0" }
 libfuzzer-sys = "=0.4.10"
-qy-core = { git = "https://github.com/qybit-lab/qybit", tag = "v0.1.0" }
-qy-player = { git = "https://github.com/qybit-lab/qybit", tag = "v0.1.0" }
+qy-core = { git = "https://github.com/qybit-lab/qybit", rev = "a621d59ac64ba39397c6867f37690adf04a9c2b0" }
+qy-player = { git = "https://github.com/qybit-lab/qybit", rev = "a621d59ac64ba39397c6867f37690adf04a9c2b0" }
 qy-codecs-lite-desktop = { path = "../crates/qy-codecs-lite-desktop" }
 
 [[bin]]
