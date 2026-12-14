@@ -354,3 +354,187 @@ fn float_output_matches_integer_output_within_half_an_lsb() {
         assert!((f - f64::from(i)).abs() <= 0.5 + 1e-6, "{i} vs {f}");
     }
 }
+/// Encode one second of a tone with FFmpeg; `None` if FFmpeg is unavailable.
+fn tone(dir: &std::path::Path, name: &str, extra: &[&str]) -> Option<Vec<u8>> {
+    if Command::new("ffmpeg").arg("-version").output().is_err() {
+        assert!(std::env::var_os("QY_FFMPEG_REQUIRED").is_none());
+        return None;
+    }
+    let path = dir.join(name);
+    let path_text = path.to_str().unwrap();
+    let mut args = vec![
+        "-nostdin",
+        "-v",
+        "error",
+        "-y",
+        "-f",
+        "lavfi",
+        "-i",
+        "sine=f=440:d=1",
+        "-ac",
+        "2",
+        "-c:a",
+        "libmp3lame",
+    ];
+    args.extend_from_slice(extra);
+    args.push(path_text);
+    run(&args);
+    Some(std::fs::read(path).unwrap())
+}
+fn ape_with_header() -> Vec<u8> {
+    let item = b"\x05\0\0\0\0\0\0\0Title\0hello";
+    let size = (item.len() + 32) as u32;
+    let field = |flags: u32| {
+        let mut b = b"APETAGEX".to_vec();
+        b.extend(2000u32.to_le_bytes());
+        b.extend(size.to_le_bytes());
+        b.extend(1u32.to_le_bytes());
+        b.extend(flags.to_le_bytes());
+        b.extend([0; 8]);
+        b
+    };
+    // Header has bit 29 ("this is the header") and bit 31 ("contains header").
+    [field(0xa000_0000), item.to_vec(), field(0x8000_0000)].concat()
+}
+fn lyrics3() -> Vec<u8> {
+    let fields = b"IND00002\x31\x31LYR00012[00:00]hello";
+    let size = 11 + fields.len();
+    [
+        b"LYRICSBEGIN".as_slice(),
+        fields,
+        format!("{size:06}LYRICS200").as_bytes(),
+    ]
+    .concat()
+}
+fn id3v1() -> Vec<u8> {
+    let mut tag = b"TAG".to_vec();
+    tag.resize(128, b' ');
+    tag
+}
+fn all_chunkings(source: &[u8]) -> Vec<qy_testkit::Decoded> {
+    [
+        Chunking::Whole,
+        Chunking::Random { seed: 7, max: 300 },
+        Chunking::Random { seed: 11, max: 9 },
+    ]
+    .into_iter()
+    .map(|c| decode(&mut make(), source, c).unwrap())
+    .collect()
+}
+#[test]
+fn trailing_tags_and_padding_end_the_track_without_reading_further() {
+    let dir = std::env::temp_dir().join(format!("qy-mp3-tail-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let Some(xing) = tone(&dir, "xing.mp3", &[]) else {
+        return;
+    };
+    let bare = tone(&dir, "bare.mp3", &["-write_xing", "0"]).unwrap();
+    let expected = decode(&mut make(), &xing, Chunking::Whole).unwrap();
+    assert_eq!(expected.ending, Ending::End);
+    let mut plain = make();
+    let bare_expected = decode(&mut plain, &bare, Chunking::Whole).unwrap();
+    // FFmpeg writes an ID3v2 tag in front; trailing tags add to its count.
+    let leading_tags = plain.skipped_tag_bytes();
+    assert_eq!(bare_expected.ending, Ending::End);
+    // Footer-only APEv2 (no header) is only recognizable through the Xing count.
+    let mut footer_only = ape_with_header()[32..].to_vec();
+    footer_only[20..24].copy_from_slice(&0u32.to_le_bytes());
+    let trailers = [
+        ape_with_header(),
+        footer_only,
+        [lyrics3(), id3v1()].concat(),
+        [ape_with_header(), id3v1()].concat(),
+        vec![0; 700],
+    ];
+    for trailer in &trailers {
+        let file = [xing.as_slice(), trailer].concat();
+        for d in all_chunkings(&file) {
+            assert_eq!(d.ending, Ending::End);
+            assert!(d.words == expected.words);
+        }
+        let mut decoder = make();
+        decode(&mut decoder, &file, Chunking::Whole).unwrap();
+        assert!(decoder.trailing_data());
+    }
+    // Without a Xing count: tags with a header, Lyrics3 v2 and zero padding.
+    for (trailer, tag_bytes, padding) in [
+        (ape_with_header(), ape_with_header().len(), 0),
+        ([lyrics3(), id3v1()].concat(), lyrics3().len(), 0),
+        (
+            [ape_with_header(), id3v1()].concat(),
+            ape_with_header().len(),
+            0,
+        ),
+        (vec![0; 700], 0, 700),
+    ] {
+        let file = [bare.as_slice(), &trailer].concat();
+        for d in all_chunkings(&file) {
+            assert_eq!(d.ending, Ending::End);
+            assert!(d.words == bare_expected.words);
+        }
+        let mut decoder = make();
+        decode(&mut decoder, &file, Chunking::Whole).unwrap();
+        assert_eq!(decoder.padding_bytes(), padding);
+        assert_eq!(decoder.skipped_tag_bytes(), leading_tags + tag_bytes as u64);
+    }
+    // No resync: a frame after padding or a tag is an error, as is garbage.
+    let id3 = qy_codec_mp3::tags::id3_length(&bare).unwrap() as usize;
+    let frame_len = qy_codec_mp3::header::Header::parse(&bare[id3..])
+        .unwrap()
+        .frame_bytes;
+    let frame = bare[id3..id3 + frame_len].to_vec();
+    for trailer in [
+        [vec![0; 10], frame.clone()].concat(),
+        [ape_with_header(), frame.clone()].concat(),
+        b"\x12\x34garbage".to_vec(),
+    ] {
+        let file = [bare.as_slice(), &trailer].concat();
+        let d = decode(&mut make(), &file, Chunking::Whole).unwrap();
+        assert_eq!(d.ending, Ending::Error(qy_core::DecodeError::Malformed));
+    }
+    // A Xing count smaller than the frames present is still an error.
+    let extra_frame = [xing.as_slice(), &frame].concat();
+    let d = decode(&mut make(), &extra_frame, Chunking::Whole).unwrap();
+    assert!(matches!(d.ending, Ending::Error(_)));
+    std::fs::remove_dir_all(dir).unwrap();
+}
+#[test]
+fn ffmpeg_stream_copy_with_zero_padding_decodes_and_reports_the_short_end() {
+    let dir = std::env::temp_dir().join(format!("qy-mp3-copy-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let Some(original) = tone(&dir, "original.mp3", &[]) else {
+        return;
+    };
+    let source = dir.join("original.mp3");
+    let copy = dir.join("copy.mp3");
+    run(&[
+        "-nostdin",
+        "-v",
+        "error",
+        "-y",
+        "-i",
+        source.to_str().unwrap(),
+        // Cutting with a stream copy makes FFmpeg write encoder padding 0.
+        "-t",
+        "0.5",
+        "-c",
+        "copy",
+        copy.to_str().unwrap(),
+    ]);
+    let copied = std::fs::read(&copy).unwrap();
+    let mut decoder = make();
+    let d = decode(&mut decoder, &copied, Chunking::Whole).unwrap();
+    assert_eq!(d.ending, Ending::End);
+    let g = decoder.gapless().unwrap();
+    assert!(g.encoder_padding < 529);
+    assert_eq!(decoder.tail_shortfall(), 529 - u64::from(g.encoder_padding));
+    // Audio up to the last decodable sample equals the original's.
+    let reference = decode(&mut make(), &original, Chunking::Whole).unwrap();
+    let n = d.words.len().min(reference.words.len());
+    assert!(n > 20_000 * 2);
+    assert_eq!(d.words[..n], reference.words[..n]);
+    for d in all_chunkings(&copied) {
+        assert_eq!(d.ending, Ending::End);
+    }
+    std::fs::remove_dir_all(dir).unwrap();
+}

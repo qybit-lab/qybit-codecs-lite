@@ -6,6 +6,8 @@
 - **破坏性**：`qy_codec_mp3::Buffers` 的 `spectrum`、`overlap`、`hybrid`、`work`、`polyphase` 由 `&'static mut [i128]` 改为 `&'static mut [i64]`，双声道工作区由 111040 字节降为 62400 字节。用泛型分配函数（如 `leak(n)`）的宿主无需修改。
 - MP3：超过满幅 2^23 倍（+138 dBFS）的反量化值改为明确报 Malformed（此前解出必然削波的波形）。
 - MP3 可选 f32 输出（`FrameDecoder::with_output(Output::Float32)`）：内部仍为整数运算，只在最后一次转换，保留超过满幅的样本；默认 24 位整数输出改为统计被截到满幅的样本数（`clipped_samples()`），不再无声截断。
+- MP3 音频之后的数据：有 Xing/Info 帧数时解满即结束、不读取其后数据（APE、Lyrics3、ID3v1、填充等），桌面报告注明“未读取，样本不受影响”；没有帧数时按格式定义跳过带头部的 APEv2、Lyrics3 v2、ID3v1 与零填充。此前这些文件在音频解完后报 Malformed。仍不做中途重同步。
+- MP3 编码器填充小于 529（FFmpeg 剪切或转封装后常见）不再整首 Unsupported：解到可解出的最后一个样本，差额由 `tail_shortfall()` 报告，不补出这段。
 - 上游依赖改为 qybit 0.2.0（tag 建立前暂用发版提交 a621d59）。
 
 ## 0.1.0 — 2026-10-24

@@ -12,15 +12,21 @@
   reservoir、长/短/混合块、M/S、强度立体声、alias reduction、IMDCT/overlap、polyphase。
 - MPEG CRC 按保护范围校验。ID3v2 前缀按长度跳过（含v2.4 footer长度），不解析标签内容；
   ID3v1 尾部可跳过。前缀总长不要求装入输入窗口，不把 footer 内容校验说成已实现。
+- 音频之后的数据（2026-12-14）：有 Xing/Info 帧数时，解满声明的帧数即结束，其后的数据不读取
+  （若紧接的仍是同格式的有效帧，说明帧数有误，照旧报错）。没有帧数时，按格式定义跳过带头部的
+  APEv2（标志位 29）、Lyrics3 v2（字段 ID + 5 位长度，以 6 位长度 + LYRICS200 结束）、ID3v1
+  与零填充；这些之后再出现音频帧报错，不重同步。只有页脚的 APE 标签与 Lyrics3 v1 只能凭帧数识别。
 - Xing/Info 帧数/字节数校验，已识别 LAME/Lavc/Lavf 版本0扩展及 Tag CRC。
   不应用 ReplayGain；没有可验证的无缝信息时保留正常解码的全部样本。
 - 按 LAME 原作者的529样本解码延迟约定，起始裁剪 encoder_delay+529，
   结束裁剪 encoder_padding-529。声明帧数/字节数与实际不符时报错；不丢真实前导静音。
-  padding<529 需要额外滤波器尾部排空，当前明确 Unsupported。
+  padding<529（如 FFmpeg 剪切或转封装后写入 0）时，声明的结尾在可解出的最后一个样本之后：
+  解到该样本为止，差额由 `tail_shortfall()` 报告。不补零帧排空滤波器：最后一帧缺少后续帧的
+  混叠抵消，补出的样本不是原信号（2026-12-14，此前整首 Unsupported）。
 
 拒绝 Layer I/II、free-format、保留字段、不支持的 emphasis/de-emphasis、VBRI 首帧、
 损坏 CRC/reservoir/码流以及中途改变版本/采样率/声道。只支持文件开头的 ID3v2，
-不扫描重同步或用静音掩盖损坏。其他未知尾部标签不伪装成音频结束。
+不扫描重同步或用静音掩盖损坏。上面列出之外的尾部数据在没有帧数时不伪装成音频结束。
 直接 seek 返回 Unsupported，由原 Core 顺序解码到目标帧，保留合成与 reservoir 状态。
 
 ## 工作区

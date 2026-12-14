@@ -25,6 +25,15 @@ pub struct Mp3Decoder {
     xing: Option<Xing>,
     mpeg_bytes: u64,
     decoded_frames: u64,
+    /// Bytes after the audio that were read as zero padding.
+    padding_bytes: u64,
+    /// Inside a Lyrics3 v2 tag (between LYRICSBEGIN and the LYRICS200 footer).
+    lyrics: bool,
+    /// Non-audio data (tags or padding) followed the audio: no frame may come.
+    after_audio: bool,
+    /// The Xing frame count was reached with data left that was not read.
+    trailing: bool,
+    shortfall: u64,
 }
 impl Mp3Decoder {
     pub fn new(audio: FrameDecoder, window: usize) -> Result<Self, DecodeError> {
@@ -47,6 +56,11 @@ impl Mp3Decoder {
             xing: None,
             mpeg_bytes: 0,
             decoded_frames: 0,
+            padding_bytes: 0,
+            lyrics: false,
+            after_audio: false,
+            trailing: false,
+            shortfall: 0,
         })
     }
     pub fn audio(&self) -> &FrameDecoder {
@@ -63,6 +77,26 @@ impl Mp3Decoder {
     }
     pub fn gapless(&self) -> Option<Gapless> {
         self.xing.and_then(|x| x.gapless)
+    }
+    /// The Xing/Info frame count was decoded in full and further data
+    /// followed (tags or padding); it was not read. Samples are unaffected.
+    pub fn trailing_data(&self) -> bool {
+        self.trailing
+    }
+    /// Zero bytes after the audio (no Xing frame count), skipped.
+    pub fn padding_bytes(&self) -> u64 {
+        self.padding_bytes
+    }
+    /// Samples the LAME end declares beyond the last decodable one (encoder
+    /// padding below the 529-sample decoder delay); the track ends that much
+    /// earlier than declared.
+    pub fn tail_shortfall(&self) -> u64 {
+        self.shortfall
+    }
+    fn declared_count_reached(&self) -> bool {
+        self.xing
+            .and_then(|x| x.frames)
+            .is_some_and(|n| self.packets == u64::from(n))
     }
     fn finish(&mut self) -> Result<Progress, DecodeError> {
         if let Some(x) = self.xing {
@@ -87,11 +121,102 @@ impl Mp3Decoder {
                 });
             }
         }
+        if let Some(g) = self.gapless() {
+            let declared = (u64::from(g.audio_frames) * self.frames_per_packet() + 529)
+                .saturating_sub(u64::from(g.encoder_padding));
+            self.shortfall = declared.saturating_sub(self.decoded_frames);
+        }
         self.ended = true;
         Ok(Progress {
             consumed: 0,
             status: Status::End,
         })
+    }
+    fn frames_per_packet(&self) -> u64 {
+        self.header.map_or(0, |h| h.frames() as u64)
+    }
+    /// Skip one trailing tag (APEv2 with header, Lyrics3 v2 fields) or zero
+    /// padding after the audio. `None`: not such data at this position.
+    fn trailer(&mut self, input: &[u8], eof: bool) -> Option<Result<Progress, DecodeError>> {
+        let skip = |me: &mut Self, n: usize| -> Result<Progress, DecodeError> {
+            me.after_audio = true;
+            me.tag_bytes = me
+                .tag_bytes
+                .checked_add(n as u64)
+                .ok_or(DecodeError::Malformed)?;
+            Ok(Progress {
+                consumed: n,
+                status: Status::NeedInput,
+            })
+        };
+        if self.lyrics {
+            // Lyrics3 v2: fields of ID (3 letters) + size (5 digits) + data,
+            // closed by the tag size (6 digits) + "LYRICS200".
+            let digits = |b: &[u8]| b.iter().all(u8::is_ascii_digit);
+            if input.len() >= 15 && digits(&input[..6]) && &input[6..15] == b"LYRICS200" {
+                self.lyrics = false;
+                return Some(skip(self, 15));
+            }
+            if input.len() < 15 {
+                return Some(self.need(eof));
+            }
+            if input[..3].iter().all(u8::is_ascii_uppercase) && digits(&input[3..8]) {
+                let size = input[3..8]
+                    .iter()
+                    .fold(0u32, |n, &d| n * 10 + u32::from(d - b'0'));
+                self.tag_left = 8 + size;
+                self.after_audio = true;
+                return Some(self.step(input, eof));
+            }
+            self.detail = Some(Detail::Tag);
+            return Some(Err(DecodeError::Malformed));
+        }
+        // A signature cut by the input boundary: wait for the rest.
+        if [b"LYRICSBEGIN".as_slice(), b"APETAGEX"]
+            .iter()
+            .any(|sig| input.len() < sig.len() && sig.starts_with(input))
+            && !input.is_empty()
+        {
+            return Some(self.need(eof));
+        }
+        if input.starts_with(b"LYRICSBEGIN") {
+            self.lyrics = true;
+            return Some(skip(self, 11));
+        }
+        if input.starts_with(b"APETAGEX") {
+            // APEv2 header (flags bit 29 set): size covers items and footer.
+            if input.len() < 32 {
+                return Some(self.need(eof));
+            }
+            let le = |at: usize| {
+                u32::from_le_bytes([input[at], input[at + 1], input[at + 2], input[at + 3]])
+            };
+            if le(20) & (1 << 29) == 0 {
+                self.detail = Some(Detail::Tag);
+                return Some(Err(DecodeError::Malformed));
+            }
+            let Some(total) = le(12).checked_add(32) else {
+                self.detail = Some(Detail::Tag);
+                return Some(Err(DecodeError::Malformed));
+            };
+            self.tag_left = total;
+            self.after_audio = true;
+            return Some(self.step(input, eof));
+        }
+        if input.first() == Some(&0) {
+            let n = input.iter().take_while(|&&b| b == 0).count();
+            self.after_audio = true;
+            self.padding_bytes = self
+                .padding_bytes
+                .checked_add(n as u64)
+                .ok_or(DecodeError::Malformed)
+                .ok()?;
+            return Some(Ok(Progress {
+                consumed: n,
+                status: Status::NeedInput,
+            }));
+        }
+        None
     }
     fn inner(&mut self, input: &[u8], eof: bool) -> Result<Progress, DecodeError> {
         let mut consumed = 0;
@@ -138,6 +263,26 @@ impl Mp3Decoder {
         if input.is_empty() && eof && self.first {
             return self.finish();
         }
+        if self.declared_count_reached() && !self.after_audio {
+            // All frames the Xing/Info header counts are decoded. Data that is
+            // not a further frame of this stream is not audio: end here
+            // without reading it. A further frame means the count is wrong.
+            if input.len() < 4 && !eof {
+                return self.need(eof);
+            }
+            let more = Header::parse(input)
+                .is_ok_and(|h| self.header.is_some_and(|old| h.same_format(old)));
+            if !more {
+                self.trailing = true;
+                return self.finish();
+            }
+        }
+        if self.first
+            && !self.tail
+            && let Some(result) = self.trailer(input, eof)
+        {
+            return result;
+        }
         if self.tail {
             if !input.is_empty() {
                 self.detail = Some(Detail::Tag);
@@ -173,6 +318,11 @@ impl Mp3Decoder {
         }
         if input.len() < 4 {
             return self.need(eof);
+        }
+        if self.after_audio {
+            // No frame may follow tags or padding: that would be resync.
+            self.detail = Some(Detail::Tag);
+            return Err(DecodeError::Malformed);
         }
         self.detail = Some(Detail::Header);
         let h = Header::parse(input)?;
@@ -232,8 +382,8 @@ impl Mp3Decoder {
         self.decoded_frames = end;
         let produced = if let Some(g) = self.gapless() {
             let first = u64::from(g.encoder_delay) + 529;
-            let last = u64::from(g.audio_frames) * h.frames() as u64
-                - (u64::from(g.encoder_padding) - 529);
+            let last = (u64::from(g.audio_frames) * h.frames() as u64 + 529)
+                .saturating_sub(u64::from(g.encoder_padding));
             let a = start.max(first).min(end);
             let b = end.min(last).max(a);
             self.audio.release((a - start) as usize);
@@ -279,6 +429,11 @@ impl Decoder for Mp3Decoder {
         self.xing = None;
         self.mpeg_bytes = 0;
         self.decoded_frames = 0;
+        self.padding_bytes = 0;
+        self.lyrics = false;
+        self.after_audio = false;
+        self.trailing = false;
+        self.shortfall = 0;
     }
     fn format(&self) -> Option<SourceFormat> {
         self.audio.format()
