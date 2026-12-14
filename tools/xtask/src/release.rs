@@ -101,7 +101,7 @@ fn upstream() -> Result<String> {
         return Err(fail("release must use one locked QyBit Git source"));
     }
     let source = sources.iter().next().ok_or("missing upstream source")?;
-    if !source.starts_with("tag=v0.1.0#") {
+    if !source.starts_with("tag=v0.2.0#") {
         return Err(fail("unexpected QyBit interface tag"));
     }
     Ok(format!("https://github.com/qybit-lab/qybit?{source}"))
