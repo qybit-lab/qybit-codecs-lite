@@ -3,7 +3,7 @@ resolver = "3"
 members = ["crates/qy-codecs-lite", "crates/qy-codecs-lite-desktop", "crates/qy-codec-mp4", "crates/qy-codec-alac", "crates/qy-codec-aac", "crates/qy-codec-mp3", "tools/xtask", "apps/qybit-lite"]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.88"
 license = "MIT OR Apache-2.0"

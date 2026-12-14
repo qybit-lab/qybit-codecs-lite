@@ -71,7 +71,7 @@ dependencies = [
 
 [[package]]
 name = "qy-codec-aac"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "qy-codec-mp4",
  "qy-core",
@@ -87,7 +87,7 @@ dependencies = [
 
 [[package]]
 name = "qy-codec-alac"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "qy-codec-mp4",
  "qy-core",
@@ -114,14 +114,14 @@ dependencies = [
 
 [[package]]
 name = "qy-codec-mp3"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "qy-core",
 ]
 
 [[package]]
 name = "qy-codec-mp4"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "qy-core",
 ]
@@ -136,7 +136,7 @@ dependencies = [
 
 [[package]]
 name = "qy-codecs-lite"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "qy-codec-aac",
  "qy-codec-alac",
@@ -148,7 +148,7 @@ dependencies = [
 
 [[package]]
 name = "qy-codecs-lite-desktop"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "qy-codec-aac",
  "qy-codec-auto",

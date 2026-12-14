@@ -2,7 +2,7 @@
 
 仓库：<https://github.com/qybit-lab/qybit-codecs-lite>。
 
-首个正式源码版本为 **v0.1.0**，见 [发布说明](docs/releases/v0.1.0.md) 和 [更新记录](CHANGELOG.md)。
+当前版本为 **v0.2.0**（MP3 提速、精确定位、尾部标签与可选 f32 输出，含一项破坏性修改），见 [更新记录](CHANGELOG.md)。首个正式源码版本 v0.1.0 见 [发布说明](docs/releases/v0.1.0.md)。
 
 自有纯 Rust 的 ALAC/M4A、AAC-LC/M4A/ADTS、MP3 解码插件库。
 Windows、Linux与嵌入式宿主共用同一套源码；系统I/O与设备适配由宿主负责。
@@ -18,7 +18,7 @@ Windows、Linux与嵌入式宿主共用同一套源码；系统I/O与设备适�
 
 ```toml
 [dependencies]
-qy-codecs-lite = { git = "https://github.com/qybit-lab/qybit-codecs-lite", tag = "v0.1.0" }
+qy-codecs-lite = { git = "https://github.com/qybit-lab/qybit-codecs-lite", tag = "v0.2.0" }
 ```
 
 桌面完整组装使用同仓库、同tag的 `qy-codecs-lite-desktop::LiteFormats`；

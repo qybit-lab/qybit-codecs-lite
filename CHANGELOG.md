@@ -1,6 +1,8 @@
 # 更新记录
 
-## 未发布
+## 0.2.0 — 2026-12-14
+
+含破坏性修改（`qy_codec_mp3::Buffers` 的元素类型，见下）。使用 Git tag `v0.2.0` 接入；上游 qybit 同为 `v0.2.0`。
 
 - MP3 解码提速约 7.8 倍：样本改为 i64 Q40 存放、乘积在 i128 中精确累加后只舍入一次，IMDCT 与多相矩阵利用核函数的精确对称性，系数全零的子带跳过 IMDCT（[docs/l4-mp3.md](docs/l4-mp3.md)“定点与快速变换”）。选定 ISO 向量全部通过且误差持平或略降，与原实现相差至多 1 LSB（24 位）。
 - **破坏性**：`qy_codec_mp3::Buffers` 的 `spectrum`、`overlap`、`hybrid`、`work`、`polyphase` 由 `&'static mut [i128]` 改为 `&'static mut [i64]`，双声道工作区由 111040 字节降为 62400 字节。用泛型分配函数（如 `leak(n)`）的宿主无需修改。
