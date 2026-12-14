@@ -5,6 +5,7 @@
 - MP3 解码提速约 7.8 倍：样本改为 i64 Q40 存放、乘积在 i128 中精确累加后只舍入一次，IMDCT 与多相矩阵利用核函数的精确对称性，系数全零的子带跳过 IMDCT（[docs/l4-mp3.md](docs/l4-mp3.md)“定点与快速变换”）。选定 ISO 向量全部通过且误差持平或略降，与原实现相差至多 1 LSB（24 位）。
 - **破坏性**：`qy_codec_mp3::Buffers` 的 `spectrum`、`overlap`、`hybrid`、`work`、`polyphase` 由 `&'static mut [i128]` 改为 `&'static mut [i64]`，双声道工作区由 111040 字节降为 62400 字节。用泛型分配函数（如 `leak(n)`）的宿主无需修改。
 - MP3：超过满幅 2^23 倍（+138 dBFS）的反量化值改为明确报 Malformed（此前解出必然削波的波形）。
+- MP3 可选 f32 输出（`FrameDecoder::with_output(Output::Float32)`）：内部仍为整数运算，只在最后一次转换，保留超过满幅的样本；默认 24 位整数输出改为统计被截到满幅的样本数（`clipped_samples()`），不再无声截断。
 - 上游依赖改为 qybit 0.2.0（tag 建立前暂用发版提交 a621d59）。
 
 ## 0.1.0 — 2026-10-24

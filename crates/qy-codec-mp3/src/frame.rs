@@ -1,5 +1,16 @@
 use crate::{bits::Bits, dsp, header::Header, side::Side, spectral};
-use qy_core::{DecodeError, SourceFormat};
+use qy_core::{ChannelLayout, DecodeError, SampleEncoding, SourceFormat};
+/// How decoded samples are written. All arithmetic is integer either way.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Output {
+    /// 24-bit integer. A reconstruction beyond full scale is clipped and
+    /// counted ([`FrameDecoder::clipped_samples`]).
+    #[default]
+    Int24,
+    /// IEEE f32 (bits in the `i32` words): the exact integer sum is converted
+    /// once, so values beyond full scale are kept for the device or mixer.
+    Float32,
+}
 pub struct Buffers {
     pub pcm: &'static mut [i32],
     pub quant: &'static mut [i16],
@@ -36,6 +47,8 @@ pub struct FrameDecoder {
     end: usize,
     failure: Option<DecodeError>,
     detail: Option<Detail>,
+    output: Output,
+    clipped: u64,
 }
 impl FrameDecoder {
     pub fn new(buffers: Buffers) -> Result<Self, DecodeError> {
@@ -54,6 +67,8 @@ impl FrameDecoder {
             end: 0,
             failure: None,
             detail: None,
+            output: Output::Int24,
+            clipped: 0,
         };
         value.reset();
         Ok(value)
@@ -66,12 +81,38 @@ impl FrameDecoder {
         self.end = 0;
         self.failure = None;
         self.detail = None;
+        self.clipped = 0;
         self.buffers.overlap.fill(0);
         self.buffers.polyphase.fill(0);
         self.buffers.scalefactors.fill(0);
     }
+    /// Select the sample representation; takes effect from the next track.
+    pub fn with_output(mut self, output: Output) -> Self {
+        self.output = output;
+        self
+    }
+    pub fn output(&self) -> Output {
+        self.output
+    }
+    /// Samples of the current track clipped to 24-bit full scale (`Int24`).
+    pub fn clipped_samples(&self) -> u64 {
+        self.clipped
+    }
     pub fn format(&self) -> Option<SourceFormat> {
-        self.header.and_then(|h| h.format().ok())
+        let h = self.header?;
+        match self.output {
+            Output::Int24 => h.format().ok(),
+            Output::Float32 => {
+                let layout = if h.channels == 1 {
+                    ChannelLayout::MONO
+                } else {
+                    ChannelLayout::STEREO
+                };
+                SourceFormat::float(h.rate, layout, SampleEncoding::Float32)
+                    .ok()
+                    .map(SourceFormat::lossy)
+            }
+        }
     }
     pub fn last_detail(&self) -> Option<Detail> {
         self.detail
@@ -243,6 +284,8 @@ impl FrameDecoder {
                     &mut self.buffers.pcm[gr * 576 * h.channels..(gr + 1) * 576 * h.channels],
                     ch,
                     h.channels,
+                    self.output,
+                    &mut self.clipped,
                 )?;
             }
         }

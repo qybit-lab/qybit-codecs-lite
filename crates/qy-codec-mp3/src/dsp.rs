@@ -321,7 +321,11 @@ pub(crate) fn synth(
     pcm: &mut [i32],
     channel: usize,
     channels: usize,
+    output: crate::Output,
+    clipped: &mut u64,
 ) -> Result<(), DecodeError> {
+    // 2^-56: the window sum is Q40 × Q16. Exact power of two.
+    const SCALE: f32 = 1.0 / 72_057_594_037_927_936.0;
     for time in 0..18 {
         // Matrixing V[i] = sum N[i][k] x[k] through S = DCT-32 of x:
         // V[i] = S[i + 16] (i < 16), 0 (i = 16), -S[48 - i] (16 < i < 48),
@@ -356,8 +360,18 @@ pub(crate) fn synth(
         let state: &[i64] = state;
         for j in 0..32 {
             let value = window_sum(state, j);
-            let rounded = ((value >> 16) + (1i128 << 16)) >> 17;
-            pcm[(time * 32 + j) * channels + channel] = rounded.clamp(-8388608, 8388607) as i32;
+            pcm[(time * 32 + j) * channels + channel] = match output {
+                crate::Output::Int24 => {
+                    let rounded = ((value >> 16) + (1i128 << 16)) >> 17;
+                    if !(-8388608..=8388607).contains(&rounded) {
+                        *clipped += 1;
+                    }
+                    rounded.clamp(-8388608, 8388607) as i32
+                }
+                // The only float operations: one correctly rounded conversion
+                // of the exact integer sum and an exact power-of-two scale.
+                crate::Output::Float32 => ((value as f32) * SCALE).to_bits() as i32,
+            };
         }
     }
     Ok(())
@@ -511,7 +525,18 @@ mod tests {
             let input: std::vec::Vec<i64> = (0..576)
                 .map(|i| (((i * 29 + frame * 11) % 31) as i64 - 15) * (1 << 24))
                 .collect();
-            assert_eq!(synth(&input, &mut state, &mut pcm, 1, 2), Ok(()));
+            assert_eq!(
+                synth(
+                    &input,
+                    &mut state,
+                    &mut pcm,
+                    1,
+                    2,
+                    crate::Output::Int24,
+                    &mut 0
+                ),
+                Ok(())
+            );
             for t in 0..18 {
                 expected_state.rotate_right(64);
                 for (i, value) in expected_state[..64].iter_mut().enumerate() {
@@ -540,6 +565,52 @@ mod tests {
                     );
                     assert_eq!(pcm[(32 * t + j) * 2], 0);
                 }
+            }
+        }
+    }
+    #[test]
+    fn beyond_full_scale_is_clipped_and_counted_or_kept_as_float() {
+        // A constant subband-0 input gives a steady output after the window
+        // has filled; scale it to about 1.5 times full scale.
+        let input: std::vec::Vec<i64> = (0..576)
+            .map(|i| if i < 18 { 3i64 << 40 } else { 0 })
+            .collect();
+        let (mut int_state, mut float_state) = (vec![0; 1024], vec![0; 1024]);
+        let (mut int_pcm, mut float_pcm) = (vec![0; 576], vec![0; 576]);
+        let (mut clipped, mut none) = (0, 0);
+        for _ in 0..3 {
+            let int = synth(
+                &input,
+                &mut int_state,
+                &mut int_pcm,
+                0,
+                1,
+                crate::Output::Int24,
+                &mut clipped,
+            );
+            let float = synth(
+                &input,
+                &mut float_state,
+                &mut float_pcm,
+                0,
+                1,
+                crate::Output::Float32,
+                &mut none,
+            );
+            assert_eq!((int, float), (Ok(()), Ok(())));
+        }
+        assert_eq!(none, 0);
+        let floats: std::vec::Vec<f32> = float_pcm
+            .iter()
+            .map(|&w| f32::from_bits(w as u32))
+            .collect();
+        let over = floats.iter().filter(|v| v.abs() >= 1.0).count() as u64;
+        assert!(over > 0 && clipped >= over);
+        for (&f, &i) in floats.iter().zip(&int_pcm) {
+            if f.abs() < 1.0 - 1.0 / 8388608.0 {
+                assert!((f64::from(f) * 8388608.0 - f64::from(i)).abs() <= 0.5 + 1e-6);
+            } else {
+                assert_eq!(i, if f > 0.0 { 8388607 } else { -8388608 });
             }
         }
     }

@@ -317,3 +317,40 @@ fn transient_noise_independent_channels_vbr_gapless_and_chunking() {
     }
     std::fs::remove_dir_all(dir).unwrap();
 }
+#[test]
+fn float_output_matches_integer_output_within_half_an_lsb() {
+    use qy_codec_mp3::Output;
+    use qy_core::SampleEncoding;
+    let source = std::fs::read(format!(
+        "{}/tests/fixtures/mp3_2ch_44100.mp3",
+        env!("CARGO_MANIFEST_DIR")
+    ))
+    .unwrap();
+    let int = decode(&mut make(), &source, Chunking::Whole).unwrap();
+    let buffers = Buffers {
+        pcm: leak(2304),
+        quant: leak(1152),
+        spectrum: leak(1152),
+        overlap: leak(1152),
+        hybrid: leak(1152),
+        work: leak(576),
+        polyphase: leak(2048),
+        reservoir: leak(2048),
+        scalefactors: leak(128),
+        intensity_limits: leak(64),
+    };
+    let audio = FrameDecoder::new(buffers)
+        .unwrap()
+        .with_output(Output::Float32);
+    let mut float_decoder = Mp3Decoder::new(audio, 2048).unwrap();
+    let float = decode(&mut float_decoder, &source, Chunking::Whole).unwrap();
+    assert_eq!(float_decoder.audio().clipped_samples(), 0);
+    assert_eq!((&int.ending, &float.ending), (&Ending::End, &Ending::End));
+    let format = float.format.unwrap();
+    assert!(format.is_lossy() && format.encoding() == SampleEncoding::Float32);
+    assert_eq!(int.words.len(), float.words.len());
+    for (&i, &f) in int.words.iter().zip(&float.words) {
+        let f = f64::from(f32::from_bits(f as u32)) * 8_388_608.0;
+        assert!((f - f64::from(i)).abs() <= 0.5 + 1e-6, "{i} vs {f}");
+    }
+}
